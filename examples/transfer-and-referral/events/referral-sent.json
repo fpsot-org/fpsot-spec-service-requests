@@ -1,0 +1,20 @@
+{
+  "specversion": "1.0",
+  "id": "019e0408-0002-7000-8000-000000000002",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.referral.sent",
+  "time": "2026-11-07T15:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e0402-0002-7000-8000-000000000002",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.referral.sent.schema.json",
+  "data": {
+    "issueId": "019e0402-0002-7000-8000-000000000002",
+    "referralId": "019e040c-0001-7000-8000-000000000001",
+    "reason": "provincial-road",
+    "sentAt": "2026-11-07T15:00:00Z",
+    "actor": {
+      "actorId": "agent-voirie-0042",
+      "role": "staff"
+    }
+  }
+}

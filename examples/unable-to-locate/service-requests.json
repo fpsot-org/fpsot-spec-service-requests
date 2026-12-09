@@ -1,0 +1,301 @@
+{
+  "exportedAt": "2026-11-24T12:00:00Z",
+  "categories": [
+    {
+      "code": "illegal-dumping",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Illegal dumping",
+        "fr": "Dépôt sauvage"
+      },
+      "definition": {
+        "en": "Waste left on public land.",
+        "fr": "Déchets laissés sur un terrain public."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "illegal-dumping",
+      "targets": [
+        {
+          "code": "removal",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P5D",
+          "targetPercent": 90
+        }
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "code": "rr-dumping",
+      "version": "1.0.0",
+      "categoryCode": "illegal-dumping",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "proprete"
+    }
+  ],
+  "requests": [
+    {
+      "id": "019e0801-0001-7000-8000-000000000001",
+      "publicId": "08000001-5a1e-4001-9008-000000001f41",
+      "reference": "E768-AGNA-4",
+      "categoryCode": "illegal-dumping",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0802-0001-7000-8000-000000000001",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-20T14:00:00Z",
+      "receiptId": "019e0809-0001-7000-8000-000000000001",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-20T14:00:00Z",
+      "updatedAt": "2026-11-20T14:00:00Z",
+      "reporterId": "019e0803-0001-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Chemin du Boisé",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA"
+        },
+        "precision": "described"
+      },
+      "description": "Sacs de déchets près du sentier, à côté d’un grand rocher.",
+      "descriptionModeration": "pending"
+    }
+  ],
+  "issues": [
+    {
+      "id": "019e0802-0001-7000-8000-000000000001",
+      "publicId": "080001f5-5a1e-41f5-9008-000000002135",
+      "categoryCode": "illegal-dumping",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Chemin du Boisé",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA"
+        },
+        "precision": "described"
+      },
+      "firstReceivedAt": "2026-11-20T14:00:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-20T14:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-11-20T15:00:00Z",
+          "actor": {
+            "actorId": "agent-proprete-0013",
+            "role": "staff"
+          },
+          "reason": "inspector-assigned"
+        },
+        {
+          "state": "closed",
+          "at": "2026-11-23T17:00:00Z",
+          "actor": {
+            "actorId": "inspecteur-0107",
+            "role": "staff"
+          },
+          "reason": "two-visits-nothing-found",
+          "closureReason": "unable-to-locate"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+            "queueCode": "proprete"
+          },
+          "at": "2026-11-20T14:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-dumping"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+            "assigneeActorId": "inspecteur-0107"
+          },
+          "at": "2026-11-20T15:00:00Z",
+          "actor": {
+            "actorId": "agent-proprete-0013",
+            "role": "staff"
+          },
+          "reason": "assigned"
+        }
+      ],
+      "lastActAt": "2026-11-23T17:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-20T14:00:00Z",
+      "updatedAt": "2026-11-23T17:00:00Z",
+      "firstActionAt": "2026-11-20T15:00:00Z",
+      "closures": [
+        {
+          "at": "2026-11-23T17:00:00Z",
+          "reason": "unable-to-locate",
+          "attemptIds": [
+            "019e0806-0001-7000-8000-000000000001",
+            "019e0806-0002-7000-8000-000000000002"
+          ],
+          "publicNote": {
+            "en": "An inspector went twice along the path and found no waste. Send a photo or a nearby address if it is still there.",
+            "fr": "Un inspecteur est passé deux fois le long du sentier sans trouver de déchets. Envoyez une photo ou une adresse proche s’ils y sont encore."
+          }
+        }
+      ],
+      "clocks": [
+        {
+          "targetCode": "removal",
+          "startedAt": "2026-11-20T14:00:00Z",
+          "history": {
+            "code": "removal",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-20T14:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-23T17:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-25T14:00:00Z"
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "019e0806-0001-7000-8000-000000000001",
+      "issueId": "019e0802-0001-7000-8000-000000000001",
+      "at": "2026-11-21T15:00:00Z",
+      "actor": {
+        "actorId": "inspecteur-0107",
+        "role": "staff"
+      },
+      "result": "not-found"
+    },
+    {
+      "id": "019e0806-0002-7000-8000-000000000002",
+      "issueId": "019e0802-0001-7000-8000-000000000001",
+      "at": "2026-11-23T16:00:00Z",
+      "actor": {
+        "actorId": "inspecteur-0107",
+        "role": "staff"
+      },
+      "result": "not-found"
+    }
+  ],
+  "reporters": [
+    {
+      "id": "019e0803-0001-7000-8000-000000000001",
+      "language": "fr",
+      "confidentialSource": false,
+      "createdAt": "2026-11-20T14:00:00Z",
+      "updatedAt": "2026-11-20T14:00:00Z",
+      "email": "marcheur.exemple@courriel.example.org"
+    }
+  ],
+  "notices": [
+    {
+      "id": "019e0804-0001-7000-8000-000000000001",
+      "kind": "acknowledgment",
+      "issueId": "019e0802-0001-7000-8000-000000000001",
+      "recipientId": "019e0803-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-11-20T14:00:04Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0801-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0804-0002-7000-8000-000000000002",
+      "kind": "closure",
+      "issueId": "019e0802-0001-7000-8000-000000000001",
+      "recipientId": "019e0803-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-closure",
+      "sentAt": "2026-11-23T17:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0801-0001-7000-8000-000000000001",
+      "closureReason": "unable-to-locate"
+    }
+  ],
+  "statusProjections": [
+    {
+      "requestId": "019e0801-0001-7000-8000-000000000001",
+      "label": "closed",
+      "since": "2026-11-23T17:00:00Z",
+      "closureReason": "unable-to-locate",
+      "handlingBodyPartyId": "019e0000-0000-7000-8000-000000000001"
+    }
+  ]
+}

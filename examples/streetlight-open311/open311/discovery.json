@@ -1,0 +1,16 @@
+{
+  "changeset": "2026-11-01T00:00:00Z",
+  "contact": "https://services.saint-exemple.example.org/contact",
+  "key_service": "https://services.saint-exemple.example.org/open311/cle",
+  "endpoints": [
+    {
+      "specification": "http://wiki.open311.org/GeoReport_v2",
+      "url": "https://services.saint-exemple.example.org/open311/v2",
+      "changeset": "2026-11-01T00:00:00Z",
+      "type": "production",
+      "formats": [
+        "application/json"
+      ]
+    }
+  ]
+}

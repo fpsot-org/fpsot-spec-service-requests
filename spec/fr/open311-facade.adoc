@@ -1,0 +1,272 @@
+= Façade Open311
+include::_fpsot-terms.adoc[]
+
+Open311 GeoReport v2 est petit et figé, et de nombreuses villes, de nombreux fournisseurs et applications le lisent encore.
+Il a deux statuts, `open` et `closed`, et définit `closed` comme résolu.
+Sa requête par défaut couvre 90 jours ou les 1 000 premières requêtes, selon la limite la plus petite.
+Chicago et Helsinki gardent des statuts plus riches, dans des extensions ou dans des valeurs qu’Open311 ne définit pas.
+Le dépôt de la norme n’a reçu aucun commit depuis le 2021-04-30.
+Son wiki à wiki.open311.org a échoué à sa négociation sécurisée le 2026-12-08.
+
+Cette page fixe une façade Open311 en JSON de GeoReport v2, à côté de l’interface native.
+Elle ramène les sept états d’un problème signalé à `open` et à `closed`.
+Elle dit toujours pourquoi il a été fermé.
+Le fichier `openapi/open311-facade.yaml` décrit la façade, et la vérification valide les exemples par rapport à lui.
+
+image::../../diagrams/open311-mapping-fr.svg["Diagramme de la correspondance des statuts de la façade : les six états d’un problème signalé qui ne sont pas fermés deviennent open, closed devient closed, et le motif de fermeture va toujours dans status_notes et dans les attributs étendus. Le tableau de SRQ-107 énumère chaque correspondance."]
+
+== La façade
+
+[[SRQ-100]]
+*SRQ-100.* Un service de requêtes DOIT offrir la façade Open311 GeoReport v2 en JSON, sous le chemin de base `/open311/v2/`.
+Il PEUT aussi offrir le XML.
+La façade DOIT servir les mêmes requêtes et les mêmes problèmes signalés que l’interface native.
+Elle NE DOIT PAS garder sa propre copie, qui pourrait diverger.
+
+Open311 fait du XML le format obligatoire et du JSON un format facultatif.
+Cette spécification exige le JSON et s’écarte sur ce point de la lettre d’Open311.
+La plupart des serveurs actifs que la recherche a joints servent du JSON.
+
+== Points de terminaison
+
+[[SRQ-101]]
+*SRQ-101.* La façade DOIT offrir chaque point de terminaison de ce tableau au niveau qu’il indique.
+Le document de découverte DOIT énumérer chaque point de terminaison que la façade offre.
+Une façade qui n’offre aucun `POST` DOIT le dire dans son document de découverte, et ne sert que les lectures.
+
+[cols="2,1,3",options="header"]
+|===
+|Point de terminaison |Niveau |Usage
+|`GET discovery.json` |DOIT |Les points de terminaison, leurs formats et les coordonnées de l’organisme.
+|`GET services.json` |DOIT |Les catégories publiques, selon SRQ-103.
+|`GET services/{service_code}.json` |DOIT |Les questions d’une catégorie qui en a, selon SRQ-104.
+|`GET requests.json` |DOIT |Les requêtes d’une fenêtre, selon SRQ-106 et SRQ-109.
+|`GET requests/{service_request_id}.json` |DOIT |Une requête, par son identifiant public.
+|`POST requests.json` |DEVRAIT |Une nouvelle requête, selon SRQ-105.
+|`GET tokens/{token}.json` |NE DOIT PAS |Chaque nouvelle requête reçoit aussitôt son identifiant public, donc chaque service est du type `realtime`.
+|`GET servicerequestupdates.json` et `POST servicerequestupdates.json` |PEUT |L’extension de mises à jour de mySociety, pour les clients de FixMyStreet.
+|===
+
+== Dérogations aux règles sur les API REST
+
+[[SRQ-102]]
+*SRQ-102.* La façade PEUT s’écarter des règles de la spécification sur les API REST que ce tableau énumère.
+Toute autre règle de cette spécification DOIT encore s’y appliquer, dont API-008, API-060, API-083, API-085, API-091 et API-095.
+
+[cols="2,3",options="header"]
+|===
+|Règles |Ce que fait la façade à la place
+|API-010, API-050 |Le chemin commence par `/open311/v2/`, la version d’Open311, et non la version de la façade.
+|API-013 |Un chemin se termine par `.json`, ou par `.xml` quand le XML est offert.
+|API-015, API-042 |Une liste est un tableau JSON au premier niveau, sans objet de page.
+|API-016, API-017 |Les champs gardent les noms d’Open311, comme `service_request_id`, en snake case.
+|API-022 |La façade sert sa description à `/open311/v2/openapi.json`.
+|API-030 à API-036 |Une erreur est un tableau JSON d’objets avec un `code` et une `description`, selon SRQ-111.
+|API-041, API-044 |Une liste se pagine par une fenêtre de dates et un numéro de page facultatif, selon SRQ-109.
+|API-070 |Un `POST` reçoit un corps dans l’encodage de formulaire HTML, `application/x-www-form-urlencoded`.
+|API-072 |Une réponse ne contient qu’une langue, selon SRQ-110.
+|API-090 |Une application cliente se nomme par l’`api_key` d’Open311, dans le corps d’un `POST`.
+|===
+
+La façade accepte encore un `Idempotency-Key` sur un `POST`, et un client d’Open311 qui n’en envoie jamais fonctionne encore.
+Aucun secret, aucun jeton ni aucun renseignement personnel ne va jamais dans un chemin ou une requête d’URL.
+
+== Services
+
+[[SRQ-103]]
+*SRQ-103.* `services.json` DOIT énumérer chaque catégorie `active` dont la visibilité est `public`, et aucune autre.
+Une catégorie marquée `emergencyRedirect` ou `redirectOnly` NE DOIT PAS y paraître.
+Chaque entrée DOIT reprendre la déclaration comme le dit ce tableau.
+
+[cols="1,3",options="header"]
+|===
+|Champ d’Open311 |Source
+|`service_code` |Le code de la catégorie, sa `skos:notation`.
+|`service_name` |Son libellé dans la langue de la réponse.
+|`description` |Sa définition dans la langue de la réponse.
+|`metadata` |`true` quand la catégorie a des questions, et `false` sinon.
+|`type` |`realtime`.
+|`keywords` |Ses libellés secondaires dans la langue de la réponse, séparés par des virgules.
+|`group` |Le libellé de son concept de tête ou de sa collection, dans la langue de la réponse.
+|===
+
+== Définition de service
+
+[[SRQ-104]]
+*SRQ-104.* `services/{service_code}.json` DOIT donner le `service_code` et un attribut par question de SRQ-022.
+Chaque attribut DOIT reprendre la question comme le dit ce tableau.
+
+[cols="1,3",options="header"]
+|===
+|Champ d’Open311 |Source
+|`variable` |`variable` de la question.
+|`code` |Son code.
+|`datatype` |Son type de données, un des six de SRQ-022.
+|`required` |`required` de la question.
+|`datatype_description` |Une courte aide sur la valeur attendue, dans la langue de la réponse.
+|`order` |Son ordre.
+|`description` |Sa description, dans la langue de la réponse.
+|`values` |Pour une liste, chaque valeur avec une `key` et un `name` dans la langue de la réponse.
+|===
+
+== Nouvelles requêtes
+
+[[SRQ-105]]
+*SRQ-105.* Un `POST` sur `requests.json` DOIT créer une requête avec les vérifications de tout autre canal, selon APP-090.
+Il DOIT reprendre chaque paramètre comme le dit ce tableau.
+La façade NE DOIT PAS garder `device_id` ni `account_id`, sous aucune forme.
+La réponse DOIT être un tableau d’un objet avec `service_request_id` et `service_notice`, et rien d’autre.
+Le `service_request_id` DOIT être l’identifiant public de la nouvelle requête, jamais son numéro de référence.
+
+[cols="1,3",options="header"]
+|===
+|Paramètre d’Open311 |Destination
+|`jurisdiction_id` |Vérifié par rapport au domaine de l’organisme, seulement sur un serveur pour plusieurs organismes.
+|`service_code` |La catégorie, qui DOIT être `active` et `public`.
+|`lat`, `long` |Un point GeoJSON, la longitude d’abord, avec la précision `map-pin` ou `device-gps`.
+|`address_string` |Une adresse que le service géocode, avec la précision `geocoded-address`.
+|`address_id` |Un identifiant d’adresse du registre externe, gardé tel que son émetteur l’écrit.
+|`email`, `phone`, `first_name`, `last_name` |La fiche de l’auteur de SRQ-070, jamais la requête.
+|`device_id`, `account_id` |Ignorés.
+|`description` |La description, avec l’état de modération `pending`.
+|`media_url` |Un média que le service PEUT télécharger et vérifier selon SRQ-083. L’URL elle-même ne devient jamais publique.
+|`attribute[code]` |La réponse à la question de ce code.
+|`api_key` |L’application cliente, dans `clientId`. Elle ne nomme jamais la personne.
+|===
+
+Le `service_notice` contient le texte de l’accusé de réception de SRQ-090, avec la note sur les réclamations au besoin.
+Il PEUT donner le numéro de référence au client qui a fait l’envoi.
+Aucun autre client ne lit jamais cette réponse.
+
+== Requêtes
+
+[[SRQ-106]]
+*SRQ-106.* Chaque requête de `requests.json` et de `requests/{service_request_id}.json` DOIT suivre ce tableau.
+Elle reprend la requête et son problème signalé.
+Elle NE DOIT contenir que les champs de la liste d’autorisation de SRQ-080, sous la forme d’Open311.
+Une requête d’une catégorie `private` ou `staff-only` NE DOIT PAS paraître, et son identifiant DOIT recevoir `404`.
+
+[cols="1,3",options="header"]
+|===
+|Champ d’Open311 |Source
+|`service_request_id` |L’identifiant public de la requête.
+|`status` |`open` ou `closed`, selon SRQ-107.
+|`status_notes` |L’étiquette de SRQ-049, et pour `closed` le motif de fermeture avec sa note publique, dans la langue de la réponse.
+|`service_name`, `service_code` |La catégorie du problème signalé.
+|`description` |La description, seulement quand SRQ-082 le permet. Absente sinon.
+|`agency_responsible` |L’organisme titulaire du problème signalé, ou l’organisme destinataire après un renvoi.
+|`service_notice` |Absent, ou la note de la voie de réclamation de la catégorie.
+|`requested_datetime` |L’instant de réception de la requête, selon DAT-010.
+|`updated_datetime` |L’instant du dernier changement du problème signalé que voit un auteur.
+|`expected_datetime` |L’`expectedAt` du problème signalé, selon SRQ-063.
+|`address` |La rue du lieu généralisé, ou le secteur, selon SRQ-081. Absente pour le niveau `none`.
+|`lat`, `long` |Le point généralisé, selon SRQ-081. Absents pour le niveau `none`.
+|`media_url` |L’adresse de la première version dérivée publique, seulement quand SRQ-082 le permet.
+|===
+
+`address_id`, `zipcode`, `email`, `phone`, `first_name`, `last_name`, `device_id` et `account_id` ne paraissent jamais.
+
+== Statut
+
+[[SRQ-107]]
+*SRQ-107.* Le `status` d’une requête DOIT être `closed` quand son problème signalé est `closed`, et `open` dans tout autre état.
+Aucune autre valeur NE DOIT paraître.
+Les `status_notes` d’une requête `closed` DOIVENT contenir le libellé de son motif de fermeture.
+
+[cols="1,1,2",options="header"]
+|===
+|État du problème signalé |`status` |Statut étendu de mySociety
+|`submitted` |`open` |`OPEN`
+|`triaged`, `assigned` |`open` |`INVESTIGATING`
+|`scheduled` |`open` |`ACTION_SCHEDULED`
+|`in-progress` |`open` |`IN_PROGRESS`
+|`on-hold` |`open` |`INVESTIGATING`
+|`closed`, `completed` |`closed` |`FIXED`
+|`closed`, `duplicate` |`closed` |`DUPLICATE`
+|`closed`, `referred-externally` ou `not-responsible` |`closed` |`NOT_COUNCILS_RESPONSIBILITY`
+|`closed`, `not-actionable`, `unable-to-locate` ou `no-further-action` |`closed` |`NO_FURTHER_ACTION`
+|`closed`, `withdrawn-by-reporter` ou `entered-in-error` |`closed` |`CANCELLED`
+|===
+
+La troisième colonne ne s’applique qu’à l’extension de mySociety, selon SRQ-101.
+Un problème signalé rouvert affiche `open`, et son statut étendu est `REOPEN` jusqu’à sa transition suivante.
+
+== Extensions
+
+[[SRQ-108]]
+*SRQ-108.* La façade DEVRAIT accepter `extensions=true` sur `requests.json` et `requests/{service_request_id}.json`.
+Avec ce paramètre, chaque requête DOIT ajouter un objet `extended_attributes` avec les membres de ce tableau, et rien de personnel.
+
+[cols="1,3",options="header"]
+|===
+|Membre |Source
+|`status_code` |L’état du problème signalé, comme `in-progress`.
+|`closure_reason` |Le code du motif de fermeture, pour `closed`.
+|`issue_id` |L’identifiant public du problème signalé.
+|`duplicate_of` |L’identifiant public du problème signalé conservé, quand une fusion a déplacé la requête.
+|`expected_kind` |`planned` ou `target`, selon SRQ-063.
+|`notes` |Les notes publiques du problème signalé, chacune avec `datetime`, `description` et `type`.
+|===
+
+Chicago, Boston et San Francisco publient un tel historique de notes comme extension d’Open311.
+
+== Consultations
+
+[[SRQ-109]]
+*SRQ-109.* Une consultation de `requests.json` DOIT couvrir au plus 90 jours de `requested_datetime`, et retourner au plus 1 000 requêtes.
+Un profil PEUT fixer des limites plus basses, et une consultation dont la fenêtre est plus longue DOIT recevoir `400`.
+Sans `start_date` ni `end_date`, la fenêtre DOIT être les 90 derniers jours, ou la limite plus basse du profil.
+Un `service_request_id` de plusieurs identifiants DOIT l’emporter sur tout autre paramètre.
+Un `status` valant `open`, `closed` ou les deux DOIT filtrer les requêtes.
+La façade PEUT accepter `page` et `page_size`.
+
+== Langue
+
+[[SRQ-110]]
+*SRQ-110.* La façade DOIT accepter un paramètre `locale` avec une étiquette de langue selon LOC-001.
+Elle DOIT aussi lire `Accept-Language`.
+Sans l’un ni l’autre, elle DOIT répondre dans la première langue du profil de l’organisme.
+Chaque réponse DOIT porter `Content-Language`, selon API-074.
+
+Helsinki accepte un paramètre `locale`, et répond en anglais quand une requête ne nomme aucune langue.
+Un organisme québécois répond en français, puisque le français est la première langue de son profil.
+
+== Erreurs
+
+[[SRQ-111]]
+*SRQ-111.* Une erreur DOIT être un tableau d’objets, chacun avec un `code` et une `description`.
+La description DOIT employer la langue de la réponse.
+Le statut DOIT être `400` pour une requête erronée, et `403` pour une `api_key` absente ou erronée.
+Il DOIT être `404` pour une ressource inconnue ou privée.
+Un `POST` vers une catégorie marquée `emergencyRedirect` DOIT recevoir `400`, avec le numéro d’urgence du profil dans la `description`.
+
+== Description et stabilité
+
+[[SRQ-112]]
+*SRQ-112.* Un organisme DOIT publier la description OpenAPI de sa façade, selon API-020 et API-021.
+La description DOIT suivre `openapi/open311-facade.yaml`, et PEUT ajouter les extensions que l’organisme offre.
+Un organisme DOIT inscrire sa façade dans son inventaire d’interfaces, selon API-096.
+Il DOIT annoncer le retrait d’une façade avec les en-têtes d’API-054 et d’API-055.
+
+Une façade qui disparaît sans préavis brise chaque application qui en dépend.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/index.md[Open311 GeoReport v2], Open311, commit d65f0b9 du 2021-04-30. link:https://web.archive.org/web/20261123022437/https://wiki.open311.org/GeoReport_v2/[Copie archivée de la page du wiki]
+* link:https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/Extensions.md[Open311 GeoReport v2, extensions], Open311, commit d65f0b9.
+* link:https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/Service_Discovery.md[Open311, découverte de services], Open311, commit d65f0b9.
+* link:https://raw.githubusercontent.com/mysociety/open311-adapter/7b3fe4d2f42804fd4814a481c67d90df1deb05fd/perllib/Open311/Endpoint/Service/Role/ExtendedStatus.pm[open311-adapter, ExtendedStatus.pm], mySociety, commit 7b3fe4d.
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/Open311.pm[FixMyStreet, Open311.pm], mySociety, commit 51f43c2.
+* link:https://www.hel.fi/static/avoindata/kanslia/Open311_API_description_011025.pdf[Open311 API description], Ville d’Helsinki, 2025-10-01. link:https://web.archive.org/web/20261209210239/https://www.hel.fi/static/avoindata/kanslia/Open311_API_description_011025.pdf[Copie archivée]
+* link:https://raw.githubusercontent.com/Chicago/open311-api-docs/3c780312eb50ad4c06a90c29841c4d79d0b161f8/docs/service_requests.md[Open311 API documentation, service_requests.md], Ville de Chicago, commit 3c78031.
+* link:https://raw.githubusercontent.com/civicpatches/markaspot/855d8c69b47e50def9201e85bde8c07794e1b378/README.md[Mark-a-Spot, README.md], commit 855d8c6.
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

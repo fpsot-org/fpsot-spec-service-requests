@@ -1,0 +1,48 @@
+[
+  {
+    "service_request_id": "01000001-5a1e-4001-9001-0000000003e9",
+    "status": "closed",
+    "status_notes": "Fermée. Travaux faits.",
+    "service_name": "Nid-de-poule",
+    "service_code": "pothole",
+    "agency_responsible": "Ville de Saint-Exemple",
+    "requested_datetime": "2026-11-02T13:05:00Z",
+    "updated_datetime": "2026-11-05T17:00:00Z",
+    "expected_datetime": "2026-11-05T15:00:00Z",
+    "address": "Rue des Érables",
+    "lat": 45.51234,
+    "long": -73.61234,
+    "extended_attributes": {
+      "status_code": "closed",
+      "closure_reason": "completed",
+      "issue_id": "010001f5-5a1e-41f5-9001-0000000005dd",
+      "expected_kind": "planned",
+      "notes": [
+        {
+          "datetime": "2026-11-05T17:00:00Z",
+          "description": "Travaux faits.",
+          "type": "closure"
+        }
+      ]
+    }
+  },
+  {
+    "service_request_id": "01000002-5a1e-4002-9001-0000000003ea",
+    "status": "closed",
+    "status_notes": "Fermée. Travaux faits.",
+    "service_name": "Nid-de-poule",
+    "service_code": "pothole",
+    "agency_responsible": "Ville de Saint-Exemple",
+    "requested_datetime": "2026-11-03T14:20:00Z",
+    "updated_datetime": "2026-11-05T17:00:00Z",
+    "expected_datetime": "2026-11-05T15:00:00Z",
+    "address": "Rue des Érables",
+    "extended_attributes": {
+      "status_code": "closed",
+      "closure_reason": "completed",
+      "issue_id": "010001f5-5a1e-41f5-9001-0000000005dd",
+      "duplicate_of": "010001f5-5a1e-41f5-9001-0000000005dd",
+      "expected_kind": "planned"
+    }
+  }
+]

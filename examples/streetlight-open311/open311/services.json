@@ -1,0 +1,19 @@
+[
+  {
+    "service_code": "streetlight-out",
+    "service_name": "Réverbère éteint",
+    "description": "Réverbère qui ne s’allume pas, clignote ou reste allumé le jour.",
+    "metadata": true,
+    "type": "realtime",
+    "keywords": "lampe, lumière",
+    "group": "Éclairage"
+  },
+  {
+    "service_code": "graffiti",
+    "service_name": "Graffiti",
+    "description": "Graffiti sur une propriété publique.",
+    "metadata": false,
+    "type": "realtime",
+    "group": "Propreté"
+  }
+]

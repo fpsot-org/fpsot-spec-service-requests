@@ -1,0 +1,46 @@
+{
+  "service_code": "streetlight-out",
+  "attributes": [
+    {
+      "variable": true,
+      "code": "pole-number",
+      "datatype": "string",
+      "required": false,
+      "datatype_description": "Texte libre",
+      "order": 1,
+      "description": "Numéro sur le poteau, si vous en voyez un"
+    },
+    {
+      "variable": true,
+      "code": "lights-out",
+      "datatype": "singlevaluelist",
+      "required": true,
+      "datatype_description": "Choisissez une valeur",
+      "order": 2,
+      "description": "Combien de réverbères de suite sont éteints?",
+      "values": [
+        {
+          "key": "one",
+          "name": "Un"
+        },
+        {
+          "key": "two",
+          "name": "Deux"
+        },
+        {
+          "key": "three-or-more",
+          "name": "Trois ou plus"
+        }
+      ]
+    },
+    {
+      "variable": false,
+      "code": "fallen-pole-note",
+      "datatype": "text",
+      "required": false,
+      "datatype_description": "Information",
+      "order": 3,
+      "description": "Pour un poteau tombé ou un fil sous tension, composez le 911."
+    }
+  ]
+}

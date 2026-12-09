@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme service-request-closure-reasons of the FPSOT service requests specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; service-request-closure-reasons.jsonld and service-request-closure-reasons.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/completed> a skos:Concept ;
+    skos:definition "The body did the work, and recorded how it verified it and who verified it."@en,
+        "L’organisme a fait les travaux, et a consigné comment il l’a vérifié et qui l’a vérifié."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-closure-reasons> ;
+    skos:notation "completed" ;
+    skos:prefLabel "Completed"@en,
+        "Travaux faits"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-closure-reasons> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/duplicate> a skos:Concept ;
+    skos:definition "Another issue covers the same condition at the same place, and the requests of this issue moved to it."@en,
+        "Un autre problème signalé vise la même situation au même endroit, et les requêtes de celui-ci y ont été déplacées."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-closure-reasons> ;
+    skos:notation "duplicate" ;
+    skos:prefLabel "Duplicate"@en,
+        "Doublon"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-closure-reasons> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/entered-in-error> a skos:Concept ;
+    skos:definition "Staff created the issue by mistake."@en,
+        "Le personnel a créé le problème signalé par erreur."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-closure-reasons> ;
+    skos:notation "entered-in-error" ;
+    skos:prefLabel "Entered in error"@en,
+        "Créée par erreur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-closure-reasons> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/no-further-action> a skos:Concept ;
+    skos:definition "The body decided to take no further action for a reason on record, such as planned works."@en,
+        "L’organisme a décidé de ne pas donner suite pour un motif consigné, comme des travaux prévus."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-closure-reasons> ;
+    skos:notation "no-further-action" ;
+    skos:prefLabel "No further action"@en,
+        "Sans suite"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-closure-reasons> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/not-actionable> a skos:Concept ;
+    skos:definition "The body found the condition, and it does not call for work under the standards of the body."@en,
+        "L’organisme a constaté la situation, et elle n’exige pas de travaux selon les normes de l’organisme."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-closure-reasons> ;
+    skos:notation "not-actionable" ;
+    skos:prefLabel "No action warranted"@en,
+        "Aucune intervention requise"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-closure-reasons> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/not-responsible> a skos:Concept ;
+    skos:definition "The condition falls to a private party, such as an owner, and no public body takes it."@en,
+        "La situation relève d’une partie privée, comme un propriétaire, et aucun organisme public ne la prend en charge."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-closure-reasons> ;
+    skos:notation "not-responsible" ;
+    skos:prefLabel "Not a public responsibility"@en,
+        "Hors responsabilité publique"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-closure-reasons> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/referred-externally> a skos:Concept ;
+    skos:definition "Another body is competent, and this body sent the issue to it and told each reporter."@en,
+        "Un autre organisme est compétent, et cet organisme lui a renvoyé le problème signalé et en a avisé chaque auteur."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-closure-reasons> ;
+    skos:notation "referred-externally" ;
+    skos:prefLabel "Referred to another body"@en,
+        "Renvoyée à un autre organisme"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-closure-reasons> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/unable-to-locate> a skos:Concept ;
+    skos:definition "Staff tried to find or reach the condition, could not, and recorded each attempt."@en,
+        "Le personnel a tenté de trouver ou d’atteindre la situation, n’y est pas parvenu, et a consigné chaque tentative."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-closure-reasons> ;
+    skos:notation "unable-to-locate" ;
+    skos:prefLabel "Unable to locate"@en,
+        "Introuvable"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-closure-reasons> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/withdrawn-by-reporter> a skos:Concept ;
+    skos:definition "Each reporter withdrew, and no follower or finding of staff keeps the issue open."@en,
+        "Chaque auteur s’est retiré, et aucune personne abonnée ni constat du personnel ne garde le problème ouvert."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-closure-reasons> ;
+    skos:notation "withdrawn-by-reporter" ;
+    skos:prefLabel "Withdrawn by the reporter"@en,
+        "Retirée par l’auteur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-closure-reasons> .
+
+<https://fpsot.org/vocabularies/service-request-closure-reasons> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "Why an issue of service requests closed (SRQ-042). A profile may refine a reason, never add one."@en,
+        "Pourquoi un problème signalé a été fermé (SRQ-042). Un profil peut préciser un motif, jamais en ajouter."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/completed>,
+        <https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/duplicate>,
+        <https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/entered-in-error>,
+        <https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/no-further-action>,
+        <https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/not-actionable>,
+        <https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/not-responsible>,
+        <https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/referred-externally>,
+        <https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/unable-to-locate>,
+        <https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/withdrawn-by-reporter> ;
+    skos:prefLabel "Closure reasons of an issue"@en,
+        "Motifs de fermeture d’un problème signalé"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the service requests specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les requêtes de service nomment chacun d’eux."@fr .
+

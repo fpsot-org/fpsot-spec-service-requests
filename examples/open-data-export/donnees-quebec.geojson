@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.57001,
+          45.50112
+        ]
+      },
+      "properties": {
+        "ID": "06000001-5a1e-4001-9006-000000001771",
+        "MUNICIPALITE": "Ville de Saint-Exemple",
+        "NATURE": "Requête",
+        "SUJET": "Graffiti",
+        "DATE": "2026-11-04"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.60098,
+          45.52288
+        ]
+      },
+      "properties": {
+        "ID": "06000002-5a1e-4002-9006-000000001772",
+        "MUNICIPALITE": "Ville de Saint-Exemple",
+        "NATURE": "Requête",
+        "SUJET": "Collecte manquée",
+        "DATE": "2026-11-24"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -73.60098,
+          45.52288
+        ]
+      },
+      "properties": {
+        "ID": "06000003-5a1e-4003-9006-000000001773",
+        "MUNICIPALITE": "Ville de Saint-Exemple",
+        "NATURE": "Requête",
+        "SUJET": "Collecte manquée",
+        "DATE": "2026-05-20"
+      }
+    }
+  ]
+}

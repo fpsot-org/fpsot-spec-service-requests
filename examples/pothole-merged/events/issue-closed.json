@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019e0108-0003-7000-8000-000000000003",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.issue.changed",
+  "time": "2026-11-05T17:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e0102-0001-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.issue.changed.schema.json",
+  "data": {
+    "issueId": "019e0102-0001-7000-8000-000000000001",
+    "state": "closed",
+    "closureReason": "completed",
+    "reason": "repair-verified",
+    "changedAt": "2026-11-05T17:00:00Z",
+    "actor": {
+      "actorId": "contremaitre-0107",
+      "role": "staff"
+    }
+  }
+}

@@ -1,0 +1,235 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme service-request-seed-categories of the FPSOT service requests specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; service-request-seed-categories.jsonld and service-request-seed-categories.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/abandoned-vehicle> a skos:Concept ;
+    skos:closeMatch <http://id.esd.org.uk/service/372> ;
+    skos:definition "A vehicle left on a public road for a long time."@en,
+        "Véhicule laissé longtemps sur la voie publique."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "abandoned-vehicle" ;
+    skos:prefLabel "Abandoned vehicle"@en,
+        "Véhicule abandonné"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/blocked-drain> a skos:Concept ;
+    skos:definition "A catch basin or a street drain that is blocked."@en,
+        "Puisard ou grille de rue obstrué."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "blocked-drain" ;
+    skos:prefLabel "Blocked drain"@en,
+        "Puisard obstrué"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/damaged-sign> a skos:Concept ;
+    skos:definition "A road sign or a street name sign that is damaged or missing."@en,
+        "Panneau de signalisation ou plaque de rue endommagé ou manquant."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "damaged-sign" ;
+    skos:prefLabel "Damaged sign"@en,
+        "Panneau endommagé"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/dog-fouling> a skos:Concept ;
+    skos:closeMatch <http://id.esd.org.uk/service/577> ;
+    skos:definition "Dog waste on public property."@en,
+        "Déjections de chien sur une propriété publique."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "dog-fouling" ;
+    skos:prefLabel "Dog fouling"@en,
+        "Déjections canines"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/fallen-tree> a skos:Concept ;
+    skos:definition "A public tree or a large branch that fell or may fall."@en,
+        "Arbre public ou grosse branche tombé ou qui risque de tomber."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "fallen-tree" ;
+    skos:prefLabel "Fallen tree"@en,
+        "Arbre tombé"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/gas-smell> a skos:Concept ;
+    skos:definition "A smell of gas, which calls for the emergency number, never a request."@en,
+        "Odeur de gaz, qui exige le numéro d’urgence, jamais une requête."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "gas-smell" ;
+    skos:prefLabel "Gas smell"@en,
+        "Odeur de gaz"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/graffiti> a skos:Concept ;
+    skos:closeMatch <http://id.esd.org.uk/service/584> ;
+    skos:definition "Graffiti on public property."@en,
+        "Graffiti sur une propriété publique."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "graffiti" ;
+    skos:prefLabel "Graffiti"@en,
+        "Graffiti"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/illegal-dumping> a skos:Concept ;
+    skos:closeMatch <http://id.esd.org.uk/service/587> ;
+    skos:definition "Waste left on public land."@en,
+        "Déchets laissés sur un terrain public."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "illegal-dumping" ;
+    skos:prefLabel "Illegal dumping"@en,
+        "Dépôt sauvage"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/illegal-posting> a skos:Concept ;
+    skos:closeMatch <http://id.esd.org.uk/service/588> ;
+    skos:definition "Posters stuck where posting is not allowed."@en,
+        "Affiches collées là où l’affichage est interdit."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "illegal-posting" ;
+    skos:prefLabel "Illegal posting"@en,
+        "Affichage sauvage"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/litter> a skos:Concept ;
+    skos:closeMatch <http://id.esd.org.uk/service/580> ;
+    skos:definition "Litter on a street, a sidewalk or in a park."@en,
+        "Détritus dans une rue, sur un trottoir ou dans un parc."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "litter" ;
+    skos:prefLabel "Litter"@en,
+        "Détritus"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/missed-collection> a skos:Concept ;
+    skos:broadMatch <http://id.esd.org.uk/service/524> ;
+    skos:definition "Household waste, recycling or compost not collected on the scheduled day."@en,
+        "Ordures ménagères, recyclage ou compost non ramassés le jour prévu."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "missed-collection" ;
+    skos:prefLabel "Missed collection"@en,
+        "Collecte manquée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/noise> a skos:Concept ;
+    skos:closeMatch <http://id.esd.org.uk/service/412> ;
+    skos:definition "Noise that may break a by-law."@en,
+        "Bruit qui peut enfreindre un règlement."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "noise" ;
+    skos:prefLabel "Noise"@en,
+        "Bruit"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/park-maintenance> a skos:Concept ;
+    skos:definition "Grass, a bench, a play area or a path in a park that needs work."@en,
+        "Gazon, banc, aire de jeux ou sentier d’un parc à entretenir."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "park-maintenance" ;
+    skos:prefLabel "Park maintenance"@en,
+        "Entretien de parc"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/pothole> a skos:Concept ;
+    skos:broadMatch <http://id.esd.org.uk/service/557> ;
+    skos:definition "A hole in the surface of a road or a lane."@en,
+        "Trou dans la chaussée d’une rue ou d’une ruelle."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "pothole" ;
+    skos:prefLabel "Pothole"@en,
+        "Nid-de-poule"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/sidewalk-defect> a skos:Concept ;
+    skos:definition "A crack, a lift or a hole in a sidewalk."@en,
+        "Fissure, soulèvement ou trou dans un trottoir."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "sidewalk-defect" ;
+    skos:prefLabel "Sidewalk defect"@en,
+        "Trottoir endommagé"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/snow-clearing> a skos:Concept ;
+    skos:definition "Snow or ice to clear from a street or a sidewalk."@en,
+        "Neige ou glace à enlever d’une rue ou d’un trottoir."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "snow-clearing" ;
+    skos:prefLabel "Snow clearing"@en,
+        "Déneigement"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/street-cleaning> a skos:Concept ;
+    skos:closeMatch <http://id.esd.org.uk/service/582> ;
+    skos:definition "A street or a sidewalk that needs sweeping or washing."@en,
+        "Rue ou trottoir à balayer ou à laver."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "street-cleaning" ;
+    skos:prefLabel "Street cleaning"@en,
+        "Nettoyage de rue"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/streetlight-out> a skos:Concept ;
+    skos:broadMatch <http://id.esd.org.uk/service/564> ;
+    skos:definition "A streetlight that does not light, flickers or stays on by day."@en,
+        "Réverbère qui ne s’allume pas, clignote ou reste allumé le jour."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "streetlight-out" ;
+    skos:prefLabel "Streetlight out"@en,
+        "Réverbère éteint"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/traffic-signal-fault> a skos:Concept ;
+    skos:broadMatch <http://id.esd.org.uk/service/567> ;
+    skos:definition "A traffic signal that is dark, stuck or damaged."@en,
+        "Feu de circulation éteint, bloqué ou endommagé."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "traffic-signal-fault" ;
+    skos:prefLabel "Traffic signal fault"@en,
+        "Feu de circulation défectueux"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories/concepts/water-leak> a skos:Concept ;
+    skos:definition "Water that leaks from a public main or a hydrant."@en,
+        "Eau qui fuit d’une conduite publique ou d’une borne d’incendie."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-seed-categories> ;
+    skos:notation "water-leak" ;
+    skos:prefLabel "Water leak"@en,
+        "Fuite d’eau"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-seed-categories> .
+
+<https://fpsot.org/vocabularies/service-request-seed-categories> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-09"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    dct:references <http://id.esd.org.uk/service/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:changeNote "2026-12-09, 0.1.0: mappings checked against the Local Government Services List, modified 2026-06-26."@en,
+        "2026-12-09, 0.1.0 : correspondances vérifiées dans la Local Government Services List, modifiée le 2026-06-26."@fr ;
+    skos:definition "Common categories of service requests that a body may map its own categories to (SRQ-027). Informative: a body publishes its own scheme."@en,
+        "Catégories courantes de requêtes de service auxquelles un organisme peut lier ses propres catégories (SRQ-027). Informatif : chaque organisme publie son propre schéma."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/abandoned-vehicle>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/blocked-drain>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/damaged-sign>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/dog-fouling>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/fallen-tree>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/gas-smell>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/graffiti>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/illegal-dumping>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/illegal-posting>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/litter>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/missed-collection>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/noise>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/park-maintenance>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/pothole>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/sidewalk-defect>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/snow-clearing>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/street-cleaning>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/streetlight-out>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/traffic-signal-fault>,
+        <https://fpsot.org/vocabularies/service-request-seed-categories/concepts/water-leak> ;
+    skos:prefLabel "Seed categories of service requests"@en,
+        "Catégories de départ des requêtes de service"@fr ;
+    skos:scopeNote "Open list: a minor release can add concepts."@en,
+        "Liste ouverte : une version mineure peut ajouter des concepts."@fr .
+

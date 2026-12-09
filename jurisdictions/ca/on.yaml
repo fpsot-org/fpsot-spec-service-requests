@@ -1,0 +1,28 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# Ontario serves as a benchmark only: this specification has no Ontario profile. e-Laws refuses
+# automated readers, so the research read its Word exports: the Municipal Act, 2001, consolidated
+# 2026-11-15, MFIPPA, consolidated 2026-07-01, and O. Reg. 239/02, consolidated 2018-05-03. The
+# archived copies are copies of those exports. This file is informational and not legal advice.
+code: CA-ON
+name: {en: Ontario, fr: Ontario}
+rows:
+  - id: SRQ-025
+    text: {en: "A claim for the state of a road needs a written notice to the clerk within 10 days, with the date, the time and the place.", fr: "Une réclamation sur l’état d’une route exige un avis écrit au greffier dans les 10 jours, avec la date, l’heure et le lieu."}
+    status: stricter
+    source: {title: "Municipal Act, 2001, S.O. 2001, c. 25, subsection 44(10), Word export of e-Laws", date: "2026-11-15", url: "https://www.ontario.ca/laws/statute/01m25", archive: "https://web.archive.org/web/20261130031514/https://www.ontario.ca/laws/docs/01m25_e.doc"}
+    last_checked: "2026-12-08"
+  - id: SRQ-073
+    text: {en: "A head may refuse a record that would reveal a confidential source in a matter of law enforcement, and the commissioner checks how the head used that discretion.", fr: "Un responsable peut refuser un document qui révélerait une source confidentielle dans une affaire d’application de la loi, et le commissaire vérifie l’usage de ce pouvoir."}
+    status: same
+    source: {title: "Order MO-3309-F, Information and Privacy Commissioner of Ontario", date: "2016-04-29", url: "https://decisions.ipc.on.ca/ipc-cipvp/orders/en/144754/1/document.do", archive: "https://web.archive.org/web/20261209210120/https://decisions.ipc.on.ca/ipc-cipvp/orders/en/144754/1/document.do"}
+    last_checked: "2026-12-08"
+  - id: SRQ-054
+    text: {en: "No general rule obliges a municipality to refer a misdirected request.", fr: "Aucune règle générale n’oblige une municipalité à renvoyer une requête mal adressée."}
+    status: same
+    source: {title: "Municipal Act, 2001, S.O. 2001, c. 25, section 44, which binds the owner of the road, Word export of e-Laws", date: "2026-11-15", url: "https://www.ontario.ca/laws/statute/01m25", archive: "https://web.archive.org/web/20261130031514/https://www.ontario.ca/laws/docs/01m25_e.doc"}
+    last_checked: "2026-12-08"
+  - id: SRQ-060
+    text: {en: "A regulation sets repair times from the moment a municipality becomes aware of a pothole, such as four days on the busiest roads; a report is the clearest proof of awareness.", fr: "Un règlement fixe des délais de réparation à partir du moment où la municipalité apprend l’existence d’un nid-de-poule, comme quatre jours sur les routes les plus fréquentées; un signalement en est la preuve la plus nette."}
+    status: stricter
+    source: {title: "O. Reg. 239/02, Minimum Maintenance Standards for Municipal Highways, section 6, Word export of e-Laws", date: "2018-05-03", url: "https://www.ontario.ca/laws/regulation/020239", archive: "https://web.archive.org/web/20261209210529/https://www.ontario.ca/laws/docs/020239_e.doc"}
+    last_checked: "2026-12-08"

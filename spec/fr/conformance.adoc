@@ -1,0 +1,112 @@
+= Interfaces, événements et conformité
+include::_fpsot-terms.adoc[]
+
+Un organisme peut changer de produit de requêtes de service, et garder ses requêtes, ses problèmes signalés et leur historique.
+Ottawa a changé de système en 2024.
+L’état de ses anciennes requêtes a alors cessé de changer dans ses données ouvertes.
+Cette page fixe l’interface native, les événements, les transmissions et les données d’essai qui les prouvent.
+
+== Interfaces
+
+[[SRQ-120]]
+*SRQ-120.* Une interface native DOIT créer chaque requête et chaque fermeture avec `POST`.
+Il en va de même pour chaque déplacement, fusion, transfert interne, renvoi et tentative.
+Elle DOIT accepter un `Idempotency-Key` sur chacun, selon API-060 à API-063.
+Un changement à un problème signalé DOIT porter `If-Match` avec sa dernière étiquette d’entité, selon API-008 et API-009.
+Une fermeture, une fusion ou un retrait DOIT être une nouvelle donnée, jamais un `DELETE`.
+Une recherche sur des renseignements personnels DOIT employer `POST`, selon API-049.
+
+== Événements
+
+[[SRQ-121]]
+*SRQ-121.* Le service DOIT envoyer les événements de ce tableau comme CloudEvents, selon API-100 à API-104.
+Les données de chaque type DOIVENT suivre son schéma JSON dans `registry/events/`, selon API-103.
+Le `subject` de chaque événement DOIT être l’identifiant du problème signalé.
+Il DOIT être l’identifiant de l’opération pour `operation.changed`, et de la réorientation pour `intake.redirected`.
+Les données NE DOIVENT contenir que des identifiants, des codes et des instants.
+
+Les données DOIVENT nommer leur acteur par un identifiant opaque et un rôle, selon OBS-092.
+Elles NE DOIVENT PAS contenir un numéro de référence, un nom, des coordonnées, une adresse, un point ou une description.
+Elles NE DOIVENT PAS non plus nommer un membre du personnel.
+
+Chaque événement DOIT aussi être un événement métier selon OBS-070, dont l’objet principal est le problème signalé, selon OBS-079.
+
+[cols="2,3",options="header"]
+|===
+|Type |Quand
+|`org.fpsot.service-requests.request.received` |Une requête arrive, selon SRQ-031.
+|`org.fpsot.service-requests.request.moved` |Une fusion ou une personne déplace une requête vers un autre problème signalé, selon SRQ-037.
+|`org.fpsot.service-requests.issue.changed` |Un problème signalé s’ouvre, change d’état, se ferme ou rouvre, selon SRQ-041 à SRQ-047.
+|`org.fpsot.service-requests.issue.flagged` |Un indicateur est levé ou retiré, selon SRQ-055.
+|`org.fpsot.service-requests.owner.changed` |Le titulaire change par acheminement, tri ou transfert interne, selon SRQ-050 à SRQ-053.
+|`org.fpsot.service-requests.category.changed` |La catégorie d’un problème signalé change, selon SRQ-053.
+|`org.fpsot.service-requests.referral.sent` |Un renvoi envoie le problème signalé à un autre organisme, selon SRQ-054.
+|`org.fpsot.service-requests.attempt.recorded` |Une visite ou une inspection consigne son résultat, selon SRQ-045.
+|`org.fpsot.service-requests.closure.contested` |Un auteur conteste une fermeture, selon SRQ-048.
+|`org.fpsot.service-requests.target.changed` |Un décompte commence, s’arrête, est suspendu ou reprend, ou la date prévue change, selon SRQ-061 à SRQ-063.
+|`org.fpsot.service-requests.operation.changed` |Une opération est déclarée ou prend fin, selon SRQ-062.
+|`org.fpsot.service-requests.handoff.created` |Un problème signalé lance une donnée dans une autre spécification ou un autre système, selon SRQ-038.
+|`org.fpsot.service-requests.follower.changed` |Une personne commence ou cesse de suivre un problème signalé, selon SRQ-036.
+|`org.fpsot.service-requests.media.moderated` |Une description ou un média change d’état de modération, selon SRQ-082.
+|`org.fpsot.service-requests.disclosure.decided` |Une décision sur la communication d’une source confidentielle est prise, selon SRQ-073.
+|`org.fpsot.service-requests.intake.redirected` |Une catégorie d’urgence ou de réorientation arrête une réception, selon SRQ-024 et SRQ-026.
+|===
+
+Un consommateur lit le problème signalé par son identifiant, avec sa propre autorisation.
+
+== Transmissions
+
+[[SRQ-122]]
+*SRQ-122.* Un service de requêtes DOIT remettre chaque donnée à la spécification ou au système responsable.
+Il le fait selon SRQ-002 et SRQ-038.
+Une décision sur une partie va à une demande, et une enquête à une affaire.
+Une visite va à un rendez-vous, et le travail sur le terrain à un bon de travail.
+Le service de requêtes NE DOIT PAS fixer l’état d’une affaire, d’une demande, d’un rendez-vous ou d’un bon de travail.
+Il lit chacun auprès de son responsable.
+
+== Données d’essai
+
+[[SRQ-123]]
+*SRQ-123.* Une suite de conformité DOIT contenir des catégories avec leurs règles d’acheminement, et des requêtes avec leurs problèmes signalés.
+Elle DOIT contenir des fusions, des transferts internes, des renvois et des fermetures.
+Elle DOIT contenir les réponses de la façade Open311 et une exportation en données ouvertes.
+Elle DOIT aussi contenir des scénarios en anglais et en français, selon TST-020 à TST-036.
+Chaque scénario DOIT indiquer ses dates, ses états et ses identifiants publics.
+Un producteur DEVRAIT tester chaque événement par rapport au schéma de son type, selon TST-043.
+
+Le dossier `examples/` contient les premières données d’essai de ce genre.
+Le script `examples/test-examples.sh` vérifie que la vérification rejette des copies altérées.
+
+[[SRQ-124]]
+*SRQ-124.* Les données d’essai, les exemples et les tests DOIVENT employer seulement des données synthétiques, selon TST-050.
+Les personnes, les coordonnées, les numéros de référence, les adresses et les organismes DOIVENT être fictifs.
+Les domaines DOIVENT être ceux que les normes réservent à la documentation.
+
+== Migration et remplacement
+
+[[SRQ-125]]
+*SRQ-125.* Un organisme qui passe à un autre produit DOIT transférer chaque problème signalé ouvert.
+Il DOIT le transférer avec ses requêtes et tout son historique.
+Le problème signalé DOIT garder ses identifiants, ses instants de réception, ses décomptes et ses fermetures.
+L’état des problèmes signalés transférés DOIT continuer de changer après la migration, dans chaque interface et dans les données ouvertes.
+Un produit qui en remplace un autre DOIT réussir la même suite, selon TST-045.
+
+== Adaptateurs
+
+[[SRQ-126]]
+*SRQ-126.* Un service PEUT offrir un adaptateur vers FixMyStreet, vers Signalen ou vers un autre produit.
+Un tel adaptateur DOIT relier chaque exigence qu’il revendique à une règle de cette spécification.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[311 Service Requests, métadonnées de l’élément], Ville d’Ottawa, données ouvertes. link:https://web.archive.org/web/20261209210440/https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

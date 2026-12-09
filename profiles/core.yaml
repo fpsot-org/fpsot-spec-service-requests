@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Core profile of the FPSOT service requests specification (SRQ-010, SRQ-014), in the form of the
+# class ServiceRequestProfile of model/service-requests.yaml. Released apart from the core rules
+# (SRQ-011).
+# It holds no value of a law: no source, no emergency number, no short code, no claims route, no
+# referral duty, no language, no confidential-source basis and no retention rule. It sets the
+# defaults that apply when no other profile or category sets a value: anonymous reports allowed for
+# public space; the published location near a home moved to the middle of the nearest street
+# segment longer than 45 meters; no public text or media; a confidential source in each category
+# that can lead to enforcement; a referral that a body should make; a warning, never a merge, on a
+# possible duplicate; and a query of the facade of at most 90 days and 1000 requests, as in
+# Open311 GeoReport v2.
+code: core
+version: 0.1.0
+title: {en: Core profile, fr: Profil de base}
+defaults:
+  anonymity: allowed
+  generalizationMethod: segment-midpoint-45m
+  publishText: false
+  publishMedia: false
+  confidentialSourceWhenEnforcement: true
+  referralStrength: should
+  duplicateAction: warn
+  queryLimits: {maxDays: 90, maxResults: 1000}

@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Jurisdiction profile of the FPSOT service requests specification (SRQ-010 to SRQ-013), in the
+# form of the class ServiceRequestProfile of model/service-requests.yaml. Released apart from the
+# core rules (SRQ-011). A thin profile for federal bodies of Canada that take reports from the
+# public, such as a national park that takes reports of hazards on its trails.
+# The research read the federal statutes at the Justice Laws Website, current to 2026-11-12, and
+# Telecom Decision CRTC 2004-71 in an archived copy of 2017. The Privacy Regulations were read for
+# the applications specification, current to 2026-10-29. Not legal advice.
+# 311 is a municipal number: the regulator assigned it to municipal services that are not
+# emergencies, so a federal body names no short code. Federal law sets no claims route for a
+# report, no general duty to refer and no open-data standard for reports, so this profile names
+# none.
+code: ca-federal
+version: 0.1.0
+title: {en: Canada federal profile, fr: Profil fédéral canadien}
+jurisdiction: CA
+sources:
+  - id: official-languages-act
+    title: "Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.), Part IV, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html"
+    archive: "https://web.archive.org/web/20261204033516/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: access-to-information-act
+    title: "Access to Information Act, R.S.C. 1985, c. A-1, paragraph 16(1)(c), current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"
+    archive: "https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: privacy-act
+    title: "Privacy Act, R.S.C. 1985, c. P-21, sections 4 to 8 and paragraph 22(1)(b), current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html"
+    archive: "https://web.archive.org/web/20261109115451/https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: privacy-regulations
+    title: "Privacy Regulations, SOR/83-508, section 4, current to 2026-10-29"
+    url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-83-508/FullText.html"
+    archive: "https://web.archive.org/web/20260307024532/https://laws-lois.justice.gc.ca/eng/regulations/sor-83-508/FullText.html"
+    date: "2026-10-29"
+    verification: read
+  - id: crtc-2004-71
+    title: "Telecom Decision CRTC 2004-71, Assignment of 311 for non-emergency municipal government services, 2004-11-05"
+    url: "https://crtc.gc.ca/eng/archive/2004/dt2004-71.htm"
+    archive: "https://web.archive.org/web/20240719212403/https://crtc.gc.ca/eng/archive/2004/dt2004-71.htm"
+    date: "2004-11-05"
+    verification: read
+emergencyContacts:
+  - {code: emergency-911, number: "911", label: {en: "Emergency: call 911", fr: "Urgence : composez le 911"}, sourceId: crtc-2004-71}
+languages:
+  - {language: en, designation: false, sourceId: official-languages-act}
+  - {language: fr, designation: false, sourceId: official-languages-act}
+languageRules:
+  - code: official-languages-service
+    summary: {en: "A federal institution serves the public in English or French, as the person chooses, where Part IV of the act applies.", fr: "Une institution fédérale sert le public en français ou en anglais, au choix de la personne, là où la partie IV de la loi s’applique."}
+    sourceIds: [official-languages-act]
+confidentialSourceBases:
+  - {code: atia-16-1-c, sourceId: access-to-information-act}
+  - {code: privacy-act-22-1-b, sourceId: privacy-act}
+retentionRules:
+  - {code: privacy-floor-reporter, part: reporter-data, period: P2Y, trigger: last-use, disposition: destroy, scheduleRef: "Disposition authority of the institution, with the floor of SOR/83-508 s. 4", sourceIds: [privacy-regulations]}
+rules:
+  - code: no-311
+    summary: {en: "311 is assigned to municipal services, so a federal body publishes its own channels.", fr: "Le 311 est attribué aux services municipaux, de sorte qu’un organisme fédéral publie ses propres canaux."}
+    sourceIds: [crtc-2004-71]
+  - code: confidential-source
+    summary: {en: "An institution may refuse information that would reveal a confidential source in a matter of law enforcement.", fr: "Une institution peut refuser des renseignements qui révéleraient une source confidentielle dans une affaire d’application de la loi."}
+    sourceIds: [access-to-information-act, privacy-act]
+  - code: collection-notice
+    summary: {en: "An institution collects only what an operating program needs, and tells the person the purpose.", fr: "Une institution ne recueille que ce dont un programme a besoin, et informe la personne de la fin visée."}
+    sourceIds: [privacy-act]

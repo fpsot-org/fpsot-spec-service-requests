@@ -1,0 +1,109 @@
+= Jurisdiction profiles
+include::_fpsot-terms.adoc[]
+
+The jurisdictions that the research compared share the mechanics of a service request and split on every legal value.
+Québec asks for a written notice of a claim to the clerk within 15 days, and Ontario within 10 days.
+France obliges a body to send a misdirected request to the competent body, and Canada has no such general rule.
+Québec keeps a request for three years after it closes, and call recordings for three months.
+
+No single rule could serve all of them.
+This page therefore keeps each legal value and each legal rule in a jurisdiction profile, apart from the core rules.
+A profile states the practice of {abbr-fpsot-first}, and it is not legal advice.
+
+== Profile files
+
+[[SRQ-010]]
+*SRQ-010.* Each {term-deploying-body} MUST name the profiles whose law applies to each of its categories.
+Each profile MUST be a file of the class `ServiceRequestProfile` of `model/service-requests.yaml`, in the folder `profiles/`.
+Each profile MUST list its sources, and mark each one read or `to-be-verified`.
+A source that the research read MUST state the date of the text in force.
+APP-010 asks the same of a profile of applications.
+
+[cols="2,3,4",options="header"]
+|===
+|Profile |Applies to |Content of this release
+|`core` |Every category |The defaults of SRQ-014, with no value of a law.
+|`ca-federal` |Federal bodies of Canada that take reports, such as a park that takes reports of trail hazards |The emergency number, the official languages, the confidential source of the access and privacy acts, and a note that 311 is a municipal number.
+|`ca-qc` |Municipal bodies of Québec |The emergency number and 311, the claims route, the language of designation, the confidential source, the retention rules, the open-data standard and the ombudsman.
+|===
+
+Ontario and France appear only in the comparison data of `jurisdictions/`.
+Ontario serves as a benchmark, since a regulation there sets the time to repair a pothole or a streetlight.
+France sets a general duty to refer a misdirected request, which the comparison shows.
+
+== Sources, dates and versions
+
+[[SRQ-011]]
+*SRQ-011.* Each rule and each value of a profile MUST cite one of the sources of that profile.
+Each profile MUST have its own version number under Semantic Versioning 2.0.0, apart from the version of this specification.
+A release that removes or relaxes a value of the same profile MUST take a new major version.
+
+A profile changes when a law changes.
+The rules of this specification then stay the same.
+
+== No law in the core
+
+[[SRQ-012]]
+*SRQ-012.* A request service MUST take each legal value from a profile, and MUST NOT hard-code one.
+The legal values are these.
+
+* The emergency number that intake shows, and any short code such as 311.
+* The claims route, with its notice period.
+* Whether a body must refer a request for a matter outside its competence.
+* The languages, the language of designation, and when another language may serve a person.
+* The bases on which a body may refuse to disclose a confidential source.
+* How long each part of the record stays, with the rule of the schedule.
+* The open-data standard that the export maps to, and the legal basis for publishing it.
+* The calendars on which a target counts, by reference to a profile of the applications specification.
+
+A profile MUST point to each calendar by reference, under CAS-012, and MUST NOT copy its holidays.
+A profile MUST NOT relax a MUST of the core rules.
+
+A wrong emergency number in code would reach every body that runs the code.
+In a profile, it reaches only the bodies of that jurisdiction, and its source shows where it comes from.
+
+== Missing values
+
+[[SRQ-013]]
+*SRQ-013.* A category MUST NOT become `active` while a value that it needs is missing from its profiles.
+A category flagged `emergencyRedirect` needs an emergency number.
+A category flagged `damageClaimRelevant` needs a claims route.
+A target that counts in working days needs a calendar.
+The service MUST NOT assume such a value.
+
+APP-013 and CAS-013 refer a missing date to a person.
+A missing emergency number cannot wait for a person, so the category waits instead.
+
+== Defaults
+
+[[SRQ-014]]
+*SRQ-014.* Each request service MUST also follow the `core` profile, which sets these defaults.
+Each category MUST name `core` among its profiles.
+
+* A person may report a condition of public space without giving a name or a contact, under SRQ-072.
+* A published location near a home sits in the middle of the nearest street segment over 45 meters, under SRQ-081.
+* Free text and media are not public, under SRQ-082.
+* A reporter in a category flagged `enforcementCapable` is a confidential source, under SRQ-073.
+* A body SHOULD refer a request for a matter outside its competence, under SRQ-054.
+* A possible duplicate raises a warning, and nothing merges two issues on its own, under SRQ-037.
+* A query of the facade covers at most 90 days and 1,000 requests, under SRQ-109.
+
+The `core` profile holds no source, no emergency number, no claims route and no retention rule.
+These defaults state the practice of {abbr-fpsot}, not a law.
+The rule of 45 meters comes from the open data of Montréal.
+Montréal moves each point to the middle of such a segment.
+
+== References
+
+=== Informative
+
+* link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Archived copy]
+* link:https://donnees.montreal.ca/dataset/requete-311[Demandes de services citoyennes (Requêtes 311)], Ville de Montréal, open data, metadata read 2026-12-08. link:https://web.archive.org/web/20260315195737/https://donnees.montreal.ca/dataset/requete-311[Archived copy of 2026-03-15, older than the text read]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

@@ -1,33 +1,41 @@
-= FPSOT specification template
+= FPSOT service requests specification
 
-This repository is the starting point for an FPSOT specification.
-Create a new repository from it, then replace this text.
-
-== Start a specification
-
-. Set `SPEC_PREFIX` in `.github/workflows/ci.yml` to the three-letter prefix of the requirement IDs.
-. Replace the titles in `spec/`, `docs/antora.yml`, `publiccode.yml`, `AGENTS.md`, `NOTICE` and `skill/SKILL.md`.
-. Replace the example requirement TPL-001 and the example row in `jurisdictions/baseline.yaml`.
-. List each spec page in `spec/<lang>/book.adoc`. The glossary stays the last include.
-
-Each page ends with a document history.
-Each guide page sets `:page-type:` to tutorial, how-to, reference or explanation.
-Write abbreviations and defined terms as `{abbr-…}` and `{term-…}` from the term base of `fpsot-spec-writing`.
-Write English in US spelling.
-Each page that cites outside sources ends with a References section, right before its document history.
-Each code block names its language, such as `[source,text]` or `[source,plantuml]`.
-The continuous integration writes `_fpsot-terms.adoc`, the glossaries and the comparison pages. Git ignores them.
+Rules for software that takes in and handles the service requests of a public body: reports of a condition of public space, such as a pothole or a streetlight out, and requests for a routine public service, such as a missed collection.
+Each report of one person is a request, and each request belongs to one issue: the condition in one place, with its states, its one owner and its clock.
+An issue closes with one reason of a closed list, and a completed closure records how the body verified the work.
+A transfer keeps the clock, a referral to another body closes the issue here and tells the reporter, and a merge of duplicates deletes nothing.
+The identity and contact of a reporter stay in a restricted record, and public pages, open data and the Open311 facade show only a whitelist with generalized locations.
+An Open311 GeoReport v2 facade in JSON maps the seven states of an issue down to `open` and `closed`, and always gives the closure reason.
+Every legal value, such as the emergency number, the claims route or the retention, lives in a jurisdiction profile.
+Version 0.1 is a draft.
 
 == Implement this spec
 
 Read the normative text in `spec/en/` or `spec/fr/`.
-Each requirement has an ID, such as `XYZ-001`.
-Check your implementation against every requirement.
+Each requirement has an ID from `SRQ-001` to `SRQ-126`.
+
+* State your conformance classes, respect the boundary with applications and cases, and never claim that a request meets a law (SRQ-001 to SRQ-007).
+* Take every emergency number, claims route, referral duty, language rule and retention rule from a jurisdiction profile (SRQ-010 to SRQ-014). The profiles are data files in `profiles/`.
+* Publish your categories as a concept scheme with a versioned declaration each; stop intake for emergencies; never treat a request as a claim (SRQ-020 to SRQ-028).
+* Keep each report as a request with a private reference and a public id, under one issue; merge duplicates only by a person (SRQ-030 to SRQ-039).
+* Move issues along seven states, close with one coded reason and its proof, reopen and contest without a new record (SRQ-040 to SRQ-049).
+* Route by rules as data, give each open issue one owner, transfer without a new clock, refer and close, flag stale issues (SRQ-050 to SRQ-056).
+* Declare targets, run clocks that never restart, suspend for declared operations, publish honest figures (SRQ-060 to SRQ-066).
+* Keep reporters in a restricted record, protect confidential sources, accept anonymous reports, retain by part (SRQ-070 to SRQ-076).
+* Publish only the whitelist, with generalized locations, moderated text and stripped media (SRQ-080 to SRQ-084).
+* Acknowledge, notify each change and each closure, in the language of the reporter, on accessible channels (SRQ-090 to SRQ-095).
+* Serve the Open311 facade, described in `openapi/open311-facade.yaml` (SRQ-100 to SRQ-112).
+* Offer interfaces that never delete, send the events, hand off, test on synthetic fixtures and migrate with the whole history (SRQ-120 to SRQ-126).
+* Run `bash examples/test-examples.sh` to check the example files, after `pip install --require-hashes -r examples/requirements.txt`.
 
 == Adopt this spec
 
-Read the guides in `docs/modules/en/pages/` or `docs/modules/fr/pages/`.
-They explain what the spec gives your organization and how to require it.
+Read the guide in `docs/modules/en/pages/index.adoc` or `docs/modules/fr/pages/index.adoc`.
+It takes a body through every step, with eight synthetic examples.
+A request for proposals can require a request service, a front end, an Open311 facade, a profile or an operator to meet the conformance classes of SRQ-003.
+The comparison data in `jurisdictions/` shows how Canada, Québec, Ontario and France handle the same topics.
+The pages `alignment.adoc` and `questions-for-counsel.adoc` are informative, and the latter lists the legal questions that a lawyer must settle.
+This specification is not legal advice.
 
 == Layout
 
@@ -36,10 +44,28 @@ They explain what the spec gives your organization and how to require it.
 | Folder | Content
 
 | `spec/`
-| Normative text, in English and French. `book.adoc` joins the pages into one book.
+| Normative text, in English and French. `book.adoc` joins the pages into one book, published as PDF with each release.
 
 | `docs/`
 | Guides, in the Antora folder layout.
+
+| `model/`
+| The LinkML model of service requests, and unchanged copies of the data types, party, applications and case models with their own imports.
+
+| `profiles/`
+| The jurisdiction profiles, each released apart from the core rules.
+
+| `vocabularies/`
+| The concept schemes of closure reasons, request sources, publication levels and seed categories, in Turtle, JSON-LD and CSV.
+
+| `openapi/`
+| The OpenAPI description of the Open311 facade.
+
+| `registry/`
+| The JSON Schemas of the data of each event type.
+
+| `examples/`
+| Synthetic categories, requests, issues, closures, merges, transfers, referrals, suspensions, open data and answers of the facade, with their check, its test and scenarios in English and French.
 
 | `skill/`
 | The agent skill: a short summary that cites requirement IDs.
@@ -48,10 +74,10 @@ They explain what the spec gives your organization and how to require it.
 | Machine-checkable rules.
 
 | `diagrams/`
-| PlantUML sources and their rendered SVG files.
+| PlantUML sources of the state diagram of an issue and of the status mapping of the facade. The continuous integration renders the SVG files.
 
 | `jurisdictions/`
-| Comparison data per jurisdiction. `baseline.yaml` lists the compared requirements.
+| Comparison data: how each government handles the same topics.
 |===
 
 == License

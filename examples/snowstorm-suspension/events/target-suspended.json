@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019e0508-0002-7000-8000-000000000002",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.target.changed",
+  "time": "2026-12-14T10:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e0502-0002-7000-8000-000000000002",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.target.changed.schema.json",
+  "data": {
+    "issueId": "019e0502-0002-7000-8000-000000000002",
+    "targetCode": "clear",
+    "change": "suspended",
+    "operationId": "019e050d-0001-7000-8000-000000000001",
+    "changedAt": "2026-12-14T10:00:00Z",
+    "actor": {
+      "actorId": "chef-deneigement-0001",
+      "role": "staff"
+    }
+  }
+}

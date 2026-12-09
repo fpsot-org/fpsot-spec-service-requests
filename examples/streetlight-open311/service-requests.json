@@ -1,0 +1,527 @@
+{
+  "exportedAt": "2026-11-12T15:00:00Z",
+  "categories": [
+    {
+      "code": "streetlight-out",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Streetlight out",
+        "fr": "Réverbère éteint"
+      },
+      "definition": {
+        "en": "A streetlight that does not light, flickers or stays on by day.",
+        "fr": "Réverbère qui ne s’allume pas, clignote ou reste allumé le jour."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": true,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "streetlight-out",
+      "group": {
+        "en": "Lighting",
+        "fr": "Éclairage"
+      },
+      "keywords": {
+        "en": "lamp, light",
+        "fr": "lampe, lumière"
+      },
+      "attributes": [
+        {
+          "code": "pole-number",
+          "datatype": "string",
+          "variable": true,
+          "required": false,
+          "order": 1,
+          "description": {
+            "en": "Number on the pole, if you see one",
+            "fr": "Numéro sur le poteau, si vous en voyez un"
+          }
+        },
+        {
+          "code": "lights-out",
+          "datatype": "singlevaluelist",
+          "variable": true,
+          "required": true,
+          "order": 2,
+          "description": {
+            "en": "How many lights are out in a row?",
+            "fr": "Combien de réverbères de suite sont éteints?"
+          },
+          "values": [
+            {
+              "key": "one",
+              "name": {
+                "en": "One",
+                "fr": "Un"
+              }
+            },
+            {
+              "key": "two",
+              "name": {
+                "en": "Two",
+                "fr": "Deux"
+              }
+            },
+            {
+              "key": "three-or-more",
+              "name": {
+                "en": "Three or more",
+                "fr": "Trois ou plus"
+              }
+            }
+          ]
+        },
+        {
+          "code": "fallen-pole-note",
+          "datatype": "text",
+          "variable": false,
+          "required": false,
+          "order": 3,
+          "description": {
+            "en": "For a fallen pole or a live wire, call 911.",
+            "fr": "Pour un poteau tombé ou un fil sous tension, composez le 911."
+          }
+        }
+      ],
+      "targets": [
+        {
+          "code": "repair",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P10D",
+          "targetPercent": 90
+        }
+      ]
+    },
+    {
+      "code": "graffiti",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Graffiti",
+        "fr": "Graffiti"
+      },
+      "definition": {
+        "en": "Graffiti on public property.",
+        "fr": "Graffiti sur une propriété publique."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "graffiti",
+      "group": {
+        "en": "Cleanliness",
+        "fr": "Propreté"
+      },
+      "targets": [
+        {
+          "code": "removal",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P14D",
+          "targetPercent": 90
+        }
+      ]
+    },
+    {
+      "code": "noise",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Noise",
+        "fr": "Bruit"
+      },
+      "definition": {
+        "en": "Noise that may break a by-law.",
+        "fr": "Bruit qui peut enfreindre un règlement."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "private",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": true,
+      "redirectOnly": false,
+      "publicationLevel": "none",
+      "tiedToDwelling": true,
+      "anonymity": "contact-required",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "anonymityReason": {
+        "en": "A by-law officer may need to reach you to confirm the facts.",
+        "fr": "Un inspecteur peut devoir vous joindre pour confirmer les faits."
+      },
+      "seedMatch": "noise",
+      "targets": [
+        {
+          "code": "first-contact",
+          "startEvent": "first-request-received",
+          "stopEvent": "first-inspection",
+          "target": "P5D",
+          "targetPercent": 90
+        }
+      ]
+    },
+    {
+      "code": "gas-smell",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Gas smell",
+        "fr": "Odeur de gaz"
+      },
+      "definition": {
+        "en": "A smell of gas.",
+        "fr": "Odeur de gaz."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": true,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P1D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "gas-smell"
+    }
+  ],
+  "routingRules": [
+    {
+      "code": "rr-streetlight",
+      "version": "1.0.0",
+      "categoryCode": "streetlight-out",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000013",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "eclairage"
+    },
+    {
+      "code": "rr-graffiti",
+      "version": "1.0.0",
+      "categoryCode": "graffiti",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "proprete"
+    },
+    {
+      "code": "rr-noise",
+      "version": "1.0.0",
+      "categoryCode": "noise",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000014",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "nuisances"
+    }
+  ],
+  "requests": [
+    {
+      "id": "019e0201-0001-7000-8000-000000000001",
+      "publicId": "02000001-5a1e-4001-9002-0000000007d1",
+      "reference": "HSVG-THFV-E",
+      "categoryCode": "streetlight-out",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0202-0001-7000-8000-000000000001",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-10T01:12:00Z",
+      "receiptId": "019e0209-0001-7000-8000-000000000001",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-10T01:12:00Z",
+      "updatedAt": "2026-11-10T01:12:00Z",
+      "reporterId": "019e0203-0001-7000-8000-000000000001",
+      "clientId": "appli-quartier",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.55402,
+            45.50817
+          ]
+        },
+        "precision": "device-gps"
+      },
+      "description": "Deux réverbères éteints devant le parc, côté nord.",
+      "descriptionModeration": "published",
+      "answers": [
+        {
+          "code": "lights-out",
+          "value": "two"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "019e0202-0001-7000-8000-000000000001",
+      "publicId": "020001f5-5a1e-41f5-9002-0000000009c5",
+      "categoryCode": "streetlight-out",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.55402,
+            45.50817
+          ]
+        },
+        "precision": "device-gps"
+      },
+      "firstReceivedAt": "2026-11-10T01:12:00Z",
+      "state": "scheduled",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-10T01:12:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "triaged",
+          "at": "2026-11-10T14:00:00Z",
+          "actor": {
+            "actorId": "agent-eclairage-0008",
+            "role": "staff"
+          },
+          "reason": "category-confirmed"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-11-10T14:05:00Z",
+          "actor": {
+            "actorId": "agent-eclairage-0008",
+            "role": "staff"
+          },
+          "reason": "crew-assigned"
+        },
+        {
+          "state": "scheduled",
+          "at": "2026-11-11T15:00:00Z",
+          "actor": {
+            "actorId": "contremaitre-0031",
+            "role": "staff"
+          },
+          "reason": "repair-planned"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000013",
+            "queueCode": "eclairage"
+          },
+          "at": "2026-11-10T01:12:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-streetlight"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000013",
+            "assigneeActorId": "contremaitre-0031"
+          },
+          "at": "2026-11-10T14:05:00Z",
+          "actor": {
+            "actorId": "agent-eclairage-0008",
+            "role": "staff"
+          },
+          "reason": "assigned"
+        }
+      ],
+      "lastActAt": "2026-11-11T15:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-10T01:12:00Z",
+      "updatedAt": "2026-11-11T15:00:00Z",
+      "owner": {
+        "unitPartyId": "019e0000-0000-7000-8000-000000000013",
+        "assigneeActorId": "contremaitre-0031"
+      },
+      "firstActionAt": "2026-11-10T14:00:00Z",
+      "plannedAt": "2026-11-13T15:00:00Z",
+      "expectedAt": "2026-11-13T15:00:00Z",
+      "expectedKind": "planned",
+      "clocks": [
+        {
+          "targetCode": "repair",
+          "startedAt": "2026-11-10T01:12:00Z",
+          "history": {
+            "code": "repair",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-10T01:12:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-20T01:12:00Z"
+        }
+      ]
+    }
+  ],
+  "reporters": [
+    {
+      "id": "019e0203-0001-7000-8000-000000000001",
+      "language": "fr",
+      "confidentialSource": false,
+      "createdAt": "2026-11-10T01:12:00Z",
+      "updatedAt": "2026-11-10T01:12:00Z",
+      "email": "vigie.quartier@courriel.example.org"
+    }
+  ],
+  "notices": [
+    {
+      "id": "019e0204-0001-7000-8000-000000000001",
+      "kind": "acknowledgment",
+      "issueId": "019e0202-0001-7000-8000-000000000001",
+      "recipientId": "019e0203-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-11-10T01:12:03Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0201-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0204-0002-7000-8000-000000000002",
+      "kind": "state-change",
+      "issueId": "019e0202-0001-7000-8000-000000000001",
+      "recipientId": "019e0203-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-state-change",
+      "sentAt": "2026-11-10T14:06:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0201-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0204-0003-7000-8000-000000000003",
+      "kind": "state-change",
+      "issueId": "019e0202-0001-7000-8000-000000000001",
+      "recipientId": "019e0203-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-state-change",
+      "sentAt": "2026-11-11T15:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0201-0001-7000-8000-000000000001"
+    }
+  ]
+}

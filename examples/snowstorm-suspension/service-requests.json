@@ -1,0 +1,716 @@
+{
+  "exportedAt": "2026-12-17T21:00:00Z",
+  "categories": [
+    {
+      "code": "snow-clearing",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Snow clearing",
+        "fr": "Déneigement"
+      },
+      "definition": {
+        "en": "Snow or ice to clear from a street or a sidewalk.",
+        "fr": "Neige ou glace à enlever d’une rue ou d’un trottoir."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P7D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "snow-clearing",
+      "targets": [
+        {
+          "code": "clear",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P2D",
+          "targetPercent": 90
+        }
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "code": "rr-snow",
+      "version": "1.0.0",
+      "categoryCode": "snow-clearing",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "deneigement"
+    }
+  ],
+  "operations": [
+    {
+      "id": "019e050d-0001-7000-8000-000000000001",
+      "code": "deneigement-2026-12-14",
+      "kind": "snow-operation",
+      "title": {
+        "en": "Snow operation of December 14, 2026",
+        "fr": "Opération de déneigement du 14 décembre 2026"
+      },
+      "categoryCodes": [
+        "snow-clearing"
+      ],
+      "declaredAt": "2026-12-14T10:00:00Z",
+      "declaredBy": {
+        "actorId": "chef-deneigement-0001",
+        "role": "staff"
+      },
+      "endedAt": "2026-12-16T22:00:00Z",
+      "publicNotice": {
+        "en": "A snow operation is under way. Targets for snow clearing are suspended until it ends.",
+        "fr": "Une opération de déneigement est en cours. Les cibles de déneigement sont suspendues jusqu’à la fin."
+      },
+      "createdAt": "2026-12-14T10:00:00Z",
+      "updatedAt": "2026-12-16T22:00:00Z"
+    }
+  ],
+  "requests": [
+    {
+      "id": "019e0501-0001-7000-8000-000000000001",
+      "publicId": "05000001-5a1e-4001-9005-000000001389",
+      "reference": "CGRA-29PP-W",
+      "categoryCode": "snow-clearing",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0502-0001-7000-8000-000000000001",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-12-14T08:00:00Z",
+      "receiptId": "019e0509-0001-7000-8000-000000000001",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-12-14T08:00:00Z",
+      "updatedAt": "2026-12-14T08:00:00Z",
+      "reporterId": "019e0503-0001-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue des Pins",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "crossStreet": "Rue Principale"
+        },
+        "precision": "geocoded-address"
+      }
+    },
+    {
+      "id": "019e0501-0002-7000-8000-000000000002",
+      "publicId": "05000002-5a1e-4002-9005-00000000138a",
+      "reference": "X8KC-HXMN-A",
+      "categoryCode": "snow-clearing",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0502-0002-7000-8000-000000000002",
+      "source": "public",
+      "channel": "telephone",
+      "receivedAt": "2026-12-14T09:30:00Z",
+      "receiptId": "019e0509-0002-7000-8000-000000000002",
+      "language": "fr",
+      "classification": {
+        "by": "staff"
+      },
+      "createdAt": "2026-12-14T09:30:00Z",
+      "updatedAt": "2026-12-14T09:30:00Z",
+      "reporterId": "019e0503-0002-7000-8000-000000000002",
+      "location": {
+        "address": {
+          "street": "Rue du Ruisseau",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "crossStreet": "Avenue du Moulin"
+        },
+        "precision": "geocoded-address"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "019e0502-0001-7000-8000-000000000001",
+      "publicId": "050001f5-5a1e-41f5-9005-00000000157d",
+      "categoryCode": "snow-clearing",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue des Pins",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "crossStreet": "Rue Principale"
+        },
+        "precision": "geocoded-address"
+      },
+      "firstReceivedAt": "2026-12-14T08:00:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-12-14T08:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "triaged",
+          "at": "2026-12-14T09:00:00Z",
+          "actor": {
+            "actorId": "agent-deneigement-0006",
+            "role": "staff"
+          },
+          "reason": "category-confirmed"
+        },
+        {
+          "state": "on-hold",
+          "at": "2026-12-14T10:00:00Z",
+          "actor": {
+            "actorId": "chef-deneigement-0001",
+            "role": "staff"
+          },
+          "reason": "declared-operation"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-12-16T22:00:00Z",
+          "actor": {
+            "actorId": "chef-deneigement-0001",
+            "role": "staff"
+          },
+          "reason": "operation-ended"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-12-17T09:00:00Z",
+          "actor": {
+            "actorId": "contremaitre-neige-0003",
+            "role": "staff"
+          },
+          "reason": "crew-on-site"
+        },
+        {
+          "state": "closed",
+          "at": "2026-12-17T15:00:00Z",
+          "actor": {
+            "actorId": "contremaitre-neige-0003",
+            "role": "staff"
+          },
+          "reason": "sidewalk-cleared",
+          "closureReason": "completed"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+            "queueCode": "deneigement"
+          },
+          "at": "2026-12-14T08:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-snow"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+            "assigneeActorId": "contremaitre-neige-0003"
+          },
+          "at": "2026-12-16T22:00:00Z",
+          "actor": {
+            "actorId": "chef-deneigement-0001",
+            "role": "staff"
+          },
+          "reason": "assigned"
+        }
+      ],
+      "lastActAt": "2026-12-17T15:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-12-14T08:00:00Z",
+      "updatedAt": "2026-12-17T15:00:00Z",
+      "firstActionAt": "2026-12-14T09:00:00Z",
+      "operationIds": [
+        "019e050d-0001-7000-8000-000000000001"
+      ],
+      "closures": [
+        {
+          "at": "2026-12-17T15:00:00Z",
+          "reason": "completed",
+          "verification": {
+            "method": "crew-report",
+            "verifiedBy": {
+              "actorId": "contremaitre-neige-0003",
+              "role": "staff"
+            },
+            "verifiedAt": "2026-12-17T14:55:00Z"
+          }
+        }
+      ],
+      "clocks": [
+        {
+          "targetCode": "clear",
+          "startedAt": "2026-12-14T08:00:00Z",
+          "history": {
+            "code": "clear",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-12-14T08:00:00Z"
+              },
+              {
+                "change": "suspended",
+                "at": "2026-12-14T10:00:00Z"
+              },
+              {
+                "change": "resumed",
+                "at": "2026-12-16T22:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-12-17T15:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-12-18T20:00:00Z",
+          "metAt": "2026-12-17T15:00:00Z",
+          "suspensions": [
+            {
+              "id": "019e050e-0001-7000-8000-000000000001",
+              "reason": "declared-operation",
+              "operationId": "019e050d-0001-7000-8000-000000000001",
+              "startedAt": "2026-12-14T10:00:00Z",
+              "endedAt": "2026-12-16T22:00:00Z",
+              "actor": {
+                "actorId": "chef-deneigement-0001",
+                "role": "staff"
+              },
+              "noticeIds": [
+                "019e0504-0003-7000-8000-000000000003"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "019e0502-0002-7000-8000-000000000002",
+      "publicId": "050001f6-5a1e-41f6-9005-00000000157e",
+      "categoryCode": "snow-clearing",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue du Ruisseau",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "crossStreet": "Avenue du Moulin"
+        },
+        "precision": "geocoded-address"
+      },
+      "firstReceivedAt": "2026-12-14T09:30:00Z",
+      "state": "in-progress",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-12-14T09:30:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "triaged",
+          "at": "2026-12-14T09:45:00Z",
+          "actor": {
+            "actorId": "agent-deneigement-0006",
+            "role": "staff"
+          },
+          "reason": "category-confirmed"
+        },
+        {
+          "state": "on-hold",
+          "at": "2026-12-14T10:00:00Z",
+          "actor": {
+            "actorId": "chef-deneigement-0001",
+            "role": "staff"
+          },
+          "reason": "declared-operation"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-12-16T22:00:00Z",
+          "actor": {
+            "actorId": "chef-deneigement-0001",
+            "role": "staff"
+          },
+          "reason": "operation-ended"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-12-17T13:00:00Z",
+          "actor": {
+            "actorId": "contremaitre-neige-0003",
+            "role": "staff"
+          },
+          "reason": "crew-on-site"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+            "queueCode": "deneigement"
+          },
+          "at": "2026-12-14T09:30:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-snow"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+            "assigneeActorId": "contremaitre-neige-0003"
+          },
+          "at": "2026-12-16T22:00:00Z",
+          "actor": {
+            "actorId": "chef-deneigement-0001",
+            "role": "staff"
+          },
+          "reason": "assigned"
+        }
+      ],
+      "lastActAt": "2026-12-17T13:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-12-14T09:30:00Z",
+      "updatedAt": "2026-12-17T13:00:00Z",
+      "owner": {
+        "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+        "assigneeActorId": "contremaitre-neige-0003"
+      },
+      "firstActionAt": "2026-12-14T09:45:00Z",
+      "operationIds": [
+        "019e050d-0001-7000-8000-000000000001"
+      ],
+      "expectedAt": "2026-12-18T21:30:00Z",
+      "expectedKind": "target",
+      "clocks": [
+        {
+          "targetCode": "clear",
+          "startedAt": "2026-12-14T09:30:00Z",
+          "history": {
+            "code": "clear",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-12-14T09:30:00Z"
+              },
+              {
+                "change": "suspended",
+                "at": "2026-12-14T10:00:00Z"
+              },
+              {
+                "change": "resumed",
+                "at": "2026-12-16T22:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-12-18T21:30:00Z",
+          "suspensions": [
+            {
+              "id": "019e050e-0002-7000-8000-000000000002",
+              "reason": "declared-operation",
+              "operationId": "019e050d-0001-7000-8000-000000000001",
+              "startedAt": "2026-12-14T10:00:00Z",
+              "endedAt": "2026-12-16T22:00:00Z",
+              "actor": {
+                "actorId": "chef-deneigement-0001",
+                "role": "staff"
+              },
+              "noticeIds": [
+                "019e0504-0004-7000-8000-000000000004"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "019e0502-0003-7000-8000-000000000003",
+      "publicId": "050001f7-5a1e-41f7-9005-00000000157f",
+      "categoryCode": "snow-clearing",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue des Pins",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "crossStreet": "Rue Principale"
+        },
+        "precision": "geocoded-address"
+      },
+      "firstReceivedAt": "2026-12-17T20:00:00Z",
+      "state": "triaged",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-12-17T20:00:00Z",
+          "actor": {
+            "actorId": "resident-compte-0815",
+            "role": "reporter"
+          },
+          "reason": "closure-contested"
+        },
+        {
+          "state": "triaged",
+          "at": "2026-12-17T20:30:00Z",
+          "actor": {
+            "actorId": "agent-deneigement-0006",
+            "role": "staff"
+          },
+          "reason": "category-confirmed"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+            "queueCode": "deneigement"
+          },
+          "at": "2026-12-17T20:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-snow"
+        }
+      ],
+      "lastActAt": "2026-12-17T20:30:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-12-17T20:00:00Z",
+      "updatedAt": "2026-12-17T20:30:00Z",
+      "owner": {
+        "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+        "queueCode": "deneigement"
+      },
+      "firstActionAt": "2026-12-17T20:30:00Z",
+      "expectedAt": "2026-12-19T20:00:00Z",
+      "expectedKind": "target",
+      "clocks": [
+        {
+          "targetCode": "clear",
+          "startedAt": "2026-12-17T20:00:00Z",
+          "history": {
+            "code": "clear",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-12-17T20:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-12-19T20:00:00Z"
+        }
+      ]
+    }
+  ],
+  "contests": [
+    {
+      "id": "019e050f-0001-7000-8000-000000000001",
+      "issueId": "019e0502-0001-7000-8000-000000000001",
+      "closureAt": "2026-12-17T15:00:00Z",
+      "requestId": "019e0501-0001-7000-8000-000000000001",
+      "contestedAt": "2026-12-17T20:00:00Z",
+      "result": "linked-issue",
+      "linkedIssueId": "019e0502-0003-7000-8000-000000000003"
+    }
+  ],
+  "followers": [
+    {
+      "id": "019e0507-0001-7000-8000-000000000001",
+      "issueId": "019e0502-0003-7000-8000-000000000003",
+      "reporterId": "019e0503-0001-7000-8000-000000000001",
+      "basis": "reporter",
+      "consentAt": "2026-12-14T08:00:00Z",
+      "since": "2026-12-17T20:00:00Z"
+    }
+  ],
+  "reporters": [
+    {
+      "id": "019e0503-0001-7000-8000-000000000001",
+      "language": "fr",
+      "confidentialSource": false,
+      "createdAt": "2026-12-14T08:00:00Z",
+      "updatedAt": "2026-12-14T08:00:00Z",
+      "email": "residente.exemple@courriel.example.org"
+    },
+    {
+      "id": "019e0503-0002-7000-8000-000000000002",
+      "language": "fr",
+      "confidentialSource": false,
+      "createdAt": "2026-12-14T09:30:00Z",
+      "updatedAt": "2026-12-14T09:30:00Z",
+      "telephone": "+15145550177"
+    }
+  ],
+  "notices": [
+    {
+      "id": "019e0504-0001-7000-8000-000000000001",
+      "kind": "acknowledgment",
+      "issueId": "019e0502-0001-7000-8000-000000000001",
+      "recipientId": "019e0503-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-12-14T08:00:04Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0501-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0504-0002-7000-8000-000000000002",
+      "kind": "acknowledgment",
+      "issueId": "019e0502-0002-7000-8000-000000000002",
+      "recipientId": "019e0503-0002-7000-8000-000000000002",
+      "channel": "sms",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-12-14T09:30:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0501-0002-7000-8000-000000000002"
+    },
+    {
+      "id": "019e0504-0003-7000-8000-000000000003",
+      "kind": "suspension",
+      "issueId": "019e0502-0001-7000-8000-000000000001",
+      "recipientId": "019e0503-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-suspension",
+      "sentAt": "2026-12-14T10:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0501-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0504-0004-7000-8000-000000000004",
+      "kind": "suspension",
+      "issueId": "019e0502-0002-7000-8000-000000000002",
+      "recipientId": "019e0503-0002-7000-8000-000000000002",
+      "channel": "sms",
+      "language": "fr",
+      "template": "srq-suspension",
+      "sentAt": "2026-12-14T10:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0501-0002-7000-8000-000000000002"
+    },
+    {
+      "id": "019e0504-0005-7000-8000-000000000005",
+      "kind": "closure",
+      "issueId": "019e0502-0001-7000-8000-000000000001",
+      "recipientId": "019e0503-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-closure",
+      "sentAt": "2026-12-17T15:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0501-0001-7000-8000-000000000001",
+      "closureReason": "completed"
+    },
+    {
+      "id": "019e0504-0006-7000-8000-000000000006",
+      "kind": "contest-result",
+      "issueId": "019e0502-0003-7000-8000-000000000003",
+      "recipientId": "019e0503-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-contest-result",
+      "sentAt": "2026-12-17T20:31:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0501-0001-7000-8000-000000000001",
+      "followerId": "019e0507-0001-7000-8000-000000000001"
+    }
+  ]
+}

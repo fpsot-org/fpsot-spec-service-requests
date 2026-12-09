@@ -1,0 +1,261 @@
+{
+  "exportedAt": "2026-11-16T12:00:00Z",
+  "categories": [
+    {
+      "code": "gas-smell",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://signalements.parc-fictif.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Gas smell",
+        "fr": "Odeur de gaz"
+      },
+      "definition": {
+        "en": "A smell of gas.",
+        "fr": "Odeur de gaz."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000021",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-federal",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": true,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "park-reports",
+      "seedMatch": "gas-smell"
+    },
+    {
+      "code": "trail-hazard",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://signalements.parc-fictif.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Trail hazard",
+        "fr": "Danger sur un sentier"
+      },
+      "definition": {
+        "en": "A fallen tree, a washout or a broken step on a trail.",
+        "fr": "Arbre tombé, ravinement ou marche brisée sur un sentier."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000021",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-federal",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "park-reports",
+      "seedMatch": "fallen-tree",
+      "targets": [
+        {
+          "code": "make-safe",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P3D",
+          "targetPercent": 90
+        }
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "code": "rr-trail",
+      "version": "1.0.0",
+      "categoryCode": "trail-hazard",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000021",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000022",
+      "queueCode": "sentiers",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0101",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "019e0701-0001-7000-8000-000000000001",
+      "publicId": "07000001-5a1e-4001-9007-000000001b59",
+      "reference": "N6WR-SH37-$",
+      "categoryCode": "trail-hazard",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0702-0001-7000-8000-000000000001",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-15T17:00:00Z",
+      "receiptId": "019e0709-0001-7000-8000-000000000001",
+      "language": "en",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-15T17:00:00Z",
+      "updatedAt": "2026-11-15T17:00:00Z",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -74.41234,
+            46.21234
+          ]
+        },
+        "precision": "device-gps"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "019e0702-0001-7000-8000-000000000001",
+      "publicId": "070001f5-5a1e-41f5-9007-000000001d4d",
+      "categoryCode": "trail-hazard",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000021",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -74.41234,
+            46.21234
+          ]
+        },
+        "precision": "device-gps"
+      },
+      "firstReceivedAt": "2026-11-15T17:00:00Z",
+      "state": "assigned",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-15T17:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "triaged",
+          "at": "2026-11-15T18:30:00Z",
+          "actor": {
+            "actorId": "garde-parc-0007",
+            "role": "staff"
+          },
+          "reason": "category-confirmed"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-11-15T18:35:00Z",
+          "actor": {
+            "actorId": "garde-parc-0007",
+            "role": "staff"
+          },
+          "reason": "crew-assigned"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000022",
+            "queueCode": "sentiers"
+          },
+          "at": "2026-11-15T17:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-trail"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000022",
+            "assigneeActorId": "garde-parc-0007"
+          },
+          "at": "2026-11-15T18:35:00Z",
+          "actor": {
+            "actorId": "garde-parc-0007",
+            "role": "staff"
+          },
+          "reason": "assigned"
+        }
+      ],
+      "lastActAt": "2026-11-15T18:35:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "reporter-data",
+            "ruleCode": "privacy-floor-reporter"
+          }
+        ]
+      },
+      "createdAt": "2026-11-15T17:00:00Z",
+      "updatedAt": "2026-11-15T18:35:00Z",
+      "owner": {
+        "unitPartyId": "019e0000-0000-7000-8000-000000000022",
+        "assigneeActorId": "garde-parc-0007"
+      },
+      "firstActionAt": "2026-11-15T18:30:00Z",
+      "expectedAt": "2026-11-18T17:00:00Z",
+      "expectedKind": "target",
+      "clocks": [
+        {
+          "targetCode": "make-safe",
+          "startedAt": "2026-11-15T17:00:00Z",
+          "history": {
+            "code": "make-safe",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-15T17:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-18T17:00:00Z"
+        }
+      ]
+    }
+  ],
+  "intakeRedirects": [
+    {
+      "id": "019e0712-0001-7000-8000-000000000001",
+      "categoryCode": "gas-smell",
+      "at": "2026-11-15T18:00:00Z",
+      "channel": "digital",
+      "kind": "emergency",
+      "shownContact": "911"
+    }
+  ]
+}

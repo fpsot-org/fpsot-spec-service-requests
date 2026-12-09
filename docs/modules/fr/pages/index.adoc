@@ -1,15 +1,76 @@
-= Guide
-:page-type: explanation
+= Traiter les requêtes de service selon la spécification sur les requêtes de service
+:page-type: how-to
 include::_fpsot-terms.adoc[]
 
-Cette page explique la spécification aux personnes qui l’adoptent.
-Chaque page de guide a un seul type.
-C’est un tutoriel, un guide pratique, une référence ou une explication.
+Ce guide mène un organisme public d’une liste de catégories jusqu’à des requêtes de service conformes.
+Chaque étape cite la règle qu’elle respecte.
+Il ne constitue pas un avis juridique.
+La page des questions pour les conseillers juridiques énumère les points qu’un avocat doit régler.
+Les fichiers de `examples/` suivent huit requêtes synthétiques à travers chaque étape.
+
+== Nommer le droit applicable
+
+Trouvez le profil dont le droit s’applique à vos catégories, comme `ca-qc` ou `ca-federal`, selon SRQ-010.
+Citez une source pour chaque valeur, selon SRQ-011.
+Gardez le numéro d’urgence, la voie de réclamation, les langues et la conservation dans le profil, selon SRQ-012.
+Ne les mettez jamais dans le code.
+
+== Publier vos catégories
+
+Publiez vos catégories comme schéma de concepts, avec un libellé dans chaque langue de vos profils, selon SRQ-020.
+Rédigez une déclaration pour chaque catégorie, avec ses indicateurs, son niveau de publication et ses cibles, selon SRQ-021.
+Liez chaque catégorie au schéma de départ, selon SRQ-027.
+Marquez une odeur de gaz ou un fil électrique tombé comme `emergencyRedirect`, selon SRQ-024.
+La réception affiche alors le numéro d’urgence et s’arrête.
+Le fichier `examples/streetlight-open311/service-requests.json` déclare une catégorie pour un réverbère éteint.
+
+== Recevoir chaque requête
+
+Consignez chaque signalement comme une requête, avec sa réception, son origine et son canal, selon SRQ-030 à SRQ-032.
+Consignez le lieu de la situation, selon SRQ-034.
+Donnez-lui un numéro de référence privé et un identifiant public distinct, selon SRQ-033.
+Rattachez-la à un problème signalé, et montrez les problèmes voisins avant l’envoi, selon SRQ-035 et SRQ-036.
+Laissez une personne fusionner deux problèmes signalés, et avisez chaque auteur, selon SRQ-037.
+
+== Acheminer et attribuer
+
+Publiez vos règles d’acheminement en données, selon SRQ-050.
+Envoyez une requête sans correspondance à une file de tri, selon SRQ-051.
+Donnez à chaque problème signalé ouvert un seul titulaire, selon SRQ-052.
+Transférez un problème signalé au sein de l’organisme sans nouveau problème ni nouveau décompte, selon SRQ-053.
+Renvoyez un problème signalé à un autre organisme, fermez-le comme `referred-externally` et avisez l’auteur, selon SRQ-054.
+Signalez un problème que rien ne fait avancer, selon SRQ-055.
+
+== Fermer avec une preuve
+
+Fermez chaque problème signalé avec un motif de la liste fermée, selon SRQ-042.
+Consignez comment vous avez vérifié une réparation faite, et qui l’a vérifiée, selon SRQ-044.
+Consignez chaque visite qui n’a rien trouvé, avant de fermer comme `unable-to-locate`, selon SRQ-045.
+Laissez un auteur contester une fermeture, selon SRQ-048.
+
+== Protéger les auteurs
+
+Gardez l’identité et les coordonnées de chaque auteur à part de la requête, selon SRQ-070.
+Traitez l’auteur dans une catégorie qui peut mener à une amende comme une source confidentielle, selon SRQ-073.
+Ne publiez que la liste d’autorisation de SRQ-080, avec des lieux généralisés selon SRQ-081.
+
+== Servir Open311
+
+Servez la façade Open311 sous `/open311/v2/`, en JSON, selon SRQ-100 et SRQ-101.
+Faites correspondre chaque état à `open` ou à `closed`, et placez le motif de fermeture dans `status_notes`, selon SRQ-107.
+Employez l’identifiant public comme `service_request_id`, jamais le numéro de référence, selon SRQ-105 et SRQ-106.
+Publiez la description OpenAPI de `openapi/open311-facade.yaml`, selon SRQ-112.
+
+== Le prouver
+
+Envoyez les événements de SRQ-121, et publiez les chiffres de SRQ-064 et de SRQ-065.
+Exécutez `bash examples/test-examples.sh` sur vos propres données d’essai, selon SRQ-123.
+Un fournisseur qui en remplace un autre réussit la même suite, selon SRQ-125.
 
 == Historique du document
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |2026-11-03 |Première version.
+|0.1.0 |Non publiée |Première version.
 |===

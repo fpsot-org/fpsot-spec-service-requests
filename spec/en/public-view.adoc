@@ -1,0 +1,101 @@
+= Public view and open data
+include::_fpsot-terms.adoc[]
+
+Montréal publishes its requests with no free text and no requester data.
+It moves each location to the middle of the nearest street segment longer than 45 meters.
+Ottawa withholds the location of the categories that it treats as private.
+San Francisco publishes no description, since its staff cannot check that it holds no personal data.
+Paris invites a vehicle plate in the free text of a report.
+
+This page sets one whitelist for every public output, and a location generalized by category.
+It sets moderation before any text or photo goes public.
+It also sets the open-data export.
+
+== Whitelist
+
+[[SRQ-080]]
+*SRQ-080.* A public page, the facade and the open data MUST hold only the fields of this whitelist.
+
+* The public id of the request and of its issue.
+* The category, with its label.
+* The location, generalized under SRQ-081.
+* The received date, the state and the date of the state.
+* The closure reason and its public note.
+* The channel.
+* The responsible body and the expected date.
+
+A description or a media item MAY join them only under SRQ-082.
+A request of a `private` or a `staff-only` category MUST NOT appear in any public output.
+
+A whitelist fails safe.
+A new field of the model stays private until a release of this specification adds it here.
+
+== Generalized location
+
+[[SRQ-081]]
+*SRQ-081.* A public location MUST follow the publication level of the category: `exact`, `segment`, `area` or `none`.
+The `exact` level MUST apply only to a condition of public space away from any home.
+The `segment` and `area` levels MUST use the generalization method that a profile names, or the method of `core`.
+The method of `core` moves the point to the middle of the nearest street segment longer than 45 meters.
+A category flagged `tiedToDwelling`, such as noise near a home, MUST use the level `segment` or a less precise one.
+Unless the level is `exact`, a public location MUST NOT be the point, address or asset that the reporter gave.
+
+The method stays in the profile, since a country may prefer a postal prefix or an area.
+An address of a home in a public output would name the household.
+
+== Moderation
+
+[[SRQ-082]]
+*SRQ-082.* A description or a media item MAY become public only when its category allows it.
+A person MUST also approve it.
+Its moderation state MUST be `pending`, `published`, `redacted` or `hidden`, and starts `pending`.
+Each act of moderation MUST record its state, its instant, its actor and a reason code.
+Moderation MUST keep the original, and MUST remove names, addresses of private persons, plates, faces and accusations.
+
+FixMyStreet keeps the original text and photos, and logs each act of moderation with a reason.
+Vigilo blurs photos until a moderator approves them.
+
+== Media
+
+[[SRQ-083]]
+*SRQ-083.* A service MUST check and keep each media item under APP-060 to APP-064.
+The original MUST stay byte for byte in a restricted store.
+Each public rendition MUST be a separate file with its own digest under APP-062.
+Each public rendition MUST have all its metadata stripped, such as EXIF, XMP and the position of the camera.
+A public rendition SHOULD have faces and vehicle plates blurred.
+
+APP-064 keeps the original.
+A public rendition carries no trace of the device or of the place of the reporter.
+
+== Open-data export
+
+[[SRQ-084]]
+*SRQ-084.* A body that publishes its requests as open data MUST use the fields of `OpenDataRecord` of `model/service-requests.yaml`.
+The export MUST declare its license, how often it refreshes and the generalization method of its locations.
+It MUST state how it shows a duplicate: one row per request, with the public id of its issue.
+It MUST hold every request of the period, open ones included.
+A profile MAY map the export to an outside standard, field by field.
+
+The profile `ca-qc` maps the export to the standard "Requêtes citoyennes 311" of Données Québec.
+That standard asks for an id, the municipality, the nature, the subject, the date and a point.
+The example `examples/open-data-export/` holds such a mapping.
+
+== References
+
+=== Informative
+
+* link:https://donnees.montreal.ca/dataset/requete-311[Demandes de services citoyennes (Requêtes 311)], Ville de Montréal, open data, metadata read 2026-12-08. link:https://web.archive.org/web/20260315195737/https://donnees.montreal.ca/dataset/requete-311[Archived copy of 2026-03-15, older than the text read]
+* link:https://sfdigitalservices.gitbook.io/dataset-explainers/311-cases[311 Cases, dataset explainer], DataSF, City and County of San Francisco. link:https://web.archive.org/web/20261008084536/https://sfdigitalservices.gitbook.io/dataset-explainers/311-cases[Archived copy]
+* link:https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[311 Service Requests, item metadata], City of Ottawa, open data. link:https://web.archive.org/web/20261209210440/https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[Archived copy]
+* link:https://www.paris.fr/pages/comment-bien-utiliser-l-application-dansmarue-24151[Comment bien utiliser l'application DansMaRue], Ville de Paris. link:https://web.archive.org/web/20261115143516/https://www.paris.fr/pages/comment-bien-utiliser-l-application-dansmarue-24151[Archived copy]
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/FixMyStreet/App/Controller/Moderate.pm[FixMyStreet, Moderate.pm], mySociety, commit 51f43c2.
+* link:https://raw.githubusercontent.com/jesuisundesdeux/vigilo-backend/bb1a5bf11f55f9ca60198cdacec4aca7b233f821/doc/FONCTIONNEMENT.md[Vigilo, FONCTIONNEMENT.md], commit bb1a5bf.
+* link:https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Requêtes citoyennes 311, standard de données], Données Québec. link:https://web.archive.org/web/20260608121733/https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

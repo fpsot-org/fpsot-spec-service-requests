@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.request.moved.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT service requests event data (SRQ-121). The data holds identifiers, codes and instants only, never a reference number, a name, a contact, an address, a point, a description or a staff name. A consumer reads the record by its id, with its own authority. The CloudEvents attributes follow API-101.",
+  "title": "org.fpsot.service-requests.request.moved",
+  "description": "A person or a merge moved a request to another issue (SRQ-037, SRQ-121).",
+  "type": "object",
+  "required": [
+    "issueId",
+    "requestId",
+    "fromIssueId",
+    "reason",
+    "movedAt",
+    "actor"
+  ],
+  "properties": {
+    "issueId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The issue that now holds the request (SRQ-035)."
+    },
+    "requestId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The request (SRQ-030)."
+    },
+    "fromIssueId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The issue that held it (SRQ-037)."
+    },
+    "mergeId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The merge, if any (SRQ-037)."
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The reason code (SRQ-037)."
+    },
+    "movedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When (SRQ-037)."
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "actorId",
+        "role"
+      ],
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~-]+$",
+          "description": "The account that acted, by an opaque id, never a name (IAM-057, OBS-092)."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "reporter",
+            "staff",
+            "service",
+            "partner"
+          ],
+          "description": "The role of the actor (SRQ-041)."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Who acted: an opaque account id and a role, no personal data (SRQ-121)."
+    }
+  },
+  "additionalProperties": false
+}

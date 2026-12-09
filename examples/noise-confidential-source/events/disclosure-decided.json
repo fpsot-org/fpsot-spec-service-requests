@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019e0308-0002-7000-8000-000000000002",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.disclosure.decided",
+  "time": "2026-11-24T15:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e0302-0001-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.disclosure.decided.schema.json",
+  "data": {
+    "issueId": "019e0302-0001-7000-8000-000000000001",
+    "decisionId": "019e030a-0001-7000-8000-000000000001",
+    "outcome": "refused",
+    "legalBasis": "access-act-art-28",
+    "decidedAt": "2026-11-24T15:00:00Z",
+    "actor": {
+      "actorId": "responsable-acces-0002",
+      "role": "staff"
+    }
+  }
+}

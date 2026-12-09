@@ -1,0 +1,112 @@
+= Profils juridictionnels
+include::_fpsot-terms.adoc[]
+
+Les collectivités que la recherche a comparées partagent la mécanique d’une requête de service et divergent sur chaque valeur juridique.
+Le Québec exige un avis écrit de réclamation au greffier dans les 15 jours, et l’Ontario dans les 10 jours.
+La France oblige un organisme à transmettre une demande mal adressée à l’organisme compétent.
+Le Canada n’a pas de règle générale de ce genre.
+Le Québec garde une requête trois ans après sa fermeture, et les enregistrements d’appels trois mois.
+
+Aucune règle unique ne pourrait les servir toutes.
+Cette page garde donc chaque valeur et chaque règle juridiques dans un profil juridictionnel, à part des règles de base.
+Un profil énonce la pratique de la {abbr-fpsot-first}, et ne constitue pas un avis juridique.
+
+== Fichiers de profil
+
+[[SRQ-010]]
+*SRQ-010.* Chaque {term-deploying-body} DOIT nommer les profils dont la loi s’applique à chacune de ses catégories.
+Chaque profil DOIT être un fichier de la classe `ServiceRequestProfile` de `model/service-requests.yaml`, dans le dossier `profiles/`.
+Chaque profil DOIT énumérer ses sources, et marquer chacune comme lue ou `to-be-verified`.
+Une source que la recherche a lue DOIT indiquer la date du texte en vigueur.
+APP-010 exige la même chose d’un profil des demandes.
+
+[cols="2,3,4",options="header"]
+|===
+|Profil |S’applique à |Contenu de cette version
+|`core` |Chaque catégorie |Les valeurs par défaut de SRQ-014, sans aucune valeur d’une loi.
+|`ca-federal` |Les organismes fédéraux du Canada qui reçoivent des signalements, comme un parc qui reçoit des signalements de dangers sur ses sentiers |Le numéro d’urgence, les langues officielles, la source confidentielle des lois sur l’accès et sur la protection des renseignements personnels, et une note selon laquelle le 311 est un numéro municipal.
+|`ca-qc` |Les organismes municipaux du Québec |Le numéro d’urgence et le 311, la voie de réclamation, la langue de désignation, la source confidentielle, les règles de conservation, la norme de données ouvertes et l’ombudsman.
+|===
+
+L’Ontario et la France n’apparaissent que dans les données de comparaison de `jurisdictions/`.
+L’Ontario sert de point de repère, puisqu’un règlement y fixe le délai de réparation d’un nid-de-poule ou d’un réverbère.
+La France impose une obligation générale de renvoyer une demande mal adressée, que la comparaison montre.
+
+== Sources, dates et versions
+
+[[SRQ-011]]
+*SRQ-011.* Chaque règle et chaque valeur d’un profil DOIT citer une des sources de ce profil.
+Chaque profil DOIT avoir son propre numéro de version selon Semantic Versioning 2.0.0.
+Ce numéro est distinct de la version de cette spécification.
+Une version qui retire ou assouplit une valeur du même profil DOIT prendre une nouvelle version majeure.
+
+Un profil change quand une loi change.
+Les règles de cette spécification restent alors les mêmes.
+
+== Aucune loi dans le noyau
+
+[[SRQ-012]]
+*SRQ-012.* Un service de requêtes DOIT tirer chaque valeur juridique d’un profil.
+Il NE DOIT PAS en coder une en dur.
+Les valeurs juridiques sont les suivantes.
+
+* Le numéro d’urgence que la réception affiche, et tout numéro abrégé comme le 311.
+* La voie de réclamation, avec son délai d’avis.
+* L’obligation, ou non, de renvoyer une requête sur une question hors de la compétence de l’organisme.
+* Les langues, la langue de désignation, et le moment où une autre langue peut servir une personne.
+* Les fondements sur lesquels un organisme peut refuser de communiquer l’identité d’une source confidentielle.
+* La durée de conservation de chaque partie du dossier, avec la règle du calendrier.
+* La norme de données ouvertes à laquelle l’exportation correspond, et le fondement juridique de sa publication.
+* Les calendriers sur lesquels une cible compte, par référence à un profil de la spécification sur les demandes.
+
+Un profil DOIT désigner chaque calendrier par référence, selon CAS-012, et NE DOIT PAS en copier les jours fériés.
+Un profil NE DOIT PAS assouplir une obligation des règles de base.
+
+Un numéro d’urgence erroné dans le code atteindrait chaque organisme qui exécute ce code.
+Dans un profil, il n’atteint que les organismes de cette collectivité, et sa source montre d’où il vient.
+
+== Valeurs manquantes
+
+[[SRQ-013]]
+*SRQ-013.* Une catégorie NE DOIT PAS devenir `active` tant qu’une valeur dont elle a besoin manque à ses profils.
+Une catégorie marquée `emergencyRedirect` a besoin d’un numéro d’urgence.
+Une catégorie marquée `damageClaimRelevant` a besoin d’une voie de réclamation.
+Une cible qui compte en jours ouvrables a besoin d’un calendrier.
+Le service NE DOIT PAS supposer une telle valeur.
+
+APP-013 et CAS-013 renvoient une date manquante à une personne.
+Un numéro d’urgence manquant ne peut pas attendre une personne, de sorte que la catégorie attend à sa place.
+
+== Valeurs par défaut
+
+[[SRQ-014]]
+*SRQ-014.* Chaque service de requêtes DOIT aussi suivre le profil `core`, qui fixe ces valeurs par défaut.
+Chaque catégorie DOIT nommer `core` parmi ses profils.
+
+* Une personne peut signaler une situation de l’espace public sans donner de nom ni de coordonnées, selon SRQ-072.
+* Près d’une habitation, un lieu publié est le milieu du plus proche tronçon de plus de 45 mètres, selon SRQ-081.
+* Le texte libre et les médias ne sont pas publics, selon SRQ-082.
+* L’auteur d’un signalement dans une catégorie marquée `enforcementCapable` est une source confidentielle, selon SRQ-073.
+* Un organisme DEVRAIT renvoyer une requête sur une question hors de sa compétence, selon SRQ-054.
+* Un doublon possible déclenche un avertissement, et rien ne joint deux problèmes signalés de lui-même, selon SRQ-037.
+* Une interrogation de la façade couvre au plus 90 jours et 1 000 requêtes, selon SRQ-109.
+
+Le profil `core` ne contient aucune source, aucun numéro d’urgence, aucune voie de réclamation et aucune règle de conservation.
+Ces valeurs par défaut énoncent la pratique de la {abbr-fpsot}, pas une loi.
+La règle des 45 mètres vient des données ouvertes de Montréal.
+Montréal déplace chaque point au milieu d’un tel tronçon.
+
+== Références
+
+=== Références informatives
+
+* link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Copie archivée]
+* link:https://donnees.montreal.ca/dataset/requete-311[Demandes de services citoyennes (Requêtes 311)], Ville de Montréal, données ouvertes, métadonnées lues le 2026-12-08. link:https://web.archive.org/web/20260315195737/https://donnees.montreal.ca/dataset/requete-311[Copie archivée du 2026-03-15, antérieure au texte lu]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

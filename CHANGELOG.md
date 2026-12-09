@@ -8,18 +8,27 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ### Added
 
-- `AGENTS.md`, a book per language (`spec/<lang>/book.adoc`) ending with the glossary, and a document history on each page.
-- Example requirement TPL-001 and an example comparison row in `jurisdictions/baseline.yaml`.
-- `.gitignore` for the files that the continuous integration writes.
-- `.fpsot-checks` turns on the References, RFC link and code language checks (`references`) and the US spelling check (`us-spelling`).
-- The index ends with a References section that lists RFC 2119 and RFC 8174, with their archived copies. The README says when a page needs one, and that each code block names its language.
+- Scope, boundary, conformance classes, legal status, owners of the parts and conformance SRQ-001 to SRQ-007: reports of a condition of public space and requests for a routine public service, in any channel; a decision about a party goes to an application, an investigation to a case, field work to a work order and a visit with the person to a booking; the classes `request-service`, `front-end`, `open311-facade`, `profile` and `operator`; no claim that a request, a closure or a target meets a law; each part taken from the specification that owns it; pinned versions; suites that check output only.
+- Jurisdiction profiles SRQ-010 to SRQ-014: profile files with sources marked read or to be verified; dated values and profile versions; no emergency number, short code, claims route, referral duty, language rule, confidential-source basis, retention rule, open-data mapping or calendar in the core; a category that waits while a value of a law that it needs is missing; core defaults of anonymous reports for public space, the 45-meter segment method of Montréal, no public text or media, a confidential source in a category that can lead to enforcement, a referral that a body should make, a warning on duplicates and a query of 90 days and 1000 requests. Profiles `core`, `ca-federal` (Official Languages Act, Access to Information Act, Privacy Act and its regulations, Telecom Decision CRTC 2004-71) and `ca-qc` (Cities and Towns Act, Municipal Code, Civil Code, access act, Charter of the French language, archives act, the municipal retention schedule of BAnQ, CRTC 2004-71, and the open-data standard of Données Québec) in `profiles/`.
+- Categories SRQ-020 to SRQ-028: a concept scheme of each body with labels in each language as separate values; a versioned declaration per category with its visibility, questions, flags, publication level, anonymity, sub-states, targets, stale time, contest window and retention class; the six datatypes of Open311; retirement by deprecation; an emergency redirect that creates no request; a request that is never a claim, with the claims route of a profile; redirect categories; a seed scheme of twenty categories, twelve of them mapped to the Local Government Services List; automated help that a person confirms and that never advises or closes.
+- Requests and issues SRQ-030 to SRQ-039: one request per report, with its receipt, its source and its channel; a private reference and a separate public id; the location of the condition; one issue per condition, which carries the state; duplicate prevention and following; merges by a person that move every request, close the absorbed issue as duplicate and delete nothing; handoffs to cases, applications, bookings and work orders; assisted channels.
+- States and closures SRQ-040 to SRQ-049: seven core states with sub-states and their moves; a closed list of nine closure reasons with published definitions and public notes; the verification of completed work; visit attempts behind unable-to-locate; duplicates and referrals with their notices; reopenings that keep the closure; contests of a completed closure; the status that a reporter sees.
+- Routing and ownership SRQ-050 to SRQ-056, service levels and statistics SRQ-060 to SRQ-066, reporter privacy SRQ-070 to SRQ-076, public view and open data SRQ-080 to SRQ-084, and notifications and language SRQ-090 to SRQ-095.
+- Open311 facade SRQ-100 to SRQ-112, with the OpenAPI description `openapi/open311-facade.yaml`. The facade needs thirteen rules, so conformance starts at SRQ-120.
+- Interfaces, events and conformance SRQ-120 to SRQ-126, with sixteen CloudEvents types whose data names the actor by an opaque id and a role, and their schemas in `registry/events/`.
+- Informative pages on the alignment with Open311 GeoReport v2 and its extensions, FixMyStreet and the adapter of mySociety, Signalen, DansMaRue, SeeClickFix, Mark-a-Spot, DIGIT, the Local Government Services List, CPSV-AP and the open data of cities; and on questions for counsel.
+- The LinkML model `model/service-requests.yaml`, which imports the data types, party, applications and case models; four concept schemes in `vocabularies/`, each with its Turtle source, its JSON-LD and CSV files generated from it, and a note that says whether a minor release can add concepts; `vocabularies/check-scheme.py` is an unchanged copy of the checker of the vocabularies specification v0.1.0.
+- The state diagram of an issue and the status mapping of the facade in `diagrams/`, in English and French.
+- Synthetic examples in `examples/`: a pothole that two people reported, merged into one issue and closed after an inspection; a streetlight out through the Open311 facade, with the answers of the facade; a noise complaint of a confidential source handed off to a case, with a refused disclosure; an internal transfer that keeps the clock and a referral to another body; a snow operation that suspends targets; an open-data export with generalized locations, its Données Québec mapping and its statistics; a gas smell that the emergency redirect stops; a closure as unable-to-locate with its attempts. A check, its test of 82 broken copies and 2 accepted copies, and scenarios in English and French run in the `examples` job of the continuous integration.
+- Comparison data with international rows and rows for Canada, Québec, Ontario as a benchmark, and France.
+- How-to guide that takes a body through the specification.
 
-### Changed
+### Known gaps
 
-- The continuous integration runs the documentation checks, and releases can attach the PDF books.
-- Pages include the term base attributes. The guide page has a page type.
-- The French conformance section quotes RFC 8174 and points to WRT-011.
-- `NOTICE` spells out FPSOT. `NOTICES.md` names the Code of Conduct contact.
-- The conformance quote links RFC 2119 and RFC 8174, and its attribution links RFC 8174. The index cites WRT-010 and WRT-011.
-- English uses US spelling: summarize, organization, license.
-- The French pages drop the `:translation-status: pending` marker, since they are translated.
+- The model imports the case model, which imports applications v0.1.1, so the model imports that copy too and not applications v0.2.0; a second, different copy of the applications model would define its classes twice.
+- The applications model holds an acting party that needs the party whose file it is. An anonymous request has none, so this model names its actor by an opaque id and a role only.
+- A routing rule and an operation name their area by the address of a published GeoJSON polygon, since the LinkML validator refuses nested arrays in a slot of any type.
+- Every French article is to be verified. The Ontario texts were read in the Word exports of e-Laws, and O. Reg. 239/02 in a consolidation of 2018.
+- Several archived copies of the Québec texts and of the Local Government Services List are older than the text read, and no later copy exists; the references and the profiles say so for each one.
+- The check computes no street segment, so it shows only that a generalized point differs from the point that the reporter gave and that the method is one of a profile.
+- The `examples` job installs neither LinkML nor rdflib, so the continuous integration runs neither `linkml-validate` nor the checks of the concept schemes; `examples/test-examples.sh` runs both where they are installed.

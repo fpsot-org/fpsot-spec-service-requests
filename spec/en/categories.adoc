@@ -1,0 +1,151 @@
+= Categories
+include::_fpsot-terms.adoc[]
+
+Every system that the research looked at sorts requests by category, and every body keeps its own list.
+Ottawa publishes its categories with both labels packed into one string, such as "Road and Sidewalks | Routes et trottoirs".
+Helsinki writes the place of a category in its code, so the code changes when the tree changes.
+The only shared list with stable identifiers is the Local Government Services List of the United Kingdom.
+
+This page sets the category as a concept of a scheme, and its settings as a versioned declaration.
+It also sets what intake does with an emergency, a damage claim and a request that belongs elsewhere.
+
+== Concept scheme of a body
+
+[[SRQ-020]]
+*SRQ-020.* Each {term-deploying-body} MUST publish its categories as one concept scheme under VOC-001 to VOC-005.
+Each category MUST have a label and a definition in each language of its profiles.
+Each language MUST be a separate value, never packed with another, under VOC-010 and VOC-015.
+The code of a category is its `skos:notation`.
+The code MUST NOT encode the place of the category in the tree, under VOC-008.
+The service MUST NOT activate a category while a label of a language of its profiles is missing.
+
+The code serves as the Open311 `service_code` under SRQ-103, so it stays the same when a label changes.
+
+== Category declaration
+
+[[SRQ-021]]
+*SRQ-021.* Each category MUST have a `CategoryDeclaration` of `model/service-requests.yaml`, with a code, a version and a status.
+The version follows Semantic Versioning 2.0.0, and the status MUST be `draft`, `active` or `retired`.
+Only an `active` category MAY take a new request.
+The declaration MUST state, as data, the settings of this table.
+
+[cols="1,3",options="header"]
+|===
+|Setting |Meaning
+|`visibility` |`public`, `private` or `staff-only`. A private category is for the reporter and staff. A staff-only category takes findings of staff only.
+|`attributes` |The questions of the category, under SRQ-022.
+|`emergencyRedirect` |Intake stops and shows the emergency number, under SRQ-024.
+|`damageClaimRelevant` |The acknowledgment says that a request is not a claim, under SRQ-025.
+|`enforcementCapable` |The matter may lead to a fine or an order against a person, under SRQ-073.
+|`redirectOnly` |Intake shows where to go instead, under SRQ-026.
+|`publicationLevel` and `tiedToDwelling` |How precise a public location may be, under SRQ-081.
+|`anonymity` |Whether a person may report without a name or a contact, under SRQ-072.
+|`allowsPublicText` and `allowsPublicMedia` |Whether moderated text and media may become public, under SRQ-082.
+|`subStates` |The sub-states under the core states, under SRQ-040.
+|`targets` |The service targets, under SRQ-060.
+|`staleAfter` |The time without an act after which an open issue is stale, under SRQ-055.
+|`contestWindow` |The time to contest a completed closure, under SRQ-048.
+|`retentionClass` |The retention of the records of the category, under SRQ-076.
+|===
+
+A request keeps the version of the declaration on which it arrived.
+The routing of a category lives in its routing rules, under SRQ-050.
+
+== Questions of a category
+
+[[SRQ-022]]
+*SRQ-022.* Each question of a category MUST be a `CategoryAttribute`, with a code, a datatype, an order and a description.
+The datatype MUST be one of the six of Open311: `string`, `number`, `datetime`, `text`, `singlevaluelist` or `multivaluelist`.
+The order MUST be a positive whole number, unique within the category.
+A list datatype MUST list its values, each with a key and a name in each language.
+A question that a person only reads MUST have `variable` set to `false`.
+
+The facade then serves each question as an Open311 attribute with no loss, under SRQ-104.
+
+== Retiring a category
+
+[[SRQ-023]]
+*SRQ-023.* A body MUST retire a category by its status, and deprecate it in its scheme, under VOC-030 to VOC-033.
+It MUST NOT delete it.
+A request in a retired category MUST keep that category, and MUST still show its label.
+
+FixMyStreet marks a category inactive, and Vigilo uses a flag to disable a category.
+Both keep the old reports readable.
+
+== Emergencies
+
+[[SRQ-024]]
+*SRQ-024.* Each intake surface MUST show the emergency number of its profile before a person submits.
+A category flagged `emergencyRedirect` MUST NOT create a request.
+Its intake MUST show the emergency number and stop.
+The service MAY record the stop as an `IntakeRedirect` with no personal data.
+An assisted channel SHOULD transfer the call to the emergency service, and record that it did.
+A body MUST NOT route emergency calls into its service requests.
+
+The Canadian regulator assigned 311 to municipal services that are not emergencies.
+It also ruled that 911 and 311 stay apart.
+A report of a gas smell or a fallen wire must never wait in a queue of potholes.
+
+== Damage claims
+
+[[SRQ-025]]
+*SRQ-025.* A service MUST NOT present or process a service request as a damage claim.
+In a category flagged `damageClaimRelevant`, the acknowledgment MUST say that the request is not a claim.
+It MUST also give the claims route and the notice period, from the claims route of a profile.
+
+In Québec a person gives a written notice to the clerk within 15 days, and in Ontario within 10 days.
+A reporter who believes that a pothole report is a claim may miss that time.
+The page xref:questions-for-counsel.adoc[Questions for counsel] asks how to word the note.
+
+== Requests that belong elsewhere
+
+[[SRQ-026]]
+*SRQ-026.* A category MAY be `redirectOnly`, for a matter that another body or another service handles.
+Such a category MUST NOT create a request.
+Its intake MUST show its redirect message, in each language of its profiles.
+
+Paris marks some of its categories as outside its reporting service.
+Each of them has a message that says where to go.
+An information call and a complaint about a service are out of scope too, under SRQ-001.
+
+== Seed scheme
+
+[[SRQ-027]]
+*SRQ-027.* A body SHOULD map each of its categories to a concept of the scheme `service-request-seed-categories`, in `seedMatch`.
+A body MAY also map its categories to the Local Government Services List with a mapping property of VOC-041.
+Each mapping MUST follow VOC-041 to VOC-044.
+
+The seed scheme holds twenty categories that most bodies use, such as `pothole` and `streetlight-out`.
+It maps twelve of them to the Local Government Services List of the United Kingdom.
+It is an example and a hub for comparison, never a list that a body must adopt.
+
+== Automated help
+
+[[SRQ-028]]
+*SRQ-028.* A service MAY suggest a category with an automated tool, and MUST record that suggestion as `automated`.
+A person MUST confirm an automated choice before the request takes a category that changes its routing or its targets.
+An automated text MUST NOT give advice on the law or on safety, or promise an outcome.
+An automated tool MUST NOT close an issue.
+
+New York took down its chatbot for businesses after a newsroom found that it advised people to break the law.
+
+== References
+
+=== Informative
+
+* link:https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[311 Service Requests, item metadata], City of Ottawa, open data. link:https://web.archive.org/web/20261209210440/https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[Archived copy]
+* link:https://www.hel.fi/static/avoindata/kanslia/Open311_API_description_011025.pdf[Open311 API description], City of Helsinki, 2025-10-01. link:https://web.archive.org/web/20261209210239/https://www.hel.fi/static/avoindata/kanslia/Open311_API_description_011025.pdf[Archived copy]
+* link:https://standards.esd.org.uk/?uri=list/services&tab=details[Local Government Services List], Local Government Association standards, modified 2026-06-26. link:https://web.archive.org/web/20230424130605/https://standards.esd.org.uk/?uri=list%2Fservices&tab=details[Archived copy of 2023-04-24, older than the text read]
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/db/schema.sql[FixMyStreet, db/schema.sql], mySociety, commit 51f43c2.
+* link:https://raw.githubusercontent.com/jesuisundesdeux/vigilo-backend/bb1a5bf11f55f9ca60198cdacec4aca7b233f821/doc/FONCTIONNEMENT.md[Vigilo, FONCTIONNEMENT.md], commit bb1a5bf.
+* link:https://raw.githubusercontent.com/lutece-secteur-public/espacepublic-plugin-dansmarue/6e4788e7f35a55befacb56d2f246aa8a13e48537/src/java/fr/paris/lutece/plugins/dansmarue/business/entities/Signalement.java[DansMaRue, Signalement.java], Ville de Paris, commit 6e4788e.
+* link:https://crtc.gc.ca/eng/archive/2004/dt2004-71.htm[Telecom Decision CRTC 2004-71, Assignment of 311 for non-emergency municipal government services], Canadian Radio-television and Telecommunications Commission, 2004-11-05. link:https://web.archive.org/web/20240719212403/https://crtc.gc.ca/eng/archive/2004/dt2004-71.htm[Archived copy]
+* link:https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law[NYC's AI chatbot tells businesses to break the law], The Markup, 2024-03-29. link:https://web.archive.org/web/20260130173233/https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

@@ -1,0 +1,149 @@
+= Requests and issues
+include::_fpsot-terms.adoc[]
+
+Ten people may report the same pothole, and the body has one pothole to fix.
+Chicago closed such duplicates as "no cause" or "already completed", and never told the people who reported them.
+The public then believed that more reports would raise the priority of the pothole.
+DansMaRue keeps several reporters on one report, and Montréal counts the distinct requesters of one request.
+
+This page therefore sets two records.
+The service request is one report of one person, and the issue is the condition in one place.
+Each request belongs to one issue, and the issue carries the state, the owner and the clock.
+
+== The request
+
+[[SRQ-030]]
+*SRQ-030.* Each report of a person or a patrol MUST be a record of the class `ServiceRequest` of `model/service-requests.yaml`.
+It MUST hold its id under DMO-021, its public id, its reference, its category with its version and its issue.
+It MUST also hold its source, its channel, its received instant, its language and the location of the condition.
+It MAY hold a description, the answers to the questions of its category and media.
+
+A description holds at most 4,000 characters, as in Open311.
+
+== Receipt
+
+[[SRQ-031]]
+*SRQ-031.* Each submission MUST create a receipt record and a seal, under APP-040 to APP-042.
+The received instant MUST be the instant when the request became accessible in the system of the body, under APP-041.
+The server MUST set it, and MUST NOT change it, even after a transfer, a referral or a reopening.
+A repeated submit of the same request MUST return the same request, under APP-094.
+
+Ontario starts the repair time of a pothole when the municipality becomes aware of it.
+The received instant is then the record of that awareness, and nobody may move it.
+
+== Sources and channels
+
+[[SRQ-032]]
+*SRQ-032.* The source of a request MUST come from the scheme `service-request-sources`: `public`, `internal-patrol`, `partner-body` or `elected-official`.
+A finding of a patrol or an inspection MUST be a request with the source `internal-patrol`.
+The channel MUST be one of APP-091.
+Each channel MUST create the same kind of request, with the same checks, under APP-090.
+
+The research found that people report more in rich and dense areas than in poor ones, for the same condition.
+A body that records its own findings as requests can compare work that reports drive with work that it plans.
+The Commission municipale du Québec found intake channels that wrote to no record at all.
+
+== Two identifiers
+
+[[SRQ-033]]
+*SRQ-033.* Each request MUST have a private reference under APP-045 and APP-046, which the reporter quotes.
+A lookup by reference MUST need a second factor, under APP-046.
+Each request and each issue MUST also have a public id: a random version 4 {abbr-uuid-first} under DAT-064.
+The public id MUST serve as the Open311 `service_request_id` and as the id of public pages.
+The public id MUST NOT be the reference.
+The two identifiers MUST NOT encode personal data, under DAT-062.
+
+An Open311 query by id needs no key.
+A reference in that place would let anyone read a request with the number that the reporter keeps.
+
+== Location
+
+[[SRQ-034]]
+*SRQ-034.* A request MUST record where the condition is, in at least one of four forms.
+The forms are a point under DAT-080 to DAT-082 and a street address under LOC-053 and LOC-055.
+The other two are an address id and an asset id.
+An address id and an asset id MUST keep the form of their issuer, under DAT-066.
+The request MUST record how precise the location is.
+A front end MUST offer a way to give a location without a map, such as an address, under ACC-001.
+
+The location of the condition is not the location of the reporter.
+SRQ-074 keeps the second apart.
+
+== The issue
+
+[[SRQ-035]]
+*SRQ-035.* Each request MUST belong to exactly one `Issue`, the condition in one place.
+The first request of a condition MUST create its issue.
+The issue MUST hold its id, its public id, its category, its location and its state.
+It MUST hold the received instant of its first request.
+It MUST also hold its history, its owner, its clocks and its closures.
+The state that a request shows MUST derive from the state of its issue.
+
+A request never holds a state of its own.
+Two requests of one issue therefore never show two different stories.
+
+== Duplicate prevention and following
+
+[[SRQ-036]]
+*SRQ-036.* Before a person submits, a front end SHOULD show the open issues of the same category nearby.
+It SHOULD offer to follow one of them instead.
+A person who follows an issue MUST be a `Follower`, with consent and a contact for notices.
+The service MUST NOT publish a follower or count it as a report.
+
+FixMyStreet shows nearby reports before a person submits, and lets the person subscribe to one.
+
+== Duplicates and merges
+
+[[SRQ-037]]
+*SRQ-037.* Only a person MAY merge two issues or move a request to another issue.
+A service MAY suggest a merge, and MUST NOT merge on its own, as APP-095 and CAS-104 set.
+A merge MUST be an `IssueMerge`, with the surviving and absorbed issues, the moved requests, the actor and a reason.
+It MUST move each request of the absorbed issue to the surviving issue, and record the move on the request.
+The absorbed issue MUST close with the reason `duplicate` under SRQ-046.
+A merge MUST NOT delete a request or an issue.
+
+Each reporter of a moved request follows the surviving issue, and receives the notice of SRQ-091.
+The counts of requests and issues stay separate, under SRQ-064.
+
+== Handoffs
+
+[[SRQ-038]]
+*SRQ-038.* An issue MUST record in `handoffs` each record that it starts elsewhere, by kind and id.
+The kinds are `case`, `application`, `booking` and `work-order`.
+A `work-order` MUST name the record of the outside system by its identifier and scheme, under DAT-066.
+The issue MUST show the progress of a handoff as its owner gives it, and MUST NOT set it.
+
+A noise complaint that may lead to a fine becomes a case, under SRQ-002.
+The reporter still follows the issue, whose state then reflects the case.
+
+== Assisted channels
+
+[[SRQ-039]]
+*SRQ-039.* An agent who keys in a request for a caller MUST record the agent as the actor.
+The agent MUST record the choice of the caller for notices.
+A body MUST NOT keep a channel that writes to no request, such as a mailbox that nobody files.
+
+Phone still carries most requests in Toronto and Montréal.
+A service built only for apps would miss most of the people who report.
+
+== References
+
+=== Informative
+
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], Office of Inspector General, City of Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Archived copy]
+* link:https://raw.githubusercontent.com/lutece-secteur-public/espacepublic-plugin-dansmarue/6e4788e7f35a55befacb56d2f246aa8a13e48537/src/java/fr/paris/lutece/plugins/dansmarue/business/entities/Signalement.java[DansMaRue, Signalement.java], Ville de Paris, commit 6e4788e.
+* link:https://donnees.montreal.ca/dataset/requete-311[Demandes de services citoyennes (Requêtes 311)], Ville de Montréal, open data, metadata read 2026-12-08. link:https://web.archive.org/web/20260315195737/https://donnees.montreal.ca/dataset/requete-311[Archived copy of 2026-03-15, older than the text read]
+* link:https://www.ontario.ca/laws/regulation/020239[O. Reg. 239/02, Minimum Maintenance Standards for Municipal Highways], Ontario, consolidated 2018-05-03, read in the Word export of e-Laws. link:https://web.archive.org/web/20261209210529/https://www.ontario.ca/laws/docs/020239_e.doc[Archived copy of the Word export]
+* link:https://arxiv.org/abs/2204.08620[Quantifying spatial under-reporting disparities in resident crowdsourcing], Zhi Liu, Uma Bhandaram and Nikhil Garg, arXiv:2204.08620v4, 2023-12-06. link:https://web.archive.org/web/20260202073247/https://arxiv.org/abs/2204.08620[Archived copy]
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/rapport-audit-gestion-demandes-retroactions.pdf[Gestion des demandes et des rétroactions, qualité des services], Commission municipale du Québec, 2023-02. link:https://web.archive.org/web/20250826220452/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/rapport-audit-gestion-demandes-retroactions.pdf[Archived copy]
+* link:https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/index.md[Open311 GeoReport v2], Open311, commit d65f0b9. link:https://web.archive.org/web/20261123022437/https://wiki.open311.org/GeoReport_v2/[Archived copy of the wiki page]
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/web/js/duplicates.js[FixMyStreet, web/js/duplicates.js], mySociety, commit 51f43c2.
+* link:https://www.toronto.ca/legdocs/mmis/2011/au/bgrd/backgroundfile-42370.pdf[311 Toronto, Full Potential for Improving Customer Service Has Yet to Be Realized], Auditor General of Toronto, 2011-10-17. link:https://web.archive.org/web/20230507062004/https://www.toronto.ca/legdocs/mmis/2011/au/bgrd/backgroundfile-42370.pdf[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

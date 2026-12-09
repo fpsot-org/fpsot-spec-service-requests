@@ -1,0 +1,166 @@
+= États et fermetures
+include::_fpsot-terms.adoc[]
+
+En 2011, le vérificateur général de Toronto a constaté que « fermé » pouvait signifier que les travaux étaient faits.
+Ce mot pouvait aussi signifier que les travaux restaient à faire, ou qu’ils étaient impossibles.
+À New York, un cinquième des plaintes de 2018 sur les rongeurs datait leur résolution avant la plainte.
+San Diego a constaté que près d’une requête fermée sur cinq portait des détails de fermeture faux ou trompeurs.
+L’organisme new-yorkais du logement fermait les plaintes dès qu’un inspecteur consignait « pas d’accès ».
+
+Cette page fixe les états d’un problème signalé, une liste fermée de motifs et la preuve derrière une fermeture.
+Elle fixe aussi la réouverture, la contestation et ce que voit l’auteur.
+
+image::../../diagrams/issue-lifecycle-fr.svg["Diagramme d’états d’un problème signalé : un problème signalé est soumis, trié, attribué, planifié, en cours ou en suspens, et se ferme avec un seul motif codé; une fermeture pour travaux faits porte sa vérification; un problème signalé fermé peut rouvrir à l’état trié et garde sa fermeture antérieure. Le tableau de SRQ-041 énumère chaque transition."]
+
+== États
+
+[[SRQ-040]]
+*SRQ-040.* L’état (`state`) d’un problème signalé DOIT être une de ces sept valeurs.
+Une catégorie PEUT ajouter des sous-états, et chaque sous-état DOIT se ranger sous un seul état de base.
+
+[cols="1,3",options="header"]
+|===
+|État |Sens
+|`submitted` |L’organisme a reçu la première requête, et personne ne l’a encore examinée.
+|`triaged` |Le personnel a confirmé la catégorie et le lieu, et le problème signalé attend une unité.
+|`assigned` |Une unité est titulaire des travaux.
+|`scheduled` |Les travaux ont une date prévue.
+|`in-progress` |Les travaux ont commencé.
+|`on-hold` |Les travaux attendent pour un motif consigné, comme une opération déclarée.
+|`closed` |Le problème signalé a pris fin avec un seul motif de fermeture, selon SRQ-042.
+|===
+
+Un sous-état ne représente jamais un renvoi, puisqu’un renvoi ferme le problème signalé selon SRQ-054.
+
+[[SRQ-041]]
+*SRQ-041.* Un problème signalé NE DOIT passer que par les transitions de ce tableau.
+Chaque transition DOIT ajouter une entrée à `stateHistory`, avec le nouvel état, l’instant, l’acteur et un code de motif.
+L’acteur DOIT être un identifiant opaque avec un rôle, jamais un nom.
+
+[cols="1,3",options="header"]
+|===
+|De |Vers
+|Aucun |`submitted`
+|`submitted` |`triaged`, `assigned`, `closed`
+|`triaged` |`assigned`, `on-hold`, `closed`
+|`assigned` |`scheduled`, `in-progress`, `on-hold`, `closed`
+|`scheduled` |`assigned`, `in-progress`, `on-hold`, `closed`
+|`in-progress` |`assigned`, `scheduled`, `on-hold`, `closed`
+|`on-hold` |`triaged`, `assigned`, `scheduled`, `in-progress`, `closed`
+|`closed` |`triaged`, seulement par une réouverture selon SRQ-047
+|===
+
+Un changement de titulaire ou de catégorie n’est pas une transition d’état.
+SRQ-052 et SRQ-053 le consignent sur le même problème signalé.
+
+== Motifs de fermeture
+
+[[SRQ-042]]
+*SRQ-042.* Un passage à `closed` DOIT porter exactement un motif de fermeture du schéma `service-request-closure-reasons`.
+Les motifs sont `completed`, `duplicate`, `referred-externally`, `not-responsible`, `not-actionable` et `unable-to-locate`.
+Les autres sont `no-further-action`, `withdrawn-by-reporter` et `entered-in-error`.
+Un profil PEUT préciser un motif par un sous-motif, et NE DOIT PAS ajouter de motif.
+Une fermeture NE DOIT PAS précéder l’instant de réception de la première requête du problème signalé.
+Le problème signalé DOIT garder chaque fermeture dans `closures`.
+
+Une liste fermée aux définitions publiées rend comparables les fermetures de deux organismes.
+Le texte libre seul n’y arrive jamais.
+
+[[SRQ-043]]
+*SRQ-043.* L’organisme DOIT publier une définition de chaque état et de chaque motif de fermeture, dans chaque langue.
+Une fermeture pour tout motif autre que `completed` ou `entered-in-error` DOIT porter une note publique pour les auteurs.
+La note DOIT dire ce que l’organisme a constaté ou fait, en langage clair, sans donnée personnelle.
+
+L’inspecteur général de Chicago a constaté que les pages publiques ne définissaient pas les états.
+Des notes du personnel qui expliquaient une fermeture, comme des travaux routiers qui retardaient une réparation, restaient cachées au public.
+
+== Preuve des travaux
+
+[[SRQ-044]]
+*SRQ-044.* Une fermeture pour le motif `completed` DOIT porter une `ClosureVerification`.
+Elle DOIT donner la méthode : `inspection`, `work-order-completion`, `photo` ou `crew-report`.
+Elle DOIT indiquer qui a vérifié les travaux et quand.
+Une inspection DOIT nommer sa tentative de visite, un bon de travail son identifiant, et une photo son média.
+Une visite dont le résultat est `not-found` ou `no-access` NE DOIT PAS appuyer une fermeture comme `completed`.
+
+La trace de qui a vérifié quoi rend une fermeture vérifiable par échantillonnage, comme l’a fait San Diego.
+
+[[SRQ-045]]
+*SRQ-045.* Chaque visite ou inspection DOIT être une `VisitAttempt`, avec son instant, son acteur et son résultat.
+Le résultat est `found`, `not-found` ou `no-access`.
+Une fermeture pour le motif `unable-to-locate` DOIT nommer au moins une tentative au résultat `not-found` ou `no-access`.
+Un service NE DEVRAIT PAS fermer un problème signalé après une seule tentative au résultat `no-access`.
+Une tentative PEUT consigner une mesure qu’une norme exige, comme la profondeur d’un nid-de-poule.
+
+À New York, des inspecteurs ont consigné « pas d’accès » dans 85 de 100 cas échantillonnés.
+Le vérificateur n’a trouvé aucun signe qu’ils avaient suivi la procédure d’accès.
+
+== Doublons et renvois
+
+[[SRQ-046]]
+*SRQ-046.* Une fermeture pour le motif `duplicate` DOIT nommer le problème signalé conservé et la jonction, selon SRQ-037.
+Une fermeture pour le motif `referred-externally` DOIT nommer le renvoi, selon SRQ-054.
+Le service DOIT envoyer l’avis de fermeture de SRQ-091 à chaque auteur et à chaque personne abonnée du problème fermé.
+
+== Réouverture
+
+[[SRQ-047]]
+*SRQ-047.* Une réouverture DOIT être un passage de `closed` à `triaged`, avec son acteur et un code de motif.
+Elle DOIT garder la fermeture qu’elle termine, avec l’instant et le motif de la réouverture.
+Elle DOIT garder le problème signalé, son identifiant public, son instant de réception et l’historique de ses décomptes.
+Un service NE DOIT PAS rouvrir un problème signalé en créant un nouveau problème signalé ou une nouvelle requête.
+
+Une nouvelle requête cacherait la première fermeture, et son décompte repartirait.
+SRQ-053 interdit la même manœuvre pour un transfert interne.
+
+== Contestation
+
+[[SRQ-048]]
+*SRQ-048.* Une catégorie DEVRAIT permettre à l’auteur de contester une fermeture comme `completed`, dans son `contestWindow`.
+Une contestation DOIT être une `ClosureContest`, avec la requête de l’auteur et l’instant.
+Une contestation DOIT rouvrir le problème signalé selon SRQ-047, ou ouvrir un nouveau problème signalé lié au problème fermé.
+Le service DOIT dire à l’auteur laquelle des deux il a faite.
+
+FixMyStreet permet à la personne qui a signalé un problème de le marquer comme réparé ou non.
+La contestation donne la même voix à l’auteur d’une fermeture que l’organisme a marquée comme faite.
+
+== Ce que voit l’auteur
+
+[[SRQ-049]]
+*SRQ-049.* Ce que voit un auteur ou une personne abonnée DOIT être une `RequestStatusProjection`, avec une étiquette d’une liste fermée.
+Elle suit le modèle d’APP-080 à APP-083.
+
+[cols="1,1,2",options="header"]
+|===
+|État du problème signalé |Étiquette |Texte en anglais et en français
+|`submitted`, `triaged` |`received` |Received, Reçue
+|`assigned`, `in-progress` |`in-progress` |In progress, En traitement
+|`scheduled` |`scheduled` |Scheduled, Planifiée
+|`on-hold` |`on-hold` |On hold, En suspens
+|`closed` |`closed` |Closed, Fermée
+|===
+
+Une étiquette `closed` DOIT afficher le motif de fermeture et sa note publique.
+Une projection NE DOIT PAS afficher de file, de sous-état, d’indicateur ni de nom d’un membre du personnel.
+Elle DOIT afficher l’identifiant public, l’organisme qui traite le problème signalé et la date prévue de SRQ-063.
+L’auteur connecté, ou qui donne le numéro de référence avec un second facteur, PEUT aussi voir ce numéro.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.toronto.ca/legdocs/mmis/2011/au/bgrd/backgroundfile-42370.pdf[311 Toronto, Full Potential for Improving Customer Service Has Yet to Be Realized], vérificateur général de Toronto, 2011-10-17, section B.2. link:https://web.archive.org/web/20230507062004/https://www.toronto.ca/legdocs/mmis/2011/au/bgrd/backgroundfile-42370.pdf[Copie archivée]
+* link:https://council.nyc.gov/data/311-agency/[Are City Agencies Responding to 311?], équipe des données du conseil municipal de New York, données de 2018. link:https://web.archive.org/web/20261209210455/https://council.nyc.gov/data/311-agency/[Copie archivée]
+* link:https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Performance Audit of the City's Get It Done Application and Service Requests Management, OCA-23-004], bureau du vérificateur de la Ville, San Diego, 2022-10. link:https://web.archive.org/web/20260112210151/https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Copie archivée]
+* link:https://comptroller.nyc.gov/wp-content/uploads/documents/ME13_106A.pdf[Audit Report on the Department of Housing Preservation and Development's Handling of Housing Maintenance Complaints, ME13-106A], contrôleur de la Ville de New York, 2015-06-30. link:https://web.archive.org/web/20260601051421/https://comptroller.nyc.gov/wp-content/uploads/documents/ME13_106A.pdf[Copie archivée]
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], bureau de l’inspecteur général, Ville de Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Copie archivée]
+* link:https://www.houstontx.gov/311/whywasmyservicerequestclosed[Why was my service request closed?], Houston 311, Ville de Houston. link:https://web.archive.org/web/20261209210044/https://www.houstontx.gov/311/whywasmyservicerequestclosed[Copie archivée]
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/FixMyStreet/DB/Result/Problem.pm[FixMyStreet, Problem.pm], mySociety, commit 51f43c2.
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

@@ -1,8 +1,203 @@
 = Spécification FPSOT sur les requêtes de service
 include::_fpsot-terms.adoc[]
 
-Remplacez cette page par le texte normatif de la spécification.
-Commencez par la portée, puis les classes de conformité, puis les exigences.
+Cette spécification fixe ce qu’un logiciel doit consigner et prouver pendant qu’un organisme public traite ses requêtes de service.
+Une requête de service signale une situation de l’espace public, comme un nid-de-poule ou un réverbère éteint.
+Elle peut aussi demander un service public courant, comme une collecte manquée.
+Plusieurs personnes peuvent signaler la même situation, un signalement peut être anonyme, et il mène à des travaux.
+Il ne mène jamais à une décision sur la personne qui signale.
+
+Des vérificateurs de Toronto, Ottawa, New York, Chicago, San Diego, Dallas et du Québec ont relevé les mêmes échecs.
+Un état « fermé » cache si les travaux ont été faits.
+Un transfert ferme une requête et en ouvre une nouvelle, de sorte que son décompte repart.
+Des doublons sont fermés « sans cause », et personne n’en avise les personnes qui les ont signalés.
+Des requêtes restent ouvertes pendant des années sans que personne n’en réponde.
+
+Les règles reposent donc sur quelques données qui fonctionnent sous toute loi.
+
+* La catégorie : un concept du schéma d’un organisme, dont une déclaration versionnée énonce les paramètres.
+* La requête de service : un signalement d’une personne, avec un numéro de référence privé et un identifiant public distinct.
+* Le problème signalé : la situation en un lieu, avec ses états, son titulaire unique, son décompte et ses fermetures.
+* La fiche de l’auteur : l’identité et les coordonnées, à part de la requête, dans un magasin restreint.
+* La façade Open311 : une interface JSON qui ramène les états plus riches à `open` et à `closed`.
+
+La réception des demandes relève de la spécification sur les demandes.
+Le traitement des affaires relève de la spécification sur le traitement des affaires.
+Les rendez-vous relèvent de la spécification sur les rendez-vous.
+Les règles réutilisent les autres spécifications de la {abbr-fpsot-first} et n’en redéfinissent aucun élément.
+
+== Portée
+
+[[SRQ-001]]
+*SRQ-001.* Ces règles visent les logiciels qui reçoivent et traitent les requêtes de service d’un organisme public, par tout canal.
+Un système DOIT les appliquer à chaque catégorie, requête et problème signalé qu’il tient.
+Il DOIT aussi les appliquer aux règles d’acheminement, aux fermetures, aux avis et aux données ouvertes de chacun.
+
+Les appels d’information et les plaintes sur la qualité d’un service sont hors de portée.
+Les réclamations, les bons de travail, les équipes et la gestion des actifs sont aussi hors de portée.
+La téléphonie d’un centre d’appels et les robots conversationnels le sont aussi.
+La répartition des urgences et tout vote ou classement des signalements sont aussi hors de portée.
+
+La spécification commence quand une personne ou une patrouille signale une situation.
+Elle s’arrête à la fermeture du problème signalé, et garde ensuite ce que les règles de conservation exigent.
+
+== Frontière avec les autres spécifications
+
+[[SRQ-002]]
+*SRQ-002.* Une requête qui demande une décision sur une partie DOIT relever de la spécification sur les demandes, selon APP-001.
+Un permis, une collecte payante avec un ordre de frais ou une réclamation en sont des exemples.
+Une question qui exige une enquête et une décision DOIT aller à une affaire, selon CAS-030.
+Une plainte pour bruit qui peut mener à une amende et une infraction à un règlement en sont des exemples.
+Le problème signalé consigne alors une transmission du genre `case` selon SRQ-038, et montre l’avancement de l’affaire.
+
+Les travaux sur le terrain sont une transmission du genre `work-order` à un système externe.
+Ce système est nommé par son identifiant selon DAT-066.
+Une visite en présence de la personne PEUT être un rendez-vous selon APT-035.
+
+== Rôles et classes de conformité
+
+[[SRQ-003]]
+*SRQ-003.* Chaque partie qui revendique la conformité DOIT indiquer lequel de ces cinq noms de {term-conformance-class} elle revendique.
+Une partie peut en revendiquer plus d’un.
+
+[cols="1,2,3",options="header"]
+|===
+|Classe |Qui la revendique |Règles
+|`request-service` |Un service qui tient les catégories, les requêtes, les problèmes signalés, les règles d’acheminement, les fermetures et les avis |Les règles de chaque page, sauf celles qui ne lient qu’une interface utilisateur, la façade, un profil ou un exploitant
+|`front-end` |Un formulaire Web, une application mobile, un écran du personnel ou une borne |SRQ-024, SRQ-034, SRQ-036, SRQ-049, SRQ-072, SRQ-074 et SRQ-095
+|`open311-facade` |Une interface qui sert les requêtes sous la forme d’Open311 GeoReport v2 |SRQ-100 à SRQ-112
+|`profile` |L’auteur d’un profil juridictionnel ou d’une déclaration de catégorie |SRQ-010 à SRQ-014 et SRQ-020 à SRQ-027
+|`operator` |Un {term-deploying-body} qui traite les requêtes de son territoire |SRQ-004, SRQ-050, SRQ-064 à SRQ-066, SRQ-084 et SRQ-125
+|===
+
+Une règle attribuée à une autre classe lie encore la classe `request-service` pour ses phrases qui visent le service.
+
+Un acheteur peut alors demander à chaque fournisseur la classe qu’il livre.
+Le fournisseur d’une application mobile peut revendiquer sa classe sans le reste du service.
+
+== Statut juridique
+
+[[SRQ-004]]
+*SRQ-004.* Une déclaration de conformité NE DOIT PAS affirmer qu’une requête, une fermeture ou une cible respecte une loi.
+Elle NE DOIT PAS non plus le suggérer.
+La conformité montre que le logiciel tient les données que plusieurs lois exigent.
+Seul l’organisme, avec ses conseillers juridiques, peut dire ce que sa loi exige.
+
+Cette spécification énonce la pratique de la {abbr-fpsot}, et ne constitue pas un avis juridique.
+Les faits juridiques se trouvent dans les fichiers de profil et les données de comparaison, jamais dans une règle.
+Les questions juridiques se trouvent à la page xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques].
+Un texte juridique que la recherche n’a pas lu à sa source porte la mention _à vérifier_.
+La recherche n’a lu les codes français que dans des reproductions, de sorte que chaque article français est _à vérifier_.
+
+== Responsables des éléments
+
+[[SRQ-005]]
+*SRQ-005.* Une mise en œuvre DOIT tirer chaque élément de ce tableau de la spécification qui en est responsable.
+Elle NE DOIT PAS définir le sien.
+
+[cols="2,3",options="header"]
+|===
+|Élément |Responsable et règles
+|Instants, dates, durées, identifiants, texte multilingue et géométrie |Types de données : DAT-004, DAT-005, DAT-010, DAT-014, DAT-015, DAT-020 à DAT-024, DAT-060 à DAT-067, DAT-080 à DAT-082
+|Parties, codes, coordonnées et historique |Modèles de données : DMO-021 à DMO-023, DMO-030, DMO-031, DMO-034, DMO-040 à DMO-056
+|Enregistrements de réception, numéros de référence, décomptes et calendriers, pièces jointes, projection d’état, notifications et canaux |Demandes : APP-040 à APP-046, APP-054 à APP-056, APP-060 à APP-065, APP-080 à APP-088, APP-090 à APP-096
+|Types d’affaires, titulaires, signalements d’affaires en souffrance, suspensions, liens, événements et statistiques |Traitement des affaires : CAS-024, CAS-031 à CAS-041, CAS-062, CAS-064, CAS-100 à CAS-104, CAS-121 à CAS-123
+|Rendez-vous |Rendez-vous : APT-035
+|Schémas de concepts, correspondances et leurs fichiers |Vocabulaires : VOC-001 à VOC-005, VOC-008, VOC-010, VOC-015, VOC-030 à VOC-044, VOC-050 à VOC-054, VOC-060 à VOC-063
+|Interfaces, idempotence, erreurs, langues, sécurité et événements |API REST : API-008, API-009, API-020, API-021, API-049, API-060 à API-063, API-072 à API-074, API-083, API-085, API-095, API-100 à API-104
+|Niveaux d’assurance et autorisation |Identité : IAM-001 à IAM-004, IAM-050, IAM-051, IAM-057
+|Événements d’accès, événements d’affaires, vie privée, conservation et préservation de la preuve |Observabilité : OBS-042, OBS-070 à OBS-079, OBS-090 à OBS-096, OBS-100 à OBS-104
+|Sceaux |Enregistrements scellés : LOG-010
+|Accessibilité et langues |Accessibilité : ACC-001, ACC-002, ACC-018. Internationalisation : LOC-001, LOC-053 à LOC-055
+|Scénarios, suites de conformité et données synthétiques |Essais : TST-020 à TST-036, TST-043 à TST-045, TST-050
+|===
+
+Le modèle de `model/service-requests.yaml` importe des copies inchangées de quatre modèles.
+Ce sont les modèles des types de données, de la partie, des demandes et du traitement des affaires.
+Il n’ajoute que ce qu’aucune autre spécification ne définit.
+C’est le cas du problème signalé, de la règle d’acheminement et de la correspondance de la façade.
+
+== Versions et essais de conformité
+
+[[SRQ-006]]
+*SRQ-006.* Une mise en œuvre DOIT suivre les versions des autres spécifications et des normes externes que cette page énumère.
+Elle PEUT suivre une version ultérieure de la même norme quand les éléments qu’elle utilise gardent leur sens.
+
+[[SRQ-007]]
+*SRQ-007.* Une suite de conformité de cette spécification DOIT vérifier la sortie d’une mise en œuvre, selon TST-044.
+La sortie comprend les catégories, les requêtes, les problèmes signalés et les règles d’acheminement.
+Elle contient aussi les fermetures, les avis, les données ouvertes, les réponses de la façade, les événements et les profils.
+La suite NE DOIT PAS avoir besoin du code source de la mise en œuvre.
+
+Les dossiers `model/`, `profiles/`, `vocabularies/`, `registry/`, `openapi/` et `examples/` contiennent les premières données d’essai.
+Le script `examples/check-examples.py` les vérifie.
+
+== Parties
+
+Les règles se répartissent en douze parties, suivies de deux pages informatives.
+La façade Open311 exige treize règles, de sorte qu’elle va de SRQ-100 à SRQ-112, et la conformité commence à SRQ-120.
+
+* xref:profiles.adoc[Profils juridictionnels] fixe les fichiers de profil avec leurs sources et les valeurs par défaut de `core`.
+* xref:categories.adoc[Catégories] fixe le schéma de concepts d’un organisme, la déclaration de catégorie, les urgences et le schéma de départ.
+* xref:requests-and-issues.adoc[Requêtes et problèmes signalés] fixe la requête, ses identifiants, son lieu, le problème signalé, les doublons et les transmissions.
+* xref:states-and-closures.adoc[États et fermetures] fixe les états d’un problème signalé, ses fermetures, leur vérification, la réouverture et la contestation.
+* xref:routing-and-ownership.adoc[Acheminement et titulaire] fixe l’acheminement, le tri, le titulaire, les transferts, les renvois et l’état en souffrance.
+* xref:service-levels.adoc[Cibles de service et statistiques] fixe les cibles, le décompte, les suspensions, la date prévue et les chiffres.
+* xref:reporter-privacy.adoc[Protection des auteurs de signalements] fixe la fiche de l’auteur, la source confidentielle, l’anonymat et la conservation.
+* xref:public-view.adoc[Vue publique et données ouvertes] fixe la liste d’autorisation, la généralisation, la modération, les médias et l’exportation.
+* xref:notifications-and-language.adoc[Avis et langue] fixe l’accusé de réception, les avis, les langues et l’accessibilité.
+* xref:open311-facade.adoc[Façade Open311] fixe les points d’accès, les correspondances, l’état, les limites des requêtes et les exemptions.
+* xref:conformance.adoc[Interfaces, événements et conformité] fixe les interfaces, les événements, les transmissions et les données d’essai.
+* xref:alignment.adoc[Correspondance avec d’autres normes] est informative, et fait correspondre le modèle à Open311 et à d’autres systèmes.
+* xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques] est informative, et énumère les points qu’un juriste doit trancher.
+
+== Spécifications connexes
+
+Cette spécification s’appuie sur d’autres spécifications de la {abbr-fpsot}, et cite leurs règles par numéro.
+
+* La spécification sur les demandes fixe l’enregistrement de réception selon APP-040 à APP-042.
+Elle fixe le numéro de référence selon APP-045 et APP-046.
+Elle fixe les décomptes et les calendriers selon APP-054 et APP-055, et les pièces jointes selon APP-060 à APP-065.
+Elle fixe aussi la projection d’état et les notifications selon APP-080 à APP-088.
+* La spécification sur le traitement des affaires fixe la norme de service selon CAS-024 et le titulaire selon CAS-037.
+Elle fixe l’état en souffrance selon CAS-038.
+Elle fixe la suspension selon CAS-062 et CAS-064, et les liens selon CAS-100 à CAS-104.
+* La spécification sur les rendez-vous fixe le rendez-vous selon APT-035.
+* La spécification sur les vocabulaires fixe les schémas de concepts selon VOC-001 à VOC-005.
+Elle fixe leurs correspondances selon VOC-041 à VOC-044.
+* La spécification sur les API REST fixe l’idempotence selon API-060 à API-063, et les événements selon API-100 à API-104.
+* La spécification sur l’observabilité fixe l’événement d’accès selon OBS-042, et les événements d’affaires selon OBS-070 à OBS-079.
+Elle fixe la préservation de la preuve selon OBS-103.
+* La spécification sur le nommage fixe les noms des champs, des événements et des codes, selon NAM-010, NAM-050 et NAM-060.
+
+Cette version cite ces versions des autres spécifications.
+
+* Demandes v0.2.0, traitement des affaires v0.1.0 et rendez-vous v0.1.0.
+Types de données v0.1.2 et modèles de données v0.1.1.
+Le modèle importe celui du traitement des affaires, qui importe les demandes v0.1.1.
+Le modèle importe donc aussi cette copie.
+* Vocabulaires v0.1.0, API REST v0.2.0, identité v0.1.0, observabilité v0.1.1 et enregistrements scellés v0.1.1.
+* Accessibilité v0.1.1, internationalisation v0.1.3 et essais v0.1.1.
+* Rédaction v0.2.14, nommage v0.5.2 et documentation v0.3.1.
+Elle suit leurs règles.
+
+== Exemples
+
+Le dossier `examples/` contient huit exemples synthétiques sous les profils `core`, `ca-federal` et `ca-qc`.
+Chaque personne, numéro, organisme et adresse qu’il contient est fictif, sauf les textes de loi que les profils citent.
+
+* `pothole-merged/` contient un nid-de-poule signalé par deux personnes, joint en un seul problème signalé, fermé comme `completed` après une inspection.
+* `streetlight-open311/` contient un réverbère éteint signalé par la façade Open311, avec les réponses de la façade.
+* `noise-confidential-source/` contient une plainte pour bruit d’une source confidentielle, transmise à une affaire, avec une communication refusée.
+* `transfer-and-referral/` contient un transfert interne qui garde le décompte, et un renvoi à un autre organisme.
+* `snowstorm-suspension/` contient une opération de déneigement déclarée qui suspend des cibles, avec les avis.
+* `open-data-export/` contient une exportation de données ouvertes aux lieux généralisés, sa correspondance avec Données Québec et ses statistiques.
+* `emergency-redirect/` contient un signalement d’odeur de gaz que la redirection d’urgence arrête.
+* `unable-to-locate/` contient une fermeture comme `unable-to-locate` avec ses tentatives consignées.
+La vérification refuse la même fermeture sans ses tentatives.
+* `features/` contient les scénarios en anglais et en français.
+
+Le script `examples/test-examples.sh` vérifie que `examples/check-examples.py` rejette des copies altérées de ces fichiers.
 
 == Conformité
 
@@ -11,35 +206,31 @@ ____
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (link:https://www.rfc-editor.org/info/rfc2119[RFC 2119], link:https://www.rfc-editor.org/info/rfc8174[RFC 8174]) when, and only when, they appear in all capitals, as shown here.
 ____
 
-Les mots clés suivent l'exigence WRT-010 de la spécification de rédaction de la {abbr-fpsot-first}.
-La version française emploie les mots clés français de l'exigence WRT-011.
+Les mots clés suivent l’exigence WRT-010 de la spécification de rédaction de la {abbr-fpsot}.
+La version française emploie les mots clés français de l’exigence WRT-011.
 
-== Exigences
+== Normes
 
-Donnez à chaque exigence une ancre avec son identifiant, juste au-dessus de son paragraphe.
-L'ancre ressemble à `+[[XYZ-001]]+`.
-L'exemple ci-dessous montre la forme. Remplacez-le par la première exigence.
-
-[[TPL-001]]
-*TPL-001.* Un énoncé normatif DOIT employer un des mots clés du {abbr-bcp-first} 14, en majuscules.
-Le mot clé donne sa force à la règle.
+Les règles résument les normes externes dans leurs propres mots et n’en reprennent aucun texte.
+Open311 GeoReport v2 n’indique aucune licence.
+Cette spécification nomme donc ses champs comme des faits et les décrit dans ses propres mots.
+Le modèle suit link:https://linkml.io/linkml/[LinkML], et les événements suivent les versions que fixe la spécification sur les API REST.
 
 == Références
-
-Donnez ici chaque source externe que cite cette page, avec la même adresse que son lien dans le texte.
-Chaque entrée donne le titre, l'éditeur, la version, la date et une copie archivée.
 
 === Références normatives
 
 * link:https://www.rfc-editor.org/info/rfc2119[RFC 2119, Key words for use in RFCs to Indicate Requirement Levels], IETF, BCP 14, 1997-03. link:https://web.archive.org/web/20261103005705/https://www.rfc-editor.org/info/rfc2119/[Copie archivée]
 * link:https://www.rfc-editor.org/info/rfc8174[RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words], IETF, BCP 14, 2017-05. link:https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/[Copie archivée]
 
-== Historique du document
+=== Références informatives
 
-Ajoutez une ligne pour chaque version qui modifie cette page.
+* link:https://linkml.io/linkml/[Documentation de LinkML], Linked Data Modeling Language. link:https://web.archive.org/web/20261107221213/https://linkml.io/linkml/[Copie archivée]
+
+== Historique du document
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |2026-11-03 |Première version.
+|0.1.0 |Non publiée |Première version.
 |===

@@ -1,0 +1,116 @@
+= Cibles de service et statistiques
+include::_fpsot-terms.adoc[]
+
+Toronto mesure certaines catégories au premier contact, et indique qu’une inspection peut respecter une norme avant la réparation.
+Chicago affichait une cible de 20 jours pour une réparation d’égout, dont les bons de travail ont pris 110 jours.
+En 2014, les chiffres du service des transports de Chicago omettaient plus de la moitié de ses requêtes terminées.
+Ottawa comptait comme répondus les appels abandonnés en moins de deux minutes.
+
+Cette page fixe des cibles aux événements de début et de fin explicites.
+Elle fixe un décompte qu’un transfert ne fait jamais repartir.
+Elle fixe les suspensions consignées.
+Elle fixe aussi la date prévue que voit l’auteur, et des chiffres qui gardent chaque requête ouverte.
+
+== Cibles
+
+[[SRQ-060]]
+*SRQ-060.* Une catégorie DEVRAIT déclarer ses cibles de service, chacune comme une `ServiceTarget` qui suit CAS-024.
+Chaque cible DOIT nommer ses événements de début et de fin, sa période et la part de problèmes visée.
+L’événement de début est `first-request-received`, par défaut, ou `triaged`.
+L’événement de fin est `closed-completed`, par défaut, `first-inspection` ou `closed`.
+Une cible qui compte en jours ouvrables DOIT nommer un calendrier d’un profil, par référence selon APP-055.
+Un accusé de réception NE DOIT PAS mettre fin à une cible des travaux.
+
+Une catégorie PEUT déclarer une cible pour la première inspection à côté d’une cible pour la réparation.
+Elle l’indique alors, et publie les deux.
+Le Buckinghamshire traite un défaut routier urgent en deux heures, et répare les autres en cinq ou 28 jours ouvrables.
+
+== Le décompte d’un problème signalé
+
+[[SRQ-061]]
+*SRQ-061.* Chaque cible de la catégorie d’un problème signalé DOIT avoir une `IssueClock` sur le problème signalé.
+Le décompte DOIT commencer à l’instant de son événement de début.
+Il DOIT consigner ses changements comme un état de décompte selon APP-054.
+Un transfert, un changement de catégorie ou une réouverture NE DOIT PAS faire repartir le décompte ni déplacer son début.
+Le décompte DOIT s’arrêter à l’instant de son événement de fin.
+
+Le décompte qui compte pour l’auteur court du premier signalement à la fermeture.
+Une unité PEUT tenir son propre décompte pour sa part, selon SRQ-053.
+
+== Opérations déclarées et suspensions
+
+[[SRQ-062]]
+*SRQ-062.* Un organisme PEUT déclarer une `Operation`, comme une tempête de neige, avec ses catégories, son secteur et sa période.
+Un décompte PEUT s’arrêter pour une opération seulement par une `TargetSuspension`, avec un code de motif, l’opération et son acteur.
+La suspension DOIT nommer les avis envoyés aux auteurs et aux personnes abonnées du problème signalé.
+Un décompte NE DOIT PAS courir pendant une suspension consignée.
+Son échéance DOIT reculer du temps suspendu, comme le fixe CAS-064.
+Un service NE DOIT PAS exclure un problème signalé d’une cible sans suspension consignée.
+
+Toronto exclut de son tableau de bord les grosses tempêtes de neige déclarées.
+La recherche a trouvé ces exclusions dans une note publiée.
+Le tableau de bord ne pouvait pas encore les retirer.
+Une suspension consignée montre qui a arrêté le décompte, pour quelle opération, et quand l’auteur en a été avisé.
+
+== Date prévue
+
+[[SRQ-063]]
+*SRQ-063.* Un problème signalé qui a une cible DEVRAIT porter une `expectedAt`, l’instant auquel l’organisme prévoit de l’atteindre.
+Elle DOIT être la date planifiée que le personnel a fixée, ou sinon l’échéance de la cible principale.
+Le problème signalé DOIT consigner dans `expectedKind` s’il s’agit d’une date `planned` ou d’une `target`.
+La date prévue DOIT couvrir tout le problème signalé, jamais la part d’une seule unité.
+La façade DOIT la servir comme `expected_datetime`, selon SRQ-106.
+
+San Diego ne communiquait aux auteurs aucune cible ni date estimée.
+Chicago mêlait les objectifs et les médianes passées sous une seule étiquette.
+
+== Statistiques
+
+[[SRQ-064]]
+*SRQ-064.* Un {term-deploying-body} DEVRAIT publier, pour chaque catégorie et chaque secteur, au moins chaque trimestre, ces chiffres.
+
+* Les requêtes reçues et les problèmes signalés ouverts, comptés à part.
+* Les fermetures, par motif de fermeture.
+* Le nombre de problèmes signalés ouverts à la fin de la période, et l’âge du plus ancien.
+* Le délai entre la première requête et le premier acte du personnel.
+* La part des problèmes signalés qui respectent chaque cible.
+* Le nombre de problèmes signalés rouverts.
+
+[[SRQ-065]]
+*SRQ-065.* Les chiffres publiés DOIVENT compter chaque problème signalé encore ouvert, et DOIVENT énoncer leurs règles de mesure.
+Les règles nomment la population, les événements de début et de fin et chaque exclusion.
+Un chiffre sur un centre d’appels, comme le délai de réponse, NE DOIT PAS mesurer les travaux faits.
+
+Les événements d’affaires d’OBS-070 à OBS-079 portent les données, et un service ne stocke rien de nouveau pour eux.
+L’organisme énonce ses règles dans un `StatisticsRecord`, dont `excludesOpen` vaut toujours `false`.
+
+[[SRQ-066]]
+*SRQ-066.* Un organisme NE DOIT PAS classer des secteurs selon leur nombre brut de signalements.
+Les notes des chiffres publiés DOIVENT dire que le nombre de signalements reflète qui signale, pas seulement les besoins.
+Un organisme DEVRAIT séparer le travail trouvé par patrouille du travail lancé par des signalements, selon SRQ-032.
+
+mySociety refuse de classer des secteurs selon leur nombre de signalements sur FixMyStreet.
+À Chicago et à New York, certains secteurs signalent le même incident trois fois plus vite que d’autres.
+L’inspecteur général de Chicago a averti qu’un service mené par les plaintes peut creuser les inégalités.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.toronto.ca/home/311-toronto-at-your-service/311-frequently-asked-questions/311-service-standard-dashboard/dashboard-summary/[311 Service Standard Dashboard, summary], Ville de Toronto, modifié le 2026-07-07. link:https://web.archive.org/web/20260817142245/https://www.toronto.ca/home/311-toronto-at-your-service/311-frequently-asked-questions/311-service-standard-dashboard/dashboard-summary/[Copie archivée]
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], bureau de l’inspecteur général, Ville de Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Copie archivée]
+* link:https://igchicago.org/wp-content/uploads/2023/08/CDOT-Serv-Reqs-Performance-Reporting-Audit.pdf[CDOT Service Request Performance Reporting Audit], bureau de l’inspecteur général, Ville de Chicago, 2014-01. link:https://web.archive.org/web/20261209210226/https://igchicago.org/wp-content/uploads/2023/08/CDOT-Serv-Reqs-Performance-Reporting-Audit.pdf[Copie archivée]
+* link:https://www.oagottawa.ca/media/30kcpwkz/cntlcntr_fnl_en.pdf[Follow-up to the 2015 Audit of 3-1-1 Contact Centre], bureau du vérificateur général d’Ottawa, 2018-06-14. link:https://web.archive.org/web/20250804202139/https://www.oagottawa.ca/media/30kcpwkz/cntlcntr_fnl_en.pdf[Copie archivée]
+* link:https://www.buckinghamshire.gov.uk/parking-roads-and-transport/transport-policies-strategies-and-plans/highway-policies/highway-safety-inspection-policy/defect-categorisation[Highway safety inspection policy, defect categorisation], conseil du Buckinghamshire, mis à jour le 2024-06-07. link:https://web.archive.org/web/20260109160123/https://www.buckinghamshire.gov.uk/parking-roads-and-transport/transport-policies-strategies-and-plans/highway-policies/highway-safety-inspection-policy/defect-categorisation/[Copie archivée]
+* link:https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Performance Audit of the City's Get It Done Application and Service Requests Management, OCA-23-004], bureau du vérificateur de la Ville, San Diego, 2022-10. link:https://web.archive.org/web/20260112210151/https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Copie archivée]
+* link:https://www.mysociety.org/2024/02/06/statement-from-mysociety-regarding-misuse-of-fixmystreet-data/[Statement from mySociety regarding misuse of FixMyStreet data], mySociety, 2024-02-06. link:https://web.archive.org/web/20260418075932/https://www.mysociety.org/2024/02/06/statement-from-mysociety-regarding-misuse-of-fixmystreet-data/[Copie archivée]
+* link:https://arxiv.org/abs/2204.08620[Quantifying spatial under-reporting disparities in resident crowdsourcing], Zhi Liu, Uma Bhandaram et Nikhil Garg, arXiv:2204.08620v4, 2023-12-06. link:https://web.archive.org/web/20260202073247/https://arxiv.org/abs/2204.08620[Copie archivée]
+* link:https://igchicago.org/wp-content/uploads/2024/03/Advisory-Concerning-the-Citys-Complaint-Based-Approach-to-City-Services.pdf[Advisory Concerning the City's Complaint-Based Approach to City Services], bureau de l’inspecteur général, Ville de Chicago, 2024-03-06. link:https://web.archive.org/web/20260312181010/https://igchicago.org/wp-content/uploads/2024/03/Advisory-Concerning-the-Citys-Complaint-Based-Approach-to-City-Services.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

@@ -1,0 +1,24 @@
+@startuml open311-mapping-fr
+' SPDX-License-Identifier: Community-Spec-1.0
+' Correspondance des états de la façade Open311 (spec/fr/open311-facade.adoc, SRQ-106 à SRQ-108).
+title Correspondance des états de la façade Open311
+skinparam monochrome true
+left to right direction
+rectangle "Problème signalé" as issue {
+  rectangle "submitted\ntriaged\nassigned\nscheduled\nin-progress\non-hold" as openstates
+  rectangle "closed\navec un motif de fermeture" as closedstate
+}
+rectangle "Requête Open311" as o311 {
+  rectangle "status = open\nstatus_notes = étiquette de SRQ-049" as openv
+  rectangle "status = closed\nstatus_notes = motif de fermeture et note publique" as closedv
+  rectangle "extended_attributes\nstatus_code, closure_reason,\nissue_id, duplicate_of, notes" as ext
+}
+openstates --> openv
+closedstate --> closedv
+issue --> ext : extensions=true
+note bottom of o311
+  service_request_id = identifiant public, jamais le numéro de référence
+  ni courriel, téléphone, nom, device_id ni account_id
+  lat et long généralisés selon la catégorie
+end note
+@enduml

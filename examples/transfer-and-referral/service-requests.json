@@ -1,0 +1,577 @@
+{
+  "exportedAt": "2026-11-08T12:00:00Z",
+  "categories": [
+    {
+      "code": "fallen-tree",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Fallen tree",
+        "fr": "Arbre tombé"
+      },
+      "definition": {
+        "en": "A public tree or a large branch that fell or may fall.",
+        "fr": "Arbre public ou grosse branche tombé ou qui risque de tomber."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "fallen-tree",
+      "targets": [
+        {
+          "code": "clear",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P5D",
+          "targetPercent": 90
+        }
+      ]
+    },
+    {
+      "code": "traffic-signal-fault",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Traffic signal fault",
+        "fr": "Feu de circulation défectueux"
+      },
+      "definition": {
+        "en": "A traffic signal that is dark, stuck or damaged.",
+        "fr": "Feu de circulation éteint, bloqué ou endommagé."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "traffic-signal-fault",
+      "targets": [
+        {
+          "code": "repair",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P2D",
+          "targetPercent": 90
+        }
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "code": "rr-tree",
+      "version": "1.0.0",
+      "categoryCode": "fallen-tree",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "voirie"
+    },
+    {
+      "code": "rr-signal",
+      "version": "1.0.0",
+      "categoryCode": "traffic-signal-fault",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "voirie"
+    }
+  ],
+  "requests": [
+    {
+      "id": "019e0401-0001-7000-8000-000000000001",
+      "publicId": "04000001-5a1e-4001-9004-000000000fa1",
+      "reference": "3B06-CNCQ-Y",
+      "categoryCode": "fallen-tree",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0402-0001-7000-8000-000000000001",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-06T12:00:00Z",
+      "receiptId": "019e0409-0001-7000-8000-000000000001",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-06T12:00:00Z",
+      "updatedAt": "2026-11-06T12:00:00Z",
+      "reporterId": "019e0403-0001-7000-8000-000000000001",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.60011,
+            45.52042
+          ]
+        },
+        "precision": "map-pin"
+      }
+    },
+    {
+      "id": "019e0401-0002-7000-8000-000000000002",
+      "publicId": "04000002-5a1e-4002-9004-000000000fa2",
+      "reference": "5JS8-AZH6-P",
+      "categoryCode": "traffic-signal-fault",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0402-0002-7000-8000-000000000002",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-07T13:00:00Z",
+      "receiptId": "019e0409-0002-7000-8000-000000000002",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-07T13:00:00Z",
+      "updatedAt": "2026-11-07T13:00:00Z",
+      "reporterId": "019e0403-0002-7000-8000-000000000002",
+      "location": {
+        "address": {
+          "street": "Route 999",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "crossStreet": "Chemin du Lac"
+        },
+        "precision": "geocoded-address"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "019e0402-0001-7000-8000-000000000001",
+      "publicId": "040001f5-5a1e-41f5-9004-000000001195",
+      "categoryCode": "fallen-tree",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.60011,
+            45.52042
+          ]
+        },
+        "precision": "map-pin"
+      },
+      "firstReceivedAt": "2026-11-06T12:00:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-06T12:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "triaged",
+          "at": "2026-11-06T13:00:00Z",
+          "actor": {
+            "actorId": "agent-voirie-0042",
+            "role": "staff"
+          },
+          "reason": "category-confirmed"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-11-06T16:00:00Z",
+          "actor": {
+            "actorId": "agent-parcs-0009",
+            "role": "staff"
+          },
+          "reason": "crew-assigned"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-11-07T14:00:00Z",
+          "actor": {
+            "actorId": "contremaitre-parcs-0004",
+            "role": "staff"
+          },
+          "reason": "crew-on-site"
+        },
+        {
+          "state": "closed",
+          "at": "2026-11-07T18:00:00Z",
+          "actor": {
+            "actorId": "contremaitre-parcs-0004",
+            "role": "staff"
+          },
+          "reason": "tree-cleared",
+          "closureReason": "completed"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+            "queueCode": "voirie"
+          },
+          "at": "2026-11-06T12:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-tree"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000012",
+            "queueCode": "parcs"
+          },
+          "at": "2026-11-06T15:00:00Z",
+          "actor": {
+            "actorId": "agent-voirie-0042",
+            "role": "staff"
+          },
+          "reason": "park-property",
+          "transferId": "019e040b-0001-7000-8000-000000000001"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000012",
+            "assigneeActorId": "contremaitre-parcs-0004"
+          },
+          "at": "2026-11-06T16:00:00Z",
+          "actor": {
+            "actorId": "agent-parcs-0009",
+            "role": "staff"
+          },
+          "reason": "assigned"
+        }
+      ],
+      "lastActAt": "2026-11-07T18:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-06T12:00:00Z",
+      "updatedAt": "2026-11-07T18:00:00Z",
+      "firstActionAt": "2026-11-06T13:00:00Z",
+      "closures": [
+        {
+          "at": "2026-11-07T18:00:00Z",
+          "reason": "completed",
+          "verification": {
+            "method": "crew-report",
+            "verifiedBy": {
+              "actorId": "contremaitre-parcs-0004",
+              "role": "staff"
+            },
+            "verifiedAt": "2026-11-07T17:50:00Z"
+          }
+        }
+      ],
+      "clocks": [
+        {
+          "targetCode": "clear",
+          "startedAt": "2026-11-06T12:00:00Z",
+          "history": {
+            "code": "clear",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-06T12:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-07T18:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-11T12:00:00Z",
+          "metAt": "2026-11-07T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "019e0402-0002-7000-8000-000000000002",
+      "publicId": "040001f6-5a1e-41f6-9004-000000001196",
+      "categoryCode": "traffic-signal-fault",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Route 999",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "crossStreet": "Chemin du Lac"
+        },
+        "precision": "geocoded-address"
+      },
+      "firstReceivedAt": "2026-11-07T13:00:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-07T13:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "triaged",
+          "at": "2026-11-07T14:00:00Z",
+          "actor": {
+            "actorId": "agent-voirie-0042",
+            "role": "staff"
+          },
+          "reason": "category-confirmed"
+        },
+        {
+          "state": "closed",
+          "at": "2026-11-07T15:00:00Z",
+          "actor": {
+            "actorId": "agent-voirie-0042",
+            "role": "staff"
+          },
+          "reason": "provincial-road",
+          "closureReason": "referred-externally"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+            "queueCode": "voirie"
+          },
+          "at": "2026-11-07T13:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-signal"
+        }
+      ],
+      "lastActAt": "2026-11-07T15:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-07T13:00:00Z",
+      "updatedAt": "2026-11-07T15:00:00Z",
+      "firstActionAt": "2026-11-07T14:00:00Z",
+      "closures": [
+        {
+          "at": "2026-11-07T15:00:00Z",
+          "reason": "referred-externally",
+          "referralId": "019e040c-0001-7000-8000-000000000001",
+          "publicNote": {
+            "en": "This signal is on a provincial road. We sent your report to the Ministère fictif des Transports.",
+            "fr": "Ce feu est sur une route provinciale. Nous avons renvoyé votre signalement au Ministère fictif des Transports."
+          }
+        }
+      ],
+      "clocks": [
+        {
+          "targetCode": "repair",
+          "startedAt": "2026-11-07T13:00:00Z",
+          "history": {
+            "code": "repair",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-07T13:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-07T15:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-09T13:00:00Z"
+        }
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "id": "019e040b-0001-7000-8000-000000000001",
+      "issueId": "019e0402-0001-7000-8000-000000000001",
+      "fromUnitPartyId": "019e0000-0000-7000-8000-000000000011",
+      "toUnitPartyId": "019e0000-0000-7000-8000-000000000012",
+      "at": "2026-11-06T15:00:00Z",
+      "actor": {
+        "actorId": "agent-voirie-0042",
+        "role": "staff"
+      },
+      "reason": "park-property"
+    }
+  ],
+  "referrals": [
+    {
+      "id": "019e040c-0001-7000-8000-000000000001",
+      "issueId": "019e0402-0002-7000-8000-000000000002",
+      "receivingBody": {
+        "scheme": "ca-qc-body",
+        "value": "MTF-0001"
+      },
+      "receivingBodyName": {
+        "en": "Ministère fictif des Transports",
+        "fr": "Ministère fictif des Transports"
+      },
+      "receivingContact": "https://transports.example.org/signalement",
+      "at": "2026-11-07T15:00:00Z",
+      "actor": {
+        "actorId": "agent-voirie-0042",
+        "role": "staff"
+      },
+      "reason": "provincial-road"
+    }
+  ],
+  "reporters": [
+    {
+      "id": "019e0403-0001-7000-8000-000000000001",
+      "language": "fr",
+      "confidentialSource": false,
+      "createdAt": "2026-11-06T12:00:00Z",
+      "updatedAt": "2026-11-06T12:00:00Z",
+      "email": "promeneur.exemple@courriel.example.org"
+    },
+    {
+      "id": "019e0403-0002-7000-8000-000000000002",
+      "language": "fr",
+      "confidentialSource": false,
+      "createdAt": "2026-11-07T13:00:00Z",
+      "updatedAt": "2026-11-07T13:00:00Z",
+      "email": "cycliste.exemple@courriel.example.org"
+    }
+  ],
+  "notices": [
+    {
+      "id": "019e0404-0001-7000-8000-000000000001",
+      "kind": "acknowledgment",
+      "issueId": "019e0402-0001-7000-8000-000000000001",
+      "recipientId": "019e0403-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-11-06T12:00:04Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0401-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0404-0002-7000-8000-000000000002",
+      "kind": "closure",
+      "issueId": "019e0402-0001-7000-8000-000000000001",
+      "recipientId": "019e0403-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-closure",
+      "sentAt": "2026-11-07T18:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0401-0001-7000-8000-000000000001",
+      "closureReason": "completed"
+    },
+    {
+      "id": "019e0404-0003-7000-8000-000000000003",
+      "kind": "acknowledgment",
+      "issueId": "019e0402-0002-7000-8000-000000000002",
+      "recipientId": "019e0403-0002-7000-8000-000000000002",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-11-07T13:00:04Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0401-0002-7000-8000-000000000002"
+    },
+    {
+      "id": "019e0404-0004-7000-8000-000000000004",
+      "kind": "closure",
+      "issueId": "019e0402-0002-7000-8000-000000000002",
+      "recipientId": "019e0403-0002-7000-8000-000000000002",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-closure",
+      "sentAt": "2026-11-07T15:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0401-0002-7000-8000-000000000002",
+      "closureReason": "referred-externally"
+    }
+  ]
+}

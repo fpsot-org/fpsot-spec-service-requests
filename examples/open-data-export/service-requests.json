@@ -1,0 +1,902 @@
+{
+  "exportedAt": "2026-12-01T05:00:00Z",
+  "categories": [
+    {
+      "code": "graffiti",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Graffiti",
+        "fr": "Graffiti"
+      },
+      "definition": {
+        "en": "Graffiti on public property.",
+        "fr": "Graffiti sur une propriété publique."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": true,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "graffiti",
+      "targets": [
+        {
+          "code": "removal",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P14D",
+          "targetPercent": 90
+        }
+      ]
+    },
+    {
+      "code": "missed-collection",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Missed collection",
+        "fr": "Collecte manquée"
+      },
+      "definition": {
+        "en": "Household waste, recycling or compost not collected on the scheduled day.",
+        "fr": "Ordures ménagères, recyclage ou compost non ramassés le jour prévu."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "segment",
+      "tiedToDwelling": true,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "missed-collection",
+      "targets": [
+        {
+          "code": "pickup",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P2D",
+          "targetPercent": 90
+        }
+      ]
+    },
+    {
+      "code": "noise",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Noise",
+        "fr": "Bruit"
+      },
+      "definition": {
+        "en": "Noise that may break a by-law.",
+        "fr": "Bruit qui peut enfreindre un règlement."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "private",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": true,
+      "redirectOnly": false,
+      "publicationLevel": "none",
+      "tiedToDwelling": true,
+      "anonymity": "contact-required",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "anonymityReason": {
+        "en": "A by-law officer may need to reach you to confirm the facts.",
+        "fr": "Un inspecteur peut devoir vous joindre pour confirmer les faits."
+      },
+      "seedMatch": "noise",
+      "targets": [
+        {
+          "code": "first-contact",
+          "startEvent": "first-request-received",
+          "stopEvent": "first-inspection",
+          "target": "P5D",
+          "targetPercent": 90
+        }
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "code": "rr-graffiti",
+      "version": "1.0.0",
+      "categoryCode": "graffiti",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "proprete"
+    },
+    {
+      "code": "rr-collection",
+      "version": "1.0.0",
+      "categoryCode": "missed-collection",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000016",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "collecte",
+      "areaRef": "https://services.saint-exemple.example.org/zones/district-nord.geojson"
+    },
+    {
+      "code": "rr-noise",
+      "version": "1.0.0",
+      "categoryCode": "noise",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000014",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "nuisances"
+    }
+  ],
+  "requests": [
+    {
+      "id": "019e0601-0001-7000-8000-000000000001",
+      "publicId": "06000001-5a1e-4001-9006-000000001771",
+      "reference": "3H4G-7AFE-J",
+      "categoryCode": "graffiti",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0602-0001-7000-8000-000000000001",
+      "source": "internal-patrol",
+      "channel": "assisted-digital",
+      "receivedAt": "2026-11-04T15:00:00Z",
+      "receiptId": "019e0609-0001-7000-8000-000000000001",
+      "language": "fr",
+      "classification": {
+        "by": "staff"
+      },
+      "createdAt": "2026-11-04T15:00:00Z",
+      "updatedAt": "2026-11-04T15:00:00Z",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.57001,
+            45.50112
+          ]
+        },
+        "precision": "device-gps"
+      }
+    },
+    {
+      "id": "019e0601-0002-7000-8000-000000000002",
+      "publicId": "06000002-5a1e-4002-9006-000000001772",
+      "reference": "DX6C-V4RR-5",
+      "categoryCode": "missed-collection",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0602-0002-7000-8000-000000000002",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-24T13:00:00Z",
+      "receiptId": "019e0609-0002-7000-8000-000000000002",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-24T13:00:00Z",
+      "updatedAt": "2026-11-24T13:00:00Z",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.60125,
+            45.52311
+          ]
+        },
+        "address": {
+          "street": "Rue des Lilas",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "17"
+        },
+        "precision": "map-pin"
+      }
+    },
+    {
+      "id": "019e0601-0003-7000-8000-000000000003",
+      "publicId": "06000003-5a1e-4003-9006-000000001773",
+      "reference": "D5HE-NR1Q-P",
+      "categoryCode": "missed-collection",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0602-0003-7000-8000-000000000003",
+      "source": "public",
+      "channel": "telephone",
+      "receivedAt": "2026-05-20T13:00:00Z",
+      "receiptId": "019e0609-0003-7000-8000-000000000003",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-05-20T13:00:00Z",
+      "updatedAt": "2026-05-20T13:00:00Z",
+      "location": {
+        "address": {
+          "street": "Rue des Lilas",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "33"
+        },
+        "precision": "geocoded-address"
+      }
+    },
+    {
+      "id": "019e0601-0004-7000-8000-000000000004",
+      "publicId": "06000004-5a1e-4004-9006-000000001774",
+      "reference": "GTXZ-F3T7-B",
+      "categoryCode": "noise",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0602-0004-7000-8000-000000000004",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-26T02:00:00Z",
+      "receiptId": "019e0609-0004-7000-8000-000000000004",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-26T02:00:00Z",
+      "updatedAt": "2026-11-26T02:00:00Z",
+      "reporterId": "019e0603-0001-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue des Lilas",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "35"
+        },
+        "precision": "geocoded-address"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "019e0602-0001-7000-8000-000000000001",
+      "publicId": "060001f5-5a1e-41f5-9006-000000001965",
+      "categoryCode": "graffiti",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.57001,
+            45.50112
+          ]
+        },
+        "precision": "device-gps"
+      },
+      "firstReceivedAt": "2026-11-04T15:00:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-04T15:00:00Z",
+          "actor": {
+            "actorId": "patrouilleur-0021",
+            "role": "staff"
+          },
+          "reason": "patrol-finding"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-11-04T15:10:00Z",
+          "actor": {
+            "actorId": "patrouilleur-0021",
+            "role": "staff"
+          },
+          "reason": "crew-assigned"
+        },
+        {
+          "state": "closed",
+          "at": "2026-11-06T16:00:00Z",
+          "actor": {
+            "actorId": "equipe-proprete-0002",
+            "role": "staff"
+          },
+          "reason": "graffiti-removed",
+          "closureReason": "completed"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+            "queueCode": "proprete"
+          },
+          "at": "2026-11-04T15:00:00Z",
+          "actor": {
+            "actorId": "patrouilleur-0021",
+            "role": "staff"
+          },
+          "reason": "routed",
+          "routingRule": "rr-graffiti"
+        }
+      ],
+      "lastActAt": "2026-11-06T16:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-04T15:00:00Z",
+      "updatedAt": "2026-11-06T16:00:00Z",
+      "firstActionAt": "2026-11-04T15:10:00Z",
+      "closures": [
+        {
+          "at": "2026-11-06T16:00:00Z",
+          "reason": "completed",
+          "verification": {
+            "method": "photo",
+            "verifiedBy": {
+              "actorId": "equipe-proprete-0002",
+              "role": "staff"
+            },
+            "verifiedAt": "2026-11-06T15:55:00Z",
+            "mediaId": "019e0610-0001-7000-8000-000000000001"
+          }
+        }
+      ],
+      "clocks": [
+        {
+          "targetCode": "removal",
+          "startedAt": "2026-11-04T15:00:00Z",
+          "history": {
+            "code": "removal",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-04T15:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-06T16:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-18T15:00:00Z",
+          "metAt": "2026-11-06T16:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "019e0602-0002-7000-8000-000000000002",
+      "publicId": "060001f6-5a1e-41f6-9006-000000001966",
+      "categoryCode": "missed-collection",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.60125,
+            45.52311
+          ]
+        },
+        "address": {
+          "street": "Rue des Lilas",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "17"
+        },
+        "precision": "map-pin"
+      },
+      "firstReceivedAt": "2026-11-24T13:00:00Z",
+      "state": "assigned",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-24T13:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-11-24T14:00:00Z",
+          "actor": {
+            "actorId": "agent-collecte-0011",
+            "role": "staff"
+          },
+          "reason": "crew-assigned"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000016",
+            "queueCode": "collecte"
+          },
+          "at": "2026-11-24T13:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-collection"
+        }
+      ],
+      "lastActAt": "2026-11-24T14:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-24T13:00:00Z",
+      "updatedAt": "2026-11-24T14:00:00Z",
+      "owner": {
+        "unitPartyId": "019e0000-0000-7000-8000-000000000016",
+        "queueCode": "collecte"
+      },
+      "firstActionAt": "2026-11-24T14:00:00Z",
+      "expectedAt": "2026-11-26T13:00:00Z",
+      "expectedKind": "target",
+      "clocks": [
+        {
+          "targetCode": "pickup",
+          "startedAt": "2026-11-24T13:00:00Z",
+          "history": {
+            "code": "pickup",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-24T13:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-26T13:00:00Z"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "overdue",
+          "raisedAt": "2026-11-26T13:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "019e0602-0003-7000-8000-000000000003",
+      "publicId": "060001f7-5a1e-41f7-9006-000000001967",
+      "categoryCode": "missed-collection",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue des Lilas",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "33"
+        },
+        "precision": "geocoded-address"
+      },
+      "firstReceivedAt": "2026-05-20T13:00:00Z",
+      "state": "assigned",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-05-20T13:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-05-21T13:00:00Z",
+          "actor": {
+            "actorId": "agent-collecte-0011",
+            "role": "staff"
+          },
+          "reason": "crew-assigned"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000016",
+            "queueCode": "collecte"
+          },
+          "at": "2026-05-20T13:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-collection"
+        }
+      ],
+      "lastActAt": "2026-05-21T13:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-05-20T13:00:00Z",
+      "updatedAt": "2026-05-21T13:00:00Z",
+      "owner": {
+        "unitPartyId": "019e0000-0000-7000-8000-000000000016",
+        "queueCode": "collecte"
+      },
+      "firstActionAt": "2026-05-21T13:00:00Z",
+      "clocks": [
+        {
+          "targetCode": "pickup",
+          "startedAt": "2026-05-20T13:00:00Z",
+          "history": {
+            "code": "pickup",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-05-20T13:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-05-22T13:00:00Z"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "overdue",
+          "raisedAt": "2026-05-22T13:00:00Z"
+        },
+        {
+          "kind": "stale",
+          "raisedAt": "2026-06-20T13:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "019e0602-0004-7000-8000-000000000004",
+      "publicId": "060001f8-5a1e-41f8-9006-000000001968",
+      "categoryCode": "noise",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue des Lilas",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "35"
+        },
+        "precision": "geocoded-address"
+      },
+      "firstReceivedAt": "2026-11-26T02:00:00Z",
+      "state": "submitted",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-26T02:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000014",
+            "queueCode": "nuisances"
+          },
+          "at": "2026-11-26T02:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-noise"
+        }
+      ],
+      "lastActAt": "2026-11-26T02:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-26T02:00:00Z",
+      "updatedAt": "2026-11-26T02:00:00Z",
+      "owner": {
+        "unitPartyId": "019e0000-0000-7000-8000-000000000014",
+        "queueCode": "nuisances"
+      },
+      "clocks": [
+        {
+          "targetCode": "first-contact",
+          "startedAt": "2026-11-26T02:00:00Z",
+          "history": {
+            "code": "first-contact",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-26T02:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-12-01T02:00:00Z"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "overdue",
+          "raisedAt": "2026-12-01T02:00:00Z"
+        }
+      ]
+    }
+  ],
+  "reporters": [
+    {
+      "id": "019e0603-0001-7000-8000-000000000001",
+      "language": "fr",
+      "confidentialSource": true,
+      "createdAt": "2026-11-04T15:00:00Z",
+      "updatedAt": "2026-11-04T15:00:00Z",
+      "email": "residant.exemple@courriel.example.org"
+    }
+  ],
+  "media": [
+    {
+      "id": "019e0610-0001-7000-8000-000000000001",
+      "issueId": "019e0602-0001-7000-8000-000000000001",
+      "mediaType": "image/jpeg",
+      "originalDigest": {
+        "algorithm": "sha-256",
+        "value": "035cbc03e8d829bb7c1ef1f199ab666bf8f4acde52c0b475a397aed220ac32cb"
+      },
+      "scanState": "clean",
+      "gpsUse": "not-read",
+      "moderation": "published",
+      "moderationHistory": [
+        {
+          "state": "published",
+          "at": "2026-11-06T16:30:00Z",
+          "actor": {
+            "actorId": "moderateur-0004",
+            "role": "staff"
+          },
+          "reason": "no-person-no-plate"
+        }
+      ],
+      "renditions": [
+        {
+          "id": "019e0611-0001-7000-8000-000000000001",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "f4873bea558951cd59566878ed999c718907856b342c5c2ca21adcadd67db370"
+          },
+          "metadataStripped": true,
+          "facesAndPlatesBlurred": true,
+          "url": "https://services.saint-exemple.example.org/medias/graffiti-apres.jpg"
+        }
+      ],
+      "createdAt": "2026-11-06T15:55:00Z",
+      "updatedAt": "2026-11-06T16:30:00Z"
+    }
+  ],
+  "notices": [
+    {
+      "id": "019e0604-0001-7000-8000-000000000001",
+      "kind": "acknowledgment",
+      "issueId": "019e0602-0004-7000-8000-000000000004",
+      "recipientId": "019e0603-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-11-26T02:00:05Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0601-0004-7000-8000-000000000004"
+    }
+  ],
+  "openData": [
+    {
+      "publicId": "06000001-5a1e-4001-9006-000000001771",
+      "issuePublicId": "060001f5-5a1e-41f5-9006-000000001965",
+      "categoryCode": "graffiti",
+      "categoryLabel": {
+        "en": "Graffiti",
+        "fr": "Graffiti"
+      },
+      "publicationLevel": "exact",
+      "receivedDate": "2026-11-04",
+      "state": "closed",
+      "stateDate": "2026-11-06",
+      "channel": "assisted-digital",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -73.57001,
+          45.50112
+        ]
+      },
+      "closureReason": "completed"
+    },
+    {
+      "publicId": "06000002-5a1e-4002-9006-000000001772",
+      "issuePublicId": "060001f6-5a1e-41f6-9006-000000001966",
+      "categoryCode": "missed-collection",
+      "categoryLabel": {
+        "en": "Missed collection",
+        "fr": "Collecte manquée"
+      },
+      "publicationLevel": "segment",
+      "receivedDate": "2026-11-24",
+      "state": "assigned",
+      "stateDate": "2026-11-24",
+      "channel": "digital",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -73.60098,
+          45.52288
+        ]
+      },
+      "generalizationMethod": "segment-midpoint-45m"
+    },
+    {
+      "publicId": "06000003-5a1e-4003-9006-000000001773",
+      "issuePublicId": "060001f7-5a1e-41f7-9006-000000001967",
+      "categoryCode": "missed-collection",
+      "categoryLabel": {
+        "en": "Missed collection",
+        "fr": "Collecte manquée"
+      },
+      "publicationLevel": "segment",
+      "receivedDate": "2026-05-20",
+      "state": "assigned",
+      "stateDate": "2026-05-21",
+      "channel": "telephone",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          -73.60098,
+          45.52288
+        ]
+      },
+      "generalizationMethod": "segment-midpoint-45m"
+    }
+  ],
+  "statistics": [
+    {
+      "categoryCode": "missed-collection",
+      "areaCode": "district-nord",
+      "period": {
+        "start": "2026-11-01",
+        "end": "2026-12-01"
+      },
+      "requestsReceived": 1,
+      "issuesOpened": 1,
+      "closuresByReason": {
+        "completed": 0
+      },
+      "openAtEnd": 2,
+      "oldestOpenDays": 195,
+      "shareWithinTarget": {
+        "pickup": 0
+      },
+      "reopened": 0,
+      "measurementRules": "https://services.saint-exemple.example.org/donnees/regles-de-mesure",
+      "excludesOpen": false
+    }
+  ]
+}

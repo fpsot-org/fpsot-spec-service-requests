@@ -1,0 +1,25 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# Légifrance refuses automated readers. The research read the code des relations entre le public et
+# l'administration in an archived reproduction of 2025-12-07, and the code général des collectivités
+# territoriales in a reproduction of 2026-12-01, so every article below is to be verified; the
+# archived copies are copies of those reproductions, and the copy of the second is older than the
+# edition read. France has no profile in this release. This file is informational and not legal
+# advice.
+code: FR
+name: {en: France, fr: France}
+rows:
+  - id: SRQ-054
+    text: {en: "An administration that receives a request outside its competence sends it to the competent one and tells the person. To be verified.", fr: "Une administration saisie d’une demande qui ne relève pas de sa compétence la transmet à l’administration compétente et en avise l’intéressé. À vérifier."}
+    status: stricter
+    source: {title: "Code des relations entre le public et l'administration, article L114-2 (à vérifier)", date: "2025-12-07", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/", archive: "https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf"}
+    last_checked: "2026-12-08"
+  - id: SRQ-073
+    text: {en: "A document that reveals the behavior of a person, where disclosure could harm that person, goes only to that person. To be verified.", fr: "Un document qui révèle le comportement d’une personne, quand sa divulgation pourrait lui porter préjudice, n’est communicable qu’à elle. À vérifier."}
+    status: stricter
+    source: {title: "Code des relations entre le public et l'administration, article L311-6 (à vérifier)", date: "2025-12-07", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/", archive: "https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf"}
+    last_checked: "2026-12-08"
+  - id: SRQ-081
+    text: {en: "A document with personal data goes online only after a treatment that makes it impossible to identify the persons. To be verified.", fr: "Un document comportant des données personnelles n’est publié qu’après un traitement qui rend impossible l’identification des personnes. À vérifier."}
+    status: stricter
+    source: {title: "Code des relations entre le public et l'administration, article L312-1-2 (à vérifier)", date: "2025-12-07", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/", archive: "https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf"}
+    last_checked: "2026-12-08"

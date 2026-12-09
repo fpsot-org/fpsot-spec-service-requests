@@ -1,0 +1,81 @@
+= Notifications and language
+include::_fpsot-terms.adoc[]
+
+In Westmount, most closures never reached the people who made the requests, and several services sent no acknowledgment.
+Residents of Chicago call 311 a "black hole", and one said that the only message is "completed".
+Ottawa ruled in 2016 that no article of its knowledge base may appear without both official languages.
+
+This page sets the acknowledgment, a notice on each change that a reporter sees, and the language of each message.
+It also sets the accessibility of intake.
+
+== Acknowledgment
+
+[[SRQ-090]]
+*SRQ-090.* The service MUST acknowledge each request under APP-043 and APP-044, in the language of the request.
+The acknowledgment MUST give the reference, the public id, the received instant and the body.
+It MUST give the expected date when one exists.
+In a category flagged `damageClaimRelevant`, it MUST also give the note of the claims route, under SRQ-025.
+A request with no contact gets its acknowledgment on the confirmation page only.
+
+== Notices
+
+[[SRQ-091]]
+*SRQ-091.* The service MUST notify each reporter and follower of an issue when its label of SRQ-049 changes.
+It MUST notify them of each closure, with the reason and the public note, including a duplicate and a referral.
+A notice of a duplicate MUST name the surviving issue that the person now follows.
+A notice of a referral MUST name the receiving body and its contact.
+A follower MUST receive the same notices as a reporter.
+
+Chicago did not tell people that their request was a duplicate.
+A notice on each closure closes that gap.
+
+[[SRQ-092]]
+*SRQ-092.* Each notice MUST follow APP-084 to APP-087.
+It holds no sensitive content, links only to a domain of the body, and its delivery stays on record.
+A person MUST be able to follow or unfollow an issue at any time.
+A notice MUST NOT name another reporter or follower, nor say how many people reported.
+
+== Language
+
+[[SRQ-093]]
+*SRQ-093.* A request MUST store the language that the reporter chose, as a language tag under LOC-001.
+Each notice MUST use that language when the profile allows it, and otherwise the first language of the profile.
+A language other than the first MUST rest on a language rule of a profile, recorded on the reporter record.
+When a profile names a language of designation, the label in that language MUST name the category.
+
+In Québec, the French name designates a municipal service, and other languages follow the directive of the body.
+A municipality recognized under article 29.1 of the Charter may use French and another language.
+Federal bodies follow the Official Languages Act.
+
+[[SRQ-094]]
+*SRQ-094.* The labels of states and closure reasons, and the notice templates, MUST exist in each language of the profile.
+Each language MUST be a separate value, under DAT-004.
+
+== Accessibility
+
+[[SRQ-095]]
+*SRQ-095.* Each intake surface and public page MUST meet ACC-001 and ACC-002.
+A map MUST have a text alternative under ACC-018.
+It MUST NOT be the only way to give a location, under SRQ-034.
+A body that runs a digital intake MUST keep a channel that is not digital, under APP-093.
+
+San Diego recommended a phone option for 3-1-1, so that people without an app reach the same service.
+
+== References
+
+=== Informative
+
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2024/2023_Rapport_VOR_Westmount_2023_VF.pdf[Audit d'optimisation des ressources, gestion des requêtes et des plaintes, Ville de Westmount], Raymond Chabot Grant Thornton for the Commission municipale du Québec, 2023-12-20. link:https://web.archive.org/web/20251109005800/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2024/2023_Rapport_VOR_Westmount_2023_VF.pdf[Archived copy]
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], Office of Inspector General, City of Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Archived copy]
+* link:https://www.oagottawa.ca/media/30kcpwkz/cntlcntr_fnl_en.pdf[Follow-up to the 2015 Audit of 3-1-1 Contact Centre], Office of the Auditor General of Ottawa, 2018-06-14, recommendation 14. link:https://web.archive.org/web/20250804202139/https://www.oagottawa.ca/media/30kcpwkz/cntlcntr_fnl_en.pdf[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Charte de la langue française, RLRQ, chapitre C-11, articles 14, 29.1 and 29.15], Québec, current to 2026-10-15. link:https://web.archive.org/web/20261104193630/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html[Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.), Part IV], Canada. link:https://web.archive.org/web/20261204033516/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html[Archived copy]
+* link:https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Performance Audit of the City's Get It Done Application and Service Requests Management, OCA-23-004], Office of the City Auditor, San Diego, 2022-10. link:https://web.archive.org/web/20260112210151/https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

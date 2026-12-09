@@ -1,0 +1,363 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-09"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Why an issue of service requests closed (SRQ-042). A profile may refine a reason, never add one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Pourquoi un problème signalé a été fermé (SRQ-042). Un profil peut préciser un motif, jamais en ajouter."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/completed"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/duplicate"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/entered-in-error"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/no-further-action"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/not-actionable"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/not-responsible"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/referred-externally"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/unable-to-locate"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/withdrawn-by-reporter"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Closure reasons of an issue"
+        },
+        {
+          "@language": "fr",
+          "@value": "Motifs de fermeture d’un problème signalé"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the service requests specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les requêtes de service nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/completed",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The body did the work, and recorded how it verified it and who verified it."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’organisme a fait les travaux, et a consigné comment il l’a vérifié et qui l’a vérifié."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      },
+      "skos:notation": "completed",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Completed"
+        },
+        {
+          "@language": "fr",
+          "@value": "Travaux faits"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/duplicate",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Another issue covers the same condition at the same place, and the requests of this issue moved to it."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un autre problème signalé vise la même situation au même endroit, et les requêtes de celui-ci y ont été déplacées."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      },
+      "skos:notation": "duplicate",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Duplicate"
+        },
+        {
+          "@language": "fr",
+          "@value": "Doublon"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/entered-in-error",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Staff created the issue by mistake."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le personnel a créé le problème signalé par erreur."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      },
+      "skos:notation": "entered-in-error",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Entered in error"
+        },
+        {
+          "@language": "fr",
+          "@value": "Créée par erreur"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/no-further-action",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The body decided to take no further action for a reason on record, such as planned works."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’organisme a décidé de ne pas donner suite pour un motif consigné, comme des travaux prévus."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      },
+      "skos:notation": "no-further-action",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "No further action"
+        },
+        {
+          "@language": "fr",
+          "@value": "Sans suite"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/not-actionable",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The body found the condition, and it does not call for work under the standards of the body."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’organisme a constaté la situation, et elle n’exige pas de travaux selon les normes de l’organisme."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      },
+      "skos:notation": "not-actionable",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "No action warranted"
+        },
+        {
+          "@language": "fr",
+          "@value": "Aucune intervention requise"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/not-responsible",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The condition falls to a private party, such as an owner, and no public body takes it."
+        },
+        {
+          "@language": "fr",
+          "@value": "La situation relève d’une partie privée, comme un propriétaire, et aucun organisme public ne la prend en charge."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      },
+      "skos:notation": "not-responsible",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Not a public responsibility"
+        },
+        {
+          "@language": "fr",
+          "@value": "Hors responsabilité publique"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/referred-externally",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Another body is competent, and this body sent the issue to it and told each reporter."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un autre organisme est compétent, et cet organisme lui a renvoyé le problème signalé et en a avisé chaque auteur."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      },
+      "skos:notation": "referred-externally",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Referred to another body"
+        },
+        {
+          "@language": "fr",
+          "@value": "Renvoyée à un autre organisme"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/unable-to-locate",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Staff tried to find or reach the condition, could not, and recorded each attempt."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le personnel a tenté de trouver ou d’atteindre la situation, n’y est pas parvenu, et a consigné chaque tentative."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      },
+      "skos:notation": "unable-to-locate",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Unable to locate"
+        },
+        {
+          "@language": "fr",
+          "@value": "Introuvable"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/withdrawn-by-reporter",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Each reporter withdrew, and no follower or finding of staff keeps the issue open."
+        },
+        {
+          "@language": "fr",
+          "@value": "Chaque auteur s’est retiré, et aucune personne abonnée ni constat du personnel ne garde le problème ouvert."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      },
+      "skos:notation": "withdrawn-by-reporter",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Withdrawn by the reporter"
+        },
+        {
+          "@language": "fr",
+          "@value": "Retirée par l’auteur"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/service-request-closure-reasons"
+      }
+    }
+  ]
+}
