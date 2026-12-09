@@ -1,8 +1,8 @@
 # Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
 # The research read the French text of each act at LégisQuébec, current to 2026-10-15, and the
 # municipal retention schedule of BAnQ in its version of 2025. The archived copies of A-2.1
-# (2026-10-07) and C-27.1 (2026-03-14) are older than the text read, and no later copy exists, so
-# they are not a proof of that text. This file is informational and not legal advice.
+# (2026-10-07), C-27.1 (2026-03-14) and C-47.1 (2026-04-21) are older than the text read, and no
+# later copy exists, so they are not a proof of that text. This file is informational and not legal advice.
 code: CA-QC
 name: {en: Québec, fr: Québec}
 rows:

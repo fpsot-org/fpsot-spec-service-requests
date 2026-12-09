@@ -68,22 +68,45 @@ Free text alone never does.
 
 [[SRQ-043]]
 *SRQ-043.* The body MUST publish a definition of each state and each closure reason, in each language of its profiles.
-A closure for any reason other than `completed` or `entered-in-error` MUST carry a public note for the reporters.
+A closure for any reason other than `completed` MUST carry a public note for the reporters.
 The note MUST say what the body found or did, in plain words, with no personal data.
 
 The Inspector General of Chicago found that the public pages did not define the statuses.
 Staff notes that explained a closure, such as road works that delayed a repair, stayed hidden from the public.
 
-== Proof of work
+== Proof behind a closure
 
 [[SRQ-044]]
-*SRQ-044.* A closure with the reason `completed` MUST carry a `ClosureVerification`.
-It MUST give the method: `inspection`, `work-order-completion`, `photo` or `crew-report`.
-It MUST give who verified the work and when.
-An inspection MUST name its visit attempt, a work order its identifier, and a photo its media item.
-A visit whose result is `not-found` or `no-access` MUST NOT support a closure as `completed`.
+*SRQ-044.* Each closure MUST carry the proof that its reason needs, as the table below sets.
+A closure as `completed` MUST carry a `ClosureVerification`, and these hold for it.
+
+* It MUST give the method: `inspection`, `work-order-completion`, `photo`, `crew-report` or `handoff-outcome`.
+* It MUST give who verified the work and when.
+* The person who verified the work MUST have the role `staff`, under SRQ-028.
+  The actor of the move to `closed` MUST also have the role `staff`.
+* An inspection MUST name its visit attempt, a photo its media item, and a handoff outcome its record.
+* A crew report MUST name the visit attempt or the work order that it reports.
+* A work order MUST carry the outcome code of the outside system.
+  It MUST also say what that code means here: `found`, `not-found` or `no-access`.
+* A visit or a work order whose result is `not-found` or `no-access` MUST NOT support a closure as `completed`.
+* A closure as `completed` MUST NOT follow a latest visit with such a result.
+
+[cols="1,3",options="header"]
+|===
+|Reason |Proof
+|`completed` |A `ClosureVerification`, as this rule sets.
+|`duplicate` |The surviving issue and the merge, under SRQ-046.
+|`referred-externally` |The referral, under SRQ-046.
+|`not-responsible`, `no-further-action` |A sub-reason from a list of a profile, with the public note of SRQ-043.
+|`not-actionable` |A visit attempt with the result `found`, or a photo that staff took, before the closure.
+|`unable-to-locate` |Visit attempts, under SRQ-045.
+|`withdrawn-by-reporter` |Each request of the issue withdrawn by its reporter, with `withdrawnAt` and an actor of the role `reporter`, and no follower left.
+|`entered-in-error` |Every request of the issue keyed by staff, as a patrol finding or on an assisted channel, and no acknowledgment sent to a member of the public.
+|===
 
 A record of who checked what makes a closure auditable by sampling, as San Diego did.
+Chicago closed duplicates as "no cause", and Toronto showed work that was not possible as "closed".
+A reason with no proof behind it hides the same thing.
 
 [[SRQ-045]]
 *SRQ-045.* Each visit or inspection MUST be a `VisitAttempt`, with its instant, its actor and its result.
@@ -118,8 +141,10 @@ SRQ-053 forbids the same trick for a transfer.
 [[SRQ-048]]
 *SRQ-048.* A category SHOULD let a reporter contest a closure as `completed`, within its `contestWindow`.
 A contest MUST be a `ClosureContest`, with the request of the reporter and the instant.
-A contest MUST reopen the issue under SRQ-047, or open a new issue linked to the closed one.
+A contest of the same condition MUST reopen the issue under SRQ-047, and the closure MUST name the contest.
+A linked issue MUST be for another condition, with a request of the reporter who contests.
 The service MUST tell the reporter which of the two it did.
+A closure that a contest reopened MUST count as not met for each target, under SRQ-064.
 
 FixMyStreet lets the person who reported a problem mark it as fixed or not fixed.
 A contest gives the same voice to the reporter of a closure that the body marked as done.

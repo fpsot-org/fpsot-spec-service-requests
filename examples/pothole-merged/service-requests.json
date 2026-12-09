@@ -31,7 +31,7 @@
       "damageClaimRelevant": true,
       "enforcementCapable": false,
       "redirectOnly": false,
-      "publicationLevel": "exact",
+      "publicationLevel": "segment",
       "tiedToDwelling": false,
       "anonymity": "allowed",
       "allowsPublicText": false,
@@ -40,6 +40,7 @@
       "contestWindow": "P14D",
       "retentionClass": "service-requests",
       "claimsRoute": "claim-cities-towns",
+      "claimsRouteUrl": "https://services.saint-exemple.example.org/reclamations",
       "seedMatch": "pothole",
       "group": {
         "en": "Roads and sidewalks",

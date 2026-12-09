@@ -27,6 +27,8 @@ paths:
       operationId: getDiscovery
       summary: Endpoints of the facade
       description: The endpoints, their formats and the contact of the body (SRQ-101).
+      parameters:
+        - {$ref: '#/components/parameters/JurisdictionId'}
       responses:
         '200':
           description: The discovery document.
@@ -40,6 +42,7 @@ paths:
       description: Each active public category that takes requests (SRQ-103).
       parameters:
         - {$ref: '#/components/parameters/Locale'}
+        - {$ref: '#/components/parameters/JurisdictionId'}
       responses:
         '200':
           description: The categories.
@@ -57,6 +60,7 @@ paths:
       parameters:
         - {name: service_code, in: path, required: true, schema: {type: string, pattern: '^[a-z0-9]+(-[a-z0-9]+)*$'}}
         - {$ref: '#/components/parameters/Locale'}
+        - {$ref: '#/components/parameters/JurisdictionId'}
       responses:
         '200':
           description: The service definition.
@@ -81,6 +85,7 @@ paths:
         - {name: page, in: query, schema: {type: integer, minimum: 1}}
         - {name: page_size, in: query, schema: {type: integer, minimum: 1}}
         - {$ref: '#/components/parameters/Locale'}
+        - {$ref: '#/components/parameters/JurisdictionId'}
       responses:
         '200':
           description: The requests.
@@ -97,7 +102,9 @@ paths:
       description: >-
         Creates a request with the checks of any other channel (SRQ-105). The facade stores neither
         device_id nor account_id. A category flagged emergencyRedirect gets 400 with the emergency
-        number (SRQ-111). The facade accepts an Idempotency-Key (API-060).
+        number (SRQ-111). The facade accepts an Idempotency-Key (API-060). The api_key travels in
+        the form body only, never in the query (SRQ-102, API-091). A facade that offers no POST
+        leaves this operation out of its description and answers 405 (SRQ-101).
       parameters:
         - {name: Idempotency-Key, in: header, required: false, schema: {type: string}}
       requestBody:
@@ -126,6 +133,7 @@ paths:
         - {name: service_request_id, in: path, required: true, schema: {type: string}}
         - {name: extensions, in: query, schema: {type: boolean}}
         - {$ref: '#/components/parameters/Locale'}
+        - {$ref: '#/components/parameters/JurisdictionId'}
       responses:
         '200':
           description: The request, in an array of one.
@@ -137,6 +145,14 @@ paths:
         '404': {$ref: '#/components/responses/Error'}
 components:
   parameters:
+    JurisdictionId:
+      name: jurisdiction_id
+      in: query
+      required: false
+      description: >-
+        The jurisdiction of Open311. A server for one body accepts it and ignores it; a server for
+        several bodies checks it against the domain of the body (SRQ-101, SRQ-105).
+      schema: {type: string}
     Locale:
       name: locale
       in: query

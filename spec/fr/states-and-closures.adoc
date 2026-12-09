@@ -33,7 +33,7 @@ Une catégorie PEUT ajouter des sous-états, et chaque sous-état DOIT se ranger
 Un sous-état ne représente jamais un renvoi, puisqu’un renvoi ferme le problème signalé selon SRQ-054.
 
 [[SRQ-041]]
-*SRQ-041.* Un problème signalé NE DOIT passer que par les transitions de ce tableau.
+*SRQ-041.* Un problème signalé DOIT passer seulement par les transitions de ce tableau.
 Chaque transition DOIT ajouter une entrée à `stateHistory`, avec le nouvel état, l’instant, l’acteur et un code de motif.
 L’acteur DOIT être un identifiant opaque avec un rôle, jamais un nom.
 
@@ -67,23 +67,46 @@ Une liste fermée aux définitions publiées rend comparables les fermetures de 
 Le texte libre seul n’y arrive jamais.
 
 [[SRQ-043]]
-*SRQ-043.* L’organisme DOIT publier une définition de chaque état et de chaque motif de fermeture, dans chaque langue.
-Une fermeture pour tout motif autre que `completed` ou `entered-in-error` DOIT porter une note publique pour les auteurs.
+*SRQ-043.* L’organisme DOIT publier la définition de chaque état et motif de fermeture, dans chaque langue de ses profils.
+Une fermeture pour tout motif autre que `completed` DOIT porter une note publique pour les auteurs.
 La note DOIT dire ce que l’organisme a constaté ou fait, en langage clair, sans donnée personnelle.
 
 L’inspecteur général de Chicago a constaté que les pages publiques ne définissaient pas les états.
 Des notes du personnel qui expliquaient une fermeture, comme des travaux routiers qui retardaient une réparation, restaient cachées au public.
 
-== Preuve des travaux
+== Preuve d’une fermeture
 
 [[SRQ-044]]
-*SRQ-044.* Une fermeture pour le motif `completed` DOIT porter une `ClosureVerification`.
-Elle DOIT donner la méthode : `inspection`, `work-order-completion`, `photo` ou `crew-report`.
-Elle DOIT indiquer qui a vérifié les travaux et quand.
-Une inspection DOIT nommer sa tentative de visite, un bon de travail son identifiant, et une photo son média.
-Une visite dont le résultat est `not-found` ou `no-access` NE DOIT PAS appuyer une fermeture comme `completed`.
+*SRQ-044.* Chaque fermeture DOIT porter la preuve que son motif exige, comme le fixe le tableau ci-dessous.
+Une fermeture comme `completed` DOIT porter une `ClosureVerification`, et ces règles s’y appliquent.
+
+* Elle DOIT donner la méthode : `inspection`, `work-order-completion`, `photo`, `crew-report` ou `handoff-outcome`.
+* Elle DOIT indiquer qui a vérifié les travaux et quand.
+* La personne qui a vérifié les travaux DOIT avoir le rôle `staff`, selon SRQ-028.
+  L’acteur du passage à `closed` DOIT aussi avoir le rôle `staff`.
+* Une inspection DOIT nommer sa tentative de visite, une photo son média, et un résultat de transmission son dossier.
+* Un rapport d’équipe DOIT nommer la tentative de visite ou le bon de travail dont il rend compte.
+* Un bon de travail DOIT porter le code de résultat du système externe.
+  Il DOIT aussi dire ce que ce code signifie ici : `found`, `not-found` ou `no-access`.
+* Une visite ou un bon de travail au résultat `not-found` ou `no-access` NE DOIT PAS appuyer une fermeture comme `completed`.
+* Une fermeture comme `completed` NE DOIT PAS suivre une dernière visite qui a eu un tel résultat.
+
+[cols="1,3",options="header"]
+|===
+|Motif |Preuve
+|`completed` |Une `ClosureVerification`, comme le fixe cette règle.
+|`duplicate` |Le problème signalé conservé et la fusion, selon SRQ-046.
+|`referred-externally` |Le renvoi, selon SRQ-046.
+|`not-responsible`, `no-further-action` |Un sous-motif d’une liste d’un profil, avec la note publique de SRQ-043.
+|`not-actionable` |Une tentative de visite au résultat `found`, ou une photo prise par le personnel, avant la fermeture.
+|`unable-to-locate` |Des tentatives de visite, selon SRQ-045.
+|`withdrawn-by-reporter` |Chaque requête du problème signalé retirée par son auteur, avec `withdrawnAt` et un acteur au rôle `reporter`, et plus aucune personne abonnée.
+|`entered-in-error` |Chaque requête du problème signalé saisie par le personnel, comme constat de patrouille ou dans un canal assisté, et aucun accusé de réception envoyé à un membre du public.
+|===
 
 La trace de qui a vérifié quoi rend une fermeture vérifiable par échantillonnage, comme l’a fait San Diego.
+Chicago fermait des doublons comme « sans cause », et Toronto affichait comme « fermés » des travaux impossibles.
+Un motif sans preuve cache la même chose.
 
 [[SRQ-045]]
 *SRQ-045.* Chaque visite ou inspection DOIT être une `VisitAttempt`, avec son instant, son acteur et son résultat.
@@ -98,7 +121,7 @@ Le vérificateur n’a trouvé aucun signe qu’ils avaient suivi la procédure 
 == Doublons et renvois
 
 [[SRQ-046]]
-*SRQ-046.* Une fermeture pour le motif `duplicate` DOIT nommer le problème signalé conservé et la jonction, selon SRQ-037.
+*SRQ-046.* Une fermeture pour le motif `duplicate` DOIT nommer le problème signalé conservé et la fusion, selon SRQ-037.
 Une fermeture pour le motif `referred-externally` DOIT nommer le renvoi, selon SRQ-054.
 Le service DOIT envoyer l’avis de fermeture de SRQ-091 à chaque auteur et à chaque personne abonnée du problème fermé.
 
@@ -118,8 +141,10 @@ SRQ-053 interdit la même manœuvre pour un transfert interne.
 [[SRQ-048]]
 *SRQ-048.* Une catégorie DEVRAIT permettre à l’auteur de contester une fermeture comme `completed`, dans son `contestWindow`.
 Une contestation DOIT être une `ClosureContest`, avec la requête de l’auteur et l’instant.
-Une contestation DOIT rouvrir le problème signalé selon SRQ-047, ou ouvrir un nouveau problème signalé lié au problème fermé.
+Une contestation de la même situation DOIT rouvrir le problème selon SRQ-047, et la fermeture DOIT la nommer.
+Un problème signalé lié DOIT viser une autre situation, avec une requête de l’auteur qui conteste.
 Le service DOIT dire à l’auteur laquelle des deux il a faite.
+Une fermeture qu’une contestation a rouverte DOIT compter comme non respectée pour chaque cible, selon SRQ-064.
 
 FixMyStreet permet à la personne qui a signalé un problème de le marquer comme réparé ou non.
 La contestation donne la même voix à l’auteur d’une fermeture que l’organisme a marquée comme faite.

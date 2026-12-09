@@ -96,11 +96,11 @@ It MUST NOT define its own.
 |===
 |Part |Owner and rules
 |Instants, dates, durations, identifiers, multilingual text and geometry |Data types: DAT-004, DAT-005, DAT-010, DAT-014, DAT-015, DAT-020 to DAT-024, DAT-060 to DAT-067, DAT-080 to DAT-082
-|Parties, codes, contact data and history |Data models: DMO-021 to DMO-023, DMO-030, DMO-031, DMO-034, DMO-040 to DMO-056
+|Parties, codes, contact data and history |Data models: DMO-021 to DMO-023, DMO-030, DMO-031, DMO-034, DMO-040 to DMO-047, DMO-050 to DMO-056
 |Receipt records, reference numbers, clocks and calendars, attachments, status projection, notifications and channels |Applications: APP-040 to APP-046, APP-054 to APP-056, APP-060 to APP-065, APP-080 to APP-088, APP-090 to APP-096
 |Case types, owners, stalled flags, suspensions, links, events and statistics |Case: CAS-024, CAS-031 to CAS-041, CAS-062, CAS-064, CAS-100 to CAS-104, CAS-121 to CAS-123
 |Bookings |Appointments: APT-035
-|Concept schemes, mappings and their files |Vocabularies: VOC-001 to VOC-005, VOC-008, VOC-010, VOC-015, VOC-030 to VOC-044, VOC-050 to VOC-054, VOC-060 to VOC-063
+|Concept schemes, mappings and their files |Vocabularies: VOC-001 to VOC-005, VOC-008, VOC-010, VOC-015, VOC-030 to VOC-037, VOC-040 to VOC-044, VOC-050 to VOC-054, VOC-060 to VOC-063
 |Interfaces, idempotency, errors, languages, security and events |RESTful API: API-008, API-009, API-020, API-021, API-049, API-060 to API-063, API-072 to API-074, API-083, API-085, API-095, API-100 to API-104
 |Assurance levels and authorization |Identity: IAM-001 to IAM-004, IAM-050, IAM-051, IAM-057
 |Access events, business events, privacy, retention and legal holds |Observability: OBS-042, OBS-070 to OBS-079, OBS-090 to OBS-096, OBS-100 to OBS-104
@@ -179,9 +179,10 @@ Every person, number, body and address in it is fictional, except the texts of l
 
 * `pothole-merged/` holds a pothole that two people reported, merged into one issue, closed as `completed` after an inspection.
 * `streetlight-open311/` holds a streetlight out reported through the Open311 facade, with the answers of the facade.
-* `noise-confidential-source/` holds a noise complaint of a confidential source, handed off to a case, with a refused disclosure.
+* `noise-confidential-source/` holds a noise complaint of a confidential source, handed off to a case without its reporter.
+It also holds the progress of the case and a refused disclosure.
 * `transfer-and-referral/` holds an internal transfer that keeps the clock, and a referral to another body.
-* `snowstorm-suspension/` holds a declared snow operation that suspends targets, with the notices.
+* `snowstorm-suspension/` holds a declared snow operation that suspends targets, with the notices, and a contest that reopens a closed issue.
 * `open-data-export/` holds an open-data export with generalized locations, its Données Québec mapping and its statistics.
 * `emergency-redirect/` holds a report of a gas smell that the emergency redirect stops.
 * `unable-to-locate/` holds a closure as `unable-to-locate` with its recorded attempts.

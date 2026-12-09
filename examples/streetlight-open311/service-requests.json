@@ -358,11 +358,15 @@
         "point": {
           "type": "Point",
           "coordinates": [
-            -73.55402,
-            45.50817
+            -73.55391,
+            45.50829
           ]
         },
-        "precision": "device-gps"
+        "asset": {
+          "scheme": "saint-exemple-poteaux",
+          "value": "LUM-04417"
+        },
+        "precision": "asset"
       },
       "firstReceivedAt": "2026-11-10T01:12:00Z",
       "state": "scheduled",

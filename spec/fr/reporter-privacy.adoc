@@ -1,7 +1,7 @@
 = Protection des auteurs de signalements
 include::_fpsot-terms.adoc[]
 
-Le préjudice que la recherche a relevé est la représaille, après que l’identité d’un auteur a atteint la personne visée.
+La recherche a relevé un préjudice : les représailles, après que l’identité d’un auteur a atteint la personne visée.
 À New York, des policiers pouvaient voir le numéro de téléphone des personnes qui signalaient un stationnement illégal.
 En 2023, le service d’enquête de la ville a constaté que des policiers avaient harcelé deux d’entre elles.
 Le commissaire ontarien à la vie privée confirme le refus de nommer qui se plaint d’une infraction à un règlement.
@@ -17,11 +17,11 @@ Elle fixe la source confidentielle, les signalements anonymes et la conservation
 Cette fiche DOIT être dans un magasin restreint, distinct des faits de la requête.
 La fiche NE DOIT PAS atteindre la façade Open311, une page publique, les données ouvertes ni un événement.
 Elle NE DOIT PAS atteindre un tiers, dont la personne visée.
-Le personnel NE DOIT la lire qu’à une fin consignée, et chaque lecture DOIT être un événement d’accès selon OBS-042.
+Le personnel DOIT la lire seulement à une fin consignée, et chaque lecture DOIT être un événement d’accès selon OBS-042.
 Le service DOIT consulter le moteur d’autorisation avant chaque lecture, selon IAM-050 et IAM-051.
 
 [[SRQ-071]]
-*SRQ-071.* Un service NE DOIT utiliser les coordonnées d’un auteur que pour les avis et les questions sur la requête.
+*SRQ-071.* Un service DOIT utiliser les coordonnées d’un auteur seulement pour les avis et les questions sur la requête.
 Un organisme NE DOIT PAS ajouter un auteur à une liste à une autre fin.
 
 == Signalements anonymes
@@ -34,7 +34,7 @@ Une interface DOIT dire à une personne qui ne donne aucune coordonnée qu’auc
 
 Paris exige un compte depuis mars 2023, et affirme que les signalements anonymes causaient de nombreux déplacements inutiles.
 Aucune loi que la recherche a lue n’exige ni n’interdit les signalements anonymes.
-La direction a choisi de les permettre par défaut pour l’espace public, et la déclaration indique chaque exception.
+Cette spécification les permet par défaut pour l’espace public, et la déclaration indique chaque exception.
 
 == Source confidentielle
 
@@ -53,7 +53,7 @@ La page xref:questions-for-counsel.adoc[Questions pour les conseillers juridique
 [[SRQ-074]]
 *SRQ-074.* Un service NE DOIT PAS garder le lieu d’un auteur à part du lieu de la situation.
 L’exception est un lieu que l’auteur donne comme le sien.
-Une interface PEUT lire le lieu dans les métadonnées d’une photo, seulement avec le consentement de l’auteur.
+Une interface NE DOIT PAS lire le lieu dans les métadonnées d’une photo sans le consentement de l’auteur.
 Elle DOIT montrer ce lieu à l’auteur comme une suggestion avant de l’utiliser.
 
 FixMyStreet lit le lieu d’une photo pour aider à placer le signalement.
@@ -78,6 +78,21 @@ Une réclamation ou une poursuite DOIT placer une préservation de la preuve, qu
 
 Le Québec garde les requêtes trois ans après leur fermeture, et les enregistrements d’appels trois mois.
 Les faits d’une requête sans son auteur peuvent alors servir plus longtemps aux statistiques, quand la loi le permet.
+
+== Transmissions d’une source confidentielle
+
+[[SRQ-077]]
+*SRQ-077.* Une transmission depuis une catégorie marquée `enforcementCapable` DOIT transmettre les faits sans la fiche de l’auteur.
+Elle DOIT consigner qu’elle l’a fait.
+La fiche de l’auteur NE DOIT PAS parvenir à une affaire sans une ordonnance de confidentialité de CAS-094.
+La portée de cette ordonnance DOIT couvrir l’identité de l’auteur.
+La seule autre voie est une `DisclosureDecision` selon SRQ-073 qui a permis la communication avant la transmission.
+La transmission DOIT nommer cette ordonnance ou cette décision.
+
+Dans une affaire sur un règlement municipal, la personne visée est une partie.
+Selon CAS-075, une pièce parvient à chaque partie touchée, sauf si une ordonnance de confidentialité la couvre.
+Une plainte entrée dans l’affaire avec le nom de son auteur parviendrait alors à la personne visée.
+La page xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques] demande ce qui arrive quand la personne plaignante doit témoigner.
 
 == Références
 

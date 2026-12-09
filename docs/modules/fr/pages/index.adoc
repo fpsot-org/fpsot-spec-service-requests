@@ -12,8 +12,9 @@ Les fichiers de `examples/` suivent huit requêtes synthétiques à travers chaq
 
 Trouvez le profil dont le droit s’applique à vos catégories, comme `ca-qc` ou `ca-federal`, selon SRQ-010.
 Citez une source pour chaque valeur, selon SRQ-011.
-Gardez le numéro d’urgence, la voie de réclamation, les langues et la conservation dans le profil, selon SRQ-012.
+Gardez le numéro d’urgence, le délai d’avis d’une réclamation, les langues et la conservation dans le profil, selon SRQ-012.
 Ne les mettez jamais dans le code.
+Publiez votre propre page de réclamation sur votre domaine, et nommez-la dans chaque catégorie qui en a besoin, selon SRQ-025.
 
 == Publier vos catégories
 
@@ -44,7 +45,8 @@ Signalez un problème que rien ne fait avancer, selon SRQ-055.
 == Fermer avec une preuve
 
 Fermez chaque problème signalé avec un motif de la liste fermée, selon SRQ-042.
-Consignez comment vous avez vérifié une réparation faite, et qui l’a vérifiée, selon SRQ-044.
+Consignez la preuve de chaque fermeture, selon SRQ-044.
+Pour une réparation faite, consignez comment vous l’avez vérifiée et qui l’a vérifiée.
 Consignez chaque visite qui n’a rien trouvé, avant de fermer comme `unable-to-locate`, selon SRQ-045.
 Laissez un auteur contester une fermeture, selon SRQ-048.
 
@@ -52,6 +54,7 @@ Laissez un auteur contester une fermeture, selon SRQ-048.
 
 Gardez l’identité et les coordonnées de chaque auteur à part de la requête, selon SRQ-070.
 Traitez l’auteur dans une catégorie qui peut mener à une amende comme une source confidentielle, selon SRQ-073.
+Transmettez une telle plainte à une affaire sans son auteur, selon SRQ-077.
 Ne publiez que la liste d’autorisation de SRQ-080, avec des lieux généralisés selon SRQ-081.
 
 == Servir Open311

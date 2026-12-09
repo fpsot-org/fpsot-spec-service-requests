@@ -10,19 +10,24 @@ Les produits de cette page ne sont que des exemples, et aucune règle n’en exi
 == Open311 GeoReport v2
 
 Open311 GeoReport v2 est figé, et sa source se trouve dans le dépôt `open311/open311.github.io`.
-La recherche l’a lu au commit d65f0b9 du 2021-04-30.
+La recherche l’a lu à la validation d65f0b9 du 2021-04-30.
 Le dépôt ne contient aucune licence pour le texte de la norme.
 Cette page n’en nomme donc les champs que comme des faits.
 Son wiki à wiki.open311.org a échoué à sa négociation sécurisée le 2026-12-08.
 Une copie du 2026-11-23 reste dans la Wayback Machine.
 
 La page xref:open311-facade.adoc[Façade Open311] donne la correspondance de chaque champ.
-Cette spécification s’écarte d’Open311 sur quatre points.
+Cette spécification s’écarte d’Open311 sur cinq points.
 
 * Le JSON est obligatoire et le XML facultatif, alors qu’Open311 exige le XML.
-* `POST` est un DEVRAIT, pour qu’un organisme puisse commencer par les seules lectures.
+* Un organisme devrait offrir `POST` sans y être tenu, pour pouvoir commencer par les seules lectures.
 * `tokens` ne paraît jamais, puisque chaque service est du type `realtime`.
 * Un paramètre `locale` choisit la langue, alors qu’Open311 n’en nomme aucun.
+* Un profil peut abaisser les limites de 90 jours et 1 000 requêtes, et une fenêtre d’Open311 reçoit alors `400`.
+
+Un client qui lit le JSON fonctionne avec la façade telle quelle.
+Un client qui ne lit que le XML, comme FixMyStreet, a besoin de la forme XML de la façade.
+La façade accepte aussi `jurisdiction_id` à chaque point de terminaison, puisque de tels clients l’envoient à chaque appel.
 
 La page des extensions d’Open311 énumère l’historique des notes et la pagination de Chicago, de Boston et de San Francisco.
 La façade reprend l’historique des notes comme `notes` dans `extended_attributes`.
@@ -78,6 +83,17 @@ Il garde aussi un statut réservé aux gestionnaires.
 DIGIT, le produit d’eGovernments pour les plaintes, réaffecte une plainte quand son minuteur expire.
 Cette spécification marque un tel problème signalé `overdue` et laisse la réaffectation à une personne.
 
+== Normes de service de la spécification sur les affaires
+
+Une cible de SRQ-060 est une norme de service de CAS-024, qui nomme librement son début et sa fin.
+Cette spécification fixe le début à la réception de la première requête.
+Aucun organisme ne peut alors lancer le décompte au tri.
+Aucune cible ne prend fin à une fermeture quelconque, puisqu’un doublon n’est pas un travail fait.
+
+Les événements de fin sont la fermeture pour travaux faits et la première inspection, comme cible distincte.
+Cette spécification en ajoute un troisième, la transmission à une affaire, une demande ou une réservation, selon SRQ-057.
+Le dossier qui prend le relais suit alors ses propres normes.
+
 == Vocabulaires
 
 La Local Government Services List du Royaume-Uni contient 1 611 services avec des identifiants numériques stables.
@@ -131,7 +147,7 @@ Il n’a aucun motif de fermeture.
 * link:https://standards.esd.org.uk/?uri=list/services&tab=details[Local Government Services List], normes de la Local Government Association, modifiée le 2026-06-26. link:https://web.archive.org/web/20230424130605/https://standards.esd.org.uk/?uri=list%2Fservices&tab=details[Copie archivée du 2023-04-24, antérieure au texte lu]
 * link:https://semiceu.github.io/CPSV-AP/releases/3.2.0/[Core Public Service Vocabulary Application Profile 3.2.0], SEMIC, 2024-10-08. link:https://web.archive.org/web/20261013093808/https://semiceu.github.io/CPSV-AP/releases/3.2.0/[Copie archivée]
 * link:https://donnees.montreal.ca/dataset/requete-311[Demandes de services citoyennes (Requêtes 311)], Ville de Montréal, données ouvertes, métadonnées lues le 2026-12-08. link:https://web.archive.org/web/20260315195737/https://donnees.montreal.ca/dataset/requete-311[Copie archivée du 2026-03-15, antérieure au texte lu]
-* link:https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Requêtes citoyennes 311, standard de données], Données Québec. link:https://web.archive.org/web/20260608121733/https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Copie archivée]
+* link:https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Requêtes citoyennes 311, standard de données], Données Québec, lu le 2026-12-08. link:https://web.archive.org/web/20260608121733/https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Copie archivée du 2026-06-08, antérieure au texte lu]
 * link:https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[311 Service Requests, métadonnées de l’élément], Ville d’Ottawa, données ouvertes. link:https://web.archive.org/web/20261209210440/https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[Copie archivée]
 * link:https://sfdigitalservices.gitbook.io/dataset-explainers/311-cases[311 Cases, dataset explainer], DataSF, ville et comté de San Francisco. link:https://web.archive.org/web/20261008084536/https://sfdigitalservices.gitbook.io/dataset-explainers/311-cases[Copie archivée]
 * link:https://data.cityofchicago.org/api/views/v6vf-nfxy.json[311 Service Requests, métadonnées du jeu de données], Ville de Chicago. link:https://web.archive.org/web/20240821202424/https://data.cityofchicago.org/api/views/v6vf-nfxy.json[Copie archivée du 2024-08-21]

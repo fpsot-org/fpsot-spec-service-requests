@@ -62,11 +62,34 @@ setup_case() {
   local name=$1 script=$2 dir="$tmp/$1"
   mkdir -p "$dir"
   cp -r "$here/model" "$here/profiles" "$here/registry" "$here/examples" "$here/vocabularies" "$here/openapi" "$dir/"
-  (cd "$dir" && python3 -I -c "import json, yaml
+  (cd "$dir" && python3 -I -c "import json, os, yaml
 def rj(p): return json.load(open(p, encoding='utf-8'))
 def wj(p, d): json.dump(d, open(p, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
 def ry(p): return yaml.safe_load(open(p, encoding='utf-8'))
 def wy(p, d): yaml.safe_dump(d, open(p, 'w', encoding='utf-8'), allow_unicode=True, sort_keys=False)
+def reclose(folder, idx, reason, note=True, sub=None):
+    # Closes the issue IDX of FOLDER for another reason, and updates its notices, its projections and its facade.
+    d = rj(folder + D); i = d['issues'][idx]; cl = i['closures'][-1]; cl['reason'] = reason
+    for k in ('verification', 'attemptIds', 'duplicateOfIssueId', 'mergeId', 'referralId'): cl.pop(k, None)
+    if note: cl['publicNote'] = {'en': 'Closed.', 'fr': 'Fermé.'}
+    if sub: cl['subReason'] = sub
+    i['stateHistory'][-1]['closureReason'] = reason
+    for k in i.get('clocks') or []: k.pop('metAt', None)
+    mine = {r['id'] for r in d['requests'] if r['issueId'] == i['id']}
+    for n in d.get('notices') or []:
+        if n.get('issueId') == i['id'] and n.get('kind') == 'closure': n['closureReason'] = reason
+    for x in d.get('statusProjections') or []:
+        if x['requestId'] in mine: x['closureReason'] = reason
+    wj(folder + D, d)
+    p = folder + 'open311/requests.json'
+    if os.path.exists(p):
+        g = rj('vocabularies/service-request-closure-reasons.jsonld')['@graph']
+        label = next(x for c in g if c.get('skos:notation') == reason for x in c['skos:prefLabel'] if x['@language'] == 'fr')['@value']
+        f = rj(p)
+        for x in f:
+            if (x.get('extended_attributes') or {}).get('issue_id') == i['publicId']:
+                x['status_notes'] = 'Fermée. ' + label + '.'; x['extended_attributes']['closure_reason'] = reason
+        wj(p, f)
 PM, ST, NC = 'examples/pothole-merged/', 'examples/streetlight-open311/', 'examples/noise-confidential-source/'
 TR, SS, OD = 'examples/transfer-and-referral/', 'examples/snowstorm-suspension/', 'examples/open-data-export/'
 ER, UL = 'examples/emergency-redirect/', 'examples/unable-to-locate/'
@@ -189,7 +212,7 @@ case_fails statistics-drop-open 'count 1 open issues, while the example holds 2 
 case_fails statistics-exclude-open 'leave out open issues \(SRQ-065\)' \
   'd = rj(OD + D); d["statistics"][0]["excludesOpen"] = True; wj(OD + D, d)'
 case_fails open-data-drops-request 'leaves out the request .* whose category is public \(SRQ-084, SRQ-065\)' \
-  'd = rj(OD + D); d["openData"] = d["openData"][:2]; g = rj(OD + "donnees-quebec.geojson"); g["features"] = g["features"][:2]; wj(OD + "donnees-quebec.geojson", g); wj(OD + D, d)'
+  'd = rj(OD + D); d["openData"] = d["openData"][:2]; g = rj(OD + "donnees-quebec-requetes-311.geojson"); g["features"] = g["features"][:2]; wj(OD + "donnees-quebec-requetes-311.geojson", g); wj(OD + D, d)'
 
 # Review focus 4: a facade that breaks clients.
 case_fails status-not-open-or-closed 'only open and closed exist \(SRQ-107\)' \
@@ -273,7 +296,7 @@ case_fails event-holds-reference 'holds a reference number: events hold no perso
 case_fails event-without-actor 'actor is required by the schema' \
   'e = rj(TR + "events/referral-sent.json"); del e["data"]["actor"]; wj(TR + "events/referral-sent.json", e)'
 case_fails donnees-quebec-exact-point 'elsewhere than the generalized location of the export \(SRQ-081, SRQ-084\)' \
-  'g = rj(OD + "donnees-quebec.geojson"); g["features"][1]["geometry"] = rj(OD + D)["requests"][1]["location"]["point"]; wj(OD + "donnees-quebec.geojson", g)'
+  'g = rj(OD + "donnees-quebec-requetes-311.geojson"); g["features"][1]["geometry"] = rj(OD + D)["requests"][1]["location"]["point"]; wj(OD + "donnees-quebec-requetes-311.geojson", g)'
 case_fails features-differ 'its tags differ from the English feature \(SRQ-123\)' \
   'p = "examples/features/fr/service-requests.feature"; t = open(p, encoding="utf-8").read().replace("@SRQ-024", "@SRQ-025", 1); open(p, "w", encoding="utf-8").write(t)'
 case_fails weak-digest 'names a weak digest: MD5 and SHA-1 are not used at all \(APP-062\)' \
@@ -281,7 +304,124 @@ case_fails weak-digest 'names a weak digest: MD5 and SHA-1 are not used at all \
 case_fails real-email-domain 'which is not a domain reserved for documentation \(SRQ-124\)' \
   'd = rj(TR + D); d["reporters"][0]["email"] = "someone@mail.ca"; wj(TR + D, d)'
 
+# Proof behind each closure reason (C1 of the review).
+case_fails withdrawn-without-withdrawal 'closes as withdrawn-by-reporter, while a request of the issue was not withdrawn by its reporter \(SRQ-044\)' \
+  'reclose(PM, 0, "withdrawn-by-reporter")'
+case_fails entered-in-error-on-public-report 'closes as entered-in-error an issue that a member of the public reported or that was acknowledged \(SRQ-044\)' \
+  'reclose(PM, 0, "entered-in-error")'
+case_fails entered-in-error-without-note 'closes as entered-in-error with no public note for the reporters \(SRQ-043\)' \
+  'reclose(PM, 0, "entered-in-error", note=False)'
+case_fails not-actionable-without-visit 'closes as not-actionable with no visit that found the condition and no photo of the staff \(SRQ-044\)' \
+  'reclose(PM, 0, "not-actionable"); d = rj(PM + D); del d["attempts"]; wj(PM + D, d)'
+case_fails not-responsible-without-sub-reason 'closes as not-responsible with no sub-reason of its profiles \(SRQ-044\)' \
+  'reclose(UL, 0, "not-responsible")'
+case_fails sub-reason-of-another-reason 'closes as no-further-action with no sub-reason of its profiles \(SRQ-044\)' \
+  'reclose(UL, 0, "no-further-action", sub="private-property")'
+
+# A completed closure that proves nothing (C2 of the review).
+case_fails completed-verified-by-service 'is verified by an actor who is not a person of the staff \(SRQ-044\)' \
+  'd = rj(TR + D); d["issues"][0]["closures"][0]["verification"]["verifiedBy"]["role"] = "service"; wj(TR + D, d)'
+case_fails completed-closed-by-service 'closes as completed by an actor who is not a person of the staff \(SRQ-044, SRQ-028\)' \
+  'd = rj(TR + D); d["issues"][0]["stateHistory"][-1]["actor"] = {"actorId": "service-cloture", "role": "service"}; wj(TR + D, d)'
+case_fails crew-report-without-evidence 'verifies by crew-report and names no visit and no work order \(SRQ-044\)' \
+  'd = rj(SS + D); del d["issues"][0]["closures"][0]["verification"]["attemptId"]; wj(SS + D, d)'
+case_fails work-order-after-no-access 'closes as completed while its last visit found nothing or had no access \(SRQ-044\)' \
+  'd = rj(PM + D); d["attempts"][1]["result"] = "no-access"; d["issues"][0]["closures"][0]["verification"] = {"method": "work-order-completion", "verifiedBy": {"actorId": "inspecteur-0107", "role": "staff"}, "verifiedAt": "2026-11-05T16:50:00Z", "workOrder": {"scheme": "saint-exemple-bt", "value": "BT-2026-0991"}, "workOrderOutcome": "termine", "workOrderResult": "found"}; wj(PM + D, d)'
+case_fails work-order-outcome-no-access 'rests on a work order whose outcome means no-access \(SRQ-044\)' \
+  'd = rj(PM + D); d["issues"][0]["closures"][0]["verification"] = {"method": "work-order-completion", "verifiedBy": {"actorId": "inspecteur-0107", "role": "staff"}, "verifiedAt": "2026-11-05T16:50:00Z", "workOrder": {"scheme": "saint-exemple-bt", "value": "BT-2026-0991"}, "workOrderOutcome": "acces-refuse", "workOrderResult": "no-access"}; wj(PM + D, d)'
+case_fails work-order-without-outcome 'names a work order with no outcome of the outside system \(SRQ-044\)' \
+  'd = rj(PM + D); d["issues"][0]["closures"][0]["verification"] = {"method": "work-order-completion", "verifiedBy": {"actorId": "inspecteur-0107", "role": "staff"}, "verifiedAt": "2026-11-05T16:50:00Z", "workOrder": {"scheme": "saint-exemple-bt", "value": "BT-2026-0991"}}; wj(PM + D, d)'
+
+# Clocks that start late or stop on any closure (C3 of the review).
+case_fails clock-starts-late 'starts at 2026-11-05T16:00:00Z, not at the first request of 2026-11-02T13:05:00Z \(SRQ-061\)' \
+  'd = rj(PM + D); d["categories"][0]["targets"][0]["startEvent"] = "triaged"; k = d["issues"][0]["clocks"][0]; k["startedAt"] = "2026-11-05T16:00:00Z"; k["history"]["changes"][0]["at"] = "2026-11-05T16:00:00Z"; k["dueAt"] = "2026-11-12T16:00:00Z"; wj(PM + D, d)'
+case_fails start-at-triage 'target repair has a start or stop event outside SRQ-060 \(SRQ-060\)' \
+  'd = rj(PM + D); d["categories"][0]["targets"][0]["startEvent"] = "triaged"; wj(PM + D, d)'
+case_fails stop-on-any-closure 'target repair has a start or stop event outside SRQ-060 \(SRQ-060\)' \
+  'd = rj(PM + D); d["categories"][0]["targets"][0]["stopEvent"] = "closed"; wj(PM + D, d)'
+case_fails met-at-another-instant 'is met at 2026-11-04T00:00:00Z, which is not the instant of its stop event \(SRQ-061\)' \
+  'd = rj(PM + D); d["issues"][0]["clocks"][0]["metAt"] = "2026-11-04T00:00:00Z"; wj(PM + D, d)'
+
+# A confidential source passed to a case (I1), and the life of a handed-off issue (I2).
+case_fails handoff-carries-confidential-source 'passes the reporter record of a confidential source with no confidentiality order and no disclosure decision \(SRQ-077\)' \
+  'd = rj(NC + D); d["issues"][0]["handoffs"][0]["reporterPassed"] = True; wj(NC + D, d)'
+case_fails handoff-after-refused-disclosure 'passes the reporter record of a confidential source with no confidentiality order and no disclosure decision \(SRQ-077\)' \
+  'd = rj(NC + D); h = d["issues"][0]["handoffs"][0]; h["reporterPassed"] = True; h["disclosureDecisionId"] = d["disclosureDecisions"][0]["id"]; wj(NC + D, d)'
+case_fails handoff-ended-issue-open 'its handoff case ended at 2026-11-24T10:00:00Z, and the issue is still open \(SRQ-057\)' \
+  'd = rj(NC + D); h = d["issues"][0]["handoffs"][0]; h["endedAt"] = "2026-11-24T10:00:00Z"; h["outcome"] = "order-made"; wj(NC + D, d)'
+case_fails handed-off-issue-not-in-progress 'has an open handoff case and is not in-progress \(SRQ-057\)' \
+  'd = rj(NC + D); i = d["issues"][0]; i["stateHistory"].append({"state": "on-hold", "at": "2026-11-23T10:00:00Z", "actor": {"actorId": "inspecteur-0055", "role": "staff"}, "reason": "waiting"}); i["state"] = "on-hold"; d["statusProjections"][0]["label"] = "on-hold"; wj(NC + D, d)'
+case_fails handoff-outcome-without-record 'verifies by handoff-outcome and names no ended handoff of the issue \(SRQ-044, SRQ-057\)' \
+  'd = rj(TR + D); d["issues"][0]["closures"][0]["verification"] = {"method": "handoff-outcome", "verifiedBy": {"actorId": "contremaitre-parcs-0004", "role": "staff"}, "verifiedAt": "2026-11-07T17:50:00Z", "handoffRecordId": "019e0303-0c00-7000-8000-0000000000ff"}; wj(TR + D, d)'
+
+# A contest that opens a fresh issue, and an issue with no request (I3).
+case_fails issue-without-request 'has no request \(SRQ-035\)' \
+  'd = rj(PM + D); x = json.loads(json.dumps(d["issues"][0])); x["id"] = "019e0102-0009-7000-8000-000000000009"; x["publicId"] = "010001ff-5a1e-41ff-9001-0000000005ff"; d["issues"].append(x); wj(PM + D, d)'
+case_fails first-received-not-first-request 'its first received instant is not the receipt of its first request \(SRQ-035\)' \
+  'd = rj(PM + D); d["issues"][0]["firstReceivedAt"] = "2026-11-02T12:00:00Z"; wj(PM + D, d)'
+case_fails contest-opens-new-issue 'names a linked issue with no request of the reporter who contests \(SRQ-048\)' \
+  'd = rj(SS + D); k = d["contests"][0]; k["result"] = "linked-issue"; k["linkedIssueId"] = d["issues"][1]["id"]; wj(SS + D, d)'
+case_fails contested-closure-counted-as-met 'is met at a closure that a contest reopened \(SRQ-048, SRQ-064\)' \
+  'd = rj(SS + D); d["issues"][0]["clocks"][0]["metAt"] = "2026-12-17T15:00:00Z"; wj(SS + D, d)'
+
+# Stale and owner checks on derived data (I4).
+case_fails stale-hidden-by-lastactat 'its lastActAt 2026-12-01T05:00:00Z is not the instant of its last act, 2026-05-21T13:00:00Z \(SRQ-055\)' \
+  'd = rj(OD + D); i = d["issues"][2]; i["lastActAt"] = d["exportedAt"]; i["flags"] = [f for f in i["flags"] if f["kind"] != "stale"]; wj(OD + D, d)'
+case_fails owner-ping-pong 'its lastActAt 2026-11-25T00:00:00Z is not the instant of its last act, 2026-05-21T13:00:00Z \(SRQ-055\)' \
+  'd = rj(OD + D); i = d["issues"][2]; o = i["ownerHistory"][0]; a = dict(o, at="2026-11-20T00:00:00Z", reason="transferred", actor={"actorId": "agent-0001", "role": "staff"}); b = dict(o, at="2026-11-25T00:00:00Z", reason="transferred", actor={"actorId": "agent-0002", "role": "staff"}); i["ownerHistory"] += [a, b]; i["lastActAt"] = "2026-11-25T00:00:00Z"; i["flags"] = [f for f in i["flags"] if f["kind"] != "stale"]; wj(OD + D, d)'
+case_fails owner-gap 'has no owner from 2026-12-14T08:00:00Z to 2026-12-16T20:30:00Z \(SRQ-052\)' \
+  'd = rj(SS + D); d["issues"][0]["ownerHistory"][0]["at"] = "2026-12-16T20:30:00Z"; wj(SS + D, d)'
+case_fails suspension-outlives-operation 'stays suspended after its operation ended, and carries no stale flag \(SRQ-055\)' \
+  'd = rj(SS + D); del d["issues"][1]["clocks"][0]["suspensions"][0]["endedAt"]; wj(SS + D, d)'
+
+# Suspensions bound to their operation (I5).
+case_fails suspension-other-category 'is suspended for an operation that does not cover the category snow-clearing \(SRQ-062\)' \
+  'd = rj(SS + D); d["operations"][0]["categoryCodes"] = ["street-cleaning"]; wj(SS + D, d)'
+case_fails suspension-after-operation 'has a suspension that lies outside the period of its operation \(SRQ-062\)' \
+  'd = rj(SS + D); d["operations"][0]["endedAt"] = "2026-12-14T11:00:00Z"; wj(SS + D, d)'
+
+# Locations precise enough to find a home (I6).
+case_fails micro-shift 'gives a point 0 m from a point given, closer than the 20 m of its method \(SRQ-081\)' \
+  'd = rj(ST + D); d["categories"][0]["publicationLevel"] = "segment"; wj(ST + D, d); f = rj(ST + "open311/requests.json"); f[0]["lat"] = round(d["issues"][0]["location"]["point"]["coordinates"][1] + 0.000001, 6); wj(ST + "open311/requests.json", f)'
+case_fails facade-address-with-number 'gives a street number in address, at the level segment \(SRQ-081\)' \
+  'd = rj(ST + D); d["categories"][0]["publicationLevel"] = "segment"; wj(ST + D, d); f = rj(ST + "open311/requests.json"); del f[0]["lat"]; del f[0]["long"]; f[0]["address"] = "1234 rue Exemple"; wj(ST + "open311/requests.json", f)'
+case_fails exact-device-gps 'publishes at the level exact a point that is not the location that staff placed for the issue \(SRQ-081\)' \
+  'd = rj(ST + D); p = d["requests"][0]["location"]["point"]["coordinates"]; f = rj(ST + "open311/requests.json"); f[0]["long"], f[0]["lat"] = p[0], p[1]; wj(ST + "open311/requests.json", f)'
+case_fails two-points-for-one-issue 'publishes two points for the issue .* \(SRQ-081\)' \
+  'f = rj(PM + "open311/requests.json"); f[1]["lat"] = 45.51301; wj(PM + "open311/requests.json", f)'
+
+# Media published without moderation (I7).
+case_fails media-url-unmoderated 'gives a media_url that is no public rendition of a published media item of the request \(SRQ-082\)' \
+  'd = rj(ST + D); d["categories"][0]["allowsPublicMedia"] = True; wj(ST + D, d); f = rj(ST + "open311/requests.json"); f[0]["media_url"] = "https://services.saint-exemple.example.org/medias/reverbere.jpg"; wj(ST + "open311/requests.json", f)'
+
+# The claims route of a body (I8).
+case_fails claims-route-off-domain 'gives a claims route on www.legisquebec.gouv.qc.ca, which is not a domain of the body \(SRQ-025, APP-086\)' \
+  'd = rj(PM + D); d["categories"][0]["claimsRouteUrl"] = "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19"; wj(PM + D, d)'
+case_fails claims-route-page-missing 'names no page of the body for its claims route \(SRQ-013, SRQ-025\)' \
+  'd = rj(PM + D); del d["categories"][0]["claimsRouteUrl"]; wj(PM + D, d)'
+
+# Open311 clients (I9).
+case_fails api-key-in-query 'passes api_key in a query \(SRQ-102, API-091\)' \
+  'q = rj(PM + "open311/requests.query.json"); q["api_key"] = "cle-client-0007"; wj(PM + "open311/requests.query.json", q)'
+case_fails jurisdiction-id-refused 'GET /services.json does not accept jurisdiction_id \(SRQ-101\)' \
+  'a = ry("openapi/open311-facade.yaml"); g = a["paths"]["/services.json"]["get"]; g["parameters"] = [x for x in g["parameters"] if "JurisdictionId" not in str(x)]; wy("openapi/open311-facade.yaml", a)'
+
+# Requests that the open data withholds (I10).
+case_fails withheld-count-missing 'withholds 1 requests of the category noise and does not publish their count \(SRQ-084\)' \
+  'd = rj(OD + D); del d["withheldCounts"]; wj(OD + D, d)'
+
+# Values of a law in profiles, not in the check (Minor 7).
+case_fails open-data-standard-unknown 'no profile maps the standard donnees-quebec-requetes-311 \(SRQ-084\)' \
+  'p = ry(QC); del p["openDataMappings"]; wy(QC, p)'
+
 # Changes that the rules allow.
+case_passes no-further-action-with-sub-reason \
+  'reclose(UL, 0, "no-further-action", sub="within-standard")'
+case_passes handoff-with-confidentiality-order \
+  'd = rj(NC + D); h = d["issues"][0]["handoffs"][0]; h["reporterPassed"] = True; h["confidentialityOrderId"] = "019e0303-0d00-7000-8000-000000000001"; wj(NC + D, d)'
+case_passes two-digit-emergency-number \
+  'p = ry(QC); p["emergencyContacts"].append({"code": "medical-15", "number": "15", "label": {"en": "Medical emergency: call 15", "fr": "Urgence médicale : composez le 15"}, "sourceId": "crtc-2004-71"}); wy(QC, p)'
+
 case_passes lower-query-limits-in-profile \
   'p = ry(QC); p["queryLimits"] = {"maxDays": 30, "maxResults": 500}; wy(QC, p)'
 case_passes contest-within-window \

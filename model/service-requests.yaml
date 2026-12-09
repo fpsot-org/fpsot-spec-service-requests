@@ -82,6 +82,7 @@ classes:
       media: {range: MediaItem, multivalued: true, inlined_as_list: true, description: "Media items. SRQ-083."}
       notices: {range: RequestNotice, multivalued: true, inlined_as_list: true, description: "Notices sent. SRQ-090 to SRQ-092."}
       intakeRedirects: {range: IntakeRedirect, multivalued: true, inlined_as_list: true, description: "Intakes that an emergency category stopped. SRQ-024."}
+      withheldCounts: {range: WithheldCount, multivalued: true, inlined_as_list: true, description: "The count of requests that the open-data export withholds, per category that is not public. SRQ-084."}
       statusProjections: {range: RequestStatusProjection, multivalued: true, inlined_as_list: true, description: "What a reporter or a follower sees. SRQ-049."}
       openData: {range: OpenDataRecord, multivalued: true, inlined_as_list: true, description: "Rows of the open-data export. SRQ-084."}
       statistics: {range: StatisticsRecord, multivalued: true, inlined_as_list: true, description: "Published statistics. SRQ-065."}
@@ -118,6 +119,7 @@ classes:
       emergencyRedirect: {range: boolean, required: true, description: "SRQ-024."}
       damageClaimRelevant: {range: boolean, required: true, description: "SRQ-025."}
       claimsRoute: {range: CodeValue, description: "The code of the claims route of a profile, required when damageClaimRelevant. SRQ-025."}
+      claimsRouteUrl: {range: uri, description: "The page of the body that says where and how to claim, on a domain of the body; required when damageClaimRelevant. SRQ-025, APP-086."}
       enforcementCapable: {range: boolean, required: true, description: "SRQ-073."}
       redirectOnly: {range: boolean, required: true, description: "SRQ-026."}
       redirectMessage: {range: MultilingualText, inlined: true, description: "Where to go instead, required when redirectOnly. SRQ-026."}
@@ -167,9 +169,9 @@ classes:
       on which its period counts and an optional priority band. SRQ-060.
     slot_usage:
       startEvent:
-        description: "first-request-received, the default, or triaged. SRQ-060."
+        description: "first-request-received, the only start event. SRQ-060."
       stopEvent:
-        description: "closed-completed, the default, first-inspection or closed. SRQ-060."
+        description: "closed-completed, the default, first-inspection or handed-off. SRQ-060, SRQ-057."
     attributes:
       calendar: {range: CodeValue, description: "The code of a calendar of a profile, by reference; absent when the period counts in calendar time. SRQ-060, APP-055."}
       priority: {range: CodeValue, description: "A priority band, such as urgent-safety. SRQ-060."}
@@ -233,7 +235,8 @@ classes:
       mediaIds: {range: MediaItem, multivalued: true, description: "SRQ-083."}
       reporterId: {range: ReporterRecord, description: "Absent for an anonymous report. SRQ-070, SRQ-072."}
       classification: {range: Classification, inlined: true, required: true, description: "SRQ-028."}
-      withdrawnAt: {range: Instant, description: "SRQ-042."}
+      withdrawnAt: {range: Instant, description: "When the reporter withdrew the request. SRQ-044."}
+      withdrawnBy: {range: SrqActor, inlined: true, description: "The reporter who withdrew it, with the role reporter; required with withdrawnAt. SRQ-044."}
       createdAt: {range: Instant, required: true, description: "DMO-050."}
       updatedAt: {range: Instant, required: true, description: "DMO-050."}
 
@@ -244,7 +247,7 @@ classes:
       address: {range: LocationAddress, inlined: true, description: "LOC-053."}
       addressId: {range: ExternalIdentifier, inlined: true, description: "DAT-066."}
       asset: {range: ExternalIdentifier, inlined: true, description: "An asset of an outside register, such as a pole. SRQ-034."}
-      precision: {range: LocationPrecision, required: true, description: "SRQ-034."}
+      precision: {range: LocationPrecision, required: true, description: "SRQ-034, SRQ-081."}
 
   LocationAddress:
     description: "A street address of a condition, in separate fields as written, never translated. LOC-053, LOC-055."
@@ -357,8 +360,8 @@ classes:
     attributes:
       at: {range: Instant, required: true, description: "SRQ-042."}
       reason: {range: RequestClosureReason, required: true, description: "SRQ-042."}
-      subReason: {range: CodeValue, description: "A refinement that a profile defines under the reason. SRQ-042."}
-      publicNote: {range: MultilingualText, inlined: true, description: "Required unless the reason is completed or entered-in-error. SRQ-043."}
+      subReason: {range: CodeValue, description: "A sub-reason of a profile under the reason; required for not-responsible and no-further-action. SRQ-042, SRQ-044."}
+      publicNote: {range: MultilingualText, inlined: true, description: "Required unless the reason is completed. SRQ-043."}
       verification: {range: ClosureVerification, inlined: true, description: "Required for completed. SRQ-044."}
       attemptIds: {range: VisitAttempt, multivalued: true, description: "Required for unable-to-locate. SRQ-045."}
       duplicateOfIssueId: {range: Issue, description: "Required for duplicate. SRQ-046."}
@@ -366,17 +369,20 @@ classes:
       referralId: {range: Referral, description: "Required for referred-externally. SRQ-054."}
       reopenedAt: {range: Instant, description: "SRQ-047."}
       reopenReason: {range: CodeValue, description: "Required with reopenedAt. SRQ-047."}
-      contestId: {range: ClosureContest, description: "The contest that reopened it, if any. SRQ-048."}
+      contestId: {range: ClosureContest, description: "The contest that reopened it, if any; such a closure never meets a target. SRQ-048, SRQ-064."}
 
   ClosureVerification:
     description: "How the body checked that the work was done, and who checked. SRQ-044."
     attributes:
       method: {range: VerificationMethod, required: true, description: "SRQ-044."}
-      verifiedBy: {range: SrqActor, inlined: true, required: true, description: "SRQ-044."}
+      verifiedBy: {range: SrqActor, inlined: true, required: true, description: "A person of the staff, with the role staff. SRQ-044, SRQ-028."}
       verifiedAt: {range: Instant, required: true, description: "SRQ-044."}
-      attemptId: {range: VisitAttempt, description: "The inspection, required for inspection. SRQ-044."}
-      workOrder: {range: ExternalIdentifier, inlined: true, description: "Required for work-order-completion. SRQ-044."}
+      attemptId: {range: VisitAttempt, description: "The visit, required for inspection; a crew report names it or a work order. SRQ-044."}
+      workOrder: {range: ExternalIdentifier, inlined: true, description: "Required for work-order-completion; a crew report names it or a visit. SRQ-044."}
+      workOrderOutcome: {range: CodeValue, description: "The outcome code of the outside system, as it writes it; required with workOrder. SRQ-044."}
+      workOrderResult: {range: AttemptResult, description: "What that outcome means here: found, not-found or no-access; required with workOrder. SRQ-044."}
       mediaId: {range: MediaItem, description: "Required for photo. SRQ-044."}
+      handoffRecordId: {range: Uuid, description: "The record of a handoff whose outcome verifies the work, required for handoff-outcome. SRQ-044, SRQ-057."}
 
   IssueClock:
     description: >-
@@ -410,6 +416,18 @@ classes:
       at: {range: Instant, required: true, description: "SRQ-038."}
       actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-038."}
       progressLabel: {range: CodeValue, description: "The status that the owner of that record shows, read from it. SRQ-038, SRQ-122."}
+      progressHistory: {range: HandoffProgress, multivalued: true, inlined_as_list: true, description: "Each change of that status, read from the owner of the record; each one is an act. SRQ-055, SRQ-057."}
+      endedAt: {range: Instant, description: "When the record ended at its owner. SRQ-057."}
+      outcome: {range: CodeValue, description: "The outcome that the owner of the record gives, required with endedAt. SRQ-057."}
+      reporterPassed: {range: boolean, required: true, description: "Whether the handoff passed the reporter record. SRQ-077."}
+      confidentialityOrderId: {range: Uuid, description: "The ConfidentialityOrder of CAS-094 in the case that covers the identity of the reporter. SRQ-077."}
+      disclosureDecisionId: {range: DisclosureDecision, description: "The decision that allowed the disclosure of the reporter. SRQ-073, SRQ-077."}
+
+  HandoffProgress:
+    description: "One change of the status of a handed-off record, as its owner gives it. SRQ-057."
+    attributes:
+      label: {range: CodeValue, required: true, description: "SRQ-057."}
+      at: {range: Instant, required: true, description: "SRQ-055, SRQ-057."}
 
   IssueRetention:
     description: "The retention data of an issue and its requests, by record part, as references. SRQ-076."
@@ -587,6 +605,12 @@ classes:
       closureReason: {range: RequestClosureReason, description: "SRQ-080."}
       channel: {range: Channel, required: true, description: "SRQ-080."}
 
+  WithheldCount:
+    description: "How many requests of a category that is not public the open-data export withholds. SRQ-084."
+    attributes:
+      categoryCode: {range: CodeValue, required: true, description: "SRQ-084."}
+      requests: {range: integer, minimum_value: 0, required: true, description: "SRQ-084."}
+
   StatisticsRecord:
     description: "Published figures for one category, area and period, with their measurement rules. SRQ-064, SRQ-065."
     attributes:
@@ -666,7 +690,8 @@ classes:
       languageRules: {range: ProfileRule, multivalued: true, inlined_as_list: true, description: "When another language may serve a person. SRQ-093."}
       confidentialSourceBases: {range: ProfileCode, multivalued: true, inlined_as_list: true, description: "SRQ-073."}
       retentionRules: {range: PartRetentionRule, multivalued: true, inlined_as_list: true, description: "SRQ-076."}
-      generalizationMethods: {range: ProfileValue, multivalued: true, inlined_as_list: true, description: "SRQ-081."}
+      generalizationMethods: {range: GeneralizationMethod, multivalued: true, inlined_as_list: true, description: "SRQ-081."}
+      closureSubReasons: {range: ClosureSubReason, multivalued: true, inlined_as_list: true, description: "The sub-reasons under a closure reason; core may hold them, since they are no value of a law. SRQ-042, SRQ-044."}
       openDataMappings: {range: OpenDataMapping, multivalued: true, inlined_as_list: true, description: "SRQ-084."}
       queryLimits: {range: QueryLimits, inlined: true, description: "Lower limits than the defaults of core. SRQ-109."}
       rules: {range: ProfileRule, multivalued: true, inlined_as_list: true, description: "The other legal rules of the profile, each with its sources. SRQ-011."}
@@ -676,7 +701,7 @@ classes:
     description: "The number that intake shows for an emergency, with its source. SRQ-024."
     attributes:
       code: {range: CodeValue, required: true, description: "SRQ-024."}
-      number: {required: true, pattern: "^[0-9]{3,6}$", description: "SRQ-024."}
+      number: {required: true, pattern: "^[0-9]{2,6}$", description: "SRQ-024."}
       label: {range: MultilingualText, inlined: true, required: true, description: "SRQ-024."}
       sourceId: {range: CodeValue, required: true, description: "SRQ-011."}
 
@@ -689,13 +714,32 @@ classes:
       sourceIds: {range: CodeValue, multivalued: true, description: "Required outside core. SRQ-011."}
 
   ClaimsRoute:
-    description: "Where and how a person makes a damage claim, which a request never is. SRQ-025."
+    description: >-
+      The legal frame of a claims route: the note that a request is not a claim, the notice period
+      and the event that starts it. The route itself, which office and which form, is a page of
+      each body, which its category declaration names in claimsRouteUrl. SRQ-025.
     attributes:
       code: {range: CodeValue, required: true, description: "SRQ-025."}
-      notice: {range: MultilingualText, inlined: true, required: true, description: "The note that the acknowledgment shows: not a claim, the route and the notice period. SRQ-025."}
+      notice: {range: MultilingualText, inlined: true, required: true, description: "The note that the acknowledgment shows: not a claim, the notice period and what starts it. SRQ-025."}
       noticePeriod: {range: Duration, required: true, description: "SRQ-025."}
-      routeUrl: {range: uri, required: true, description: "SRQ-025."}
+      trigger: {range: CodeValue, required: true, description: "What starts the notice period, such as event. SRQ-025."}
       sourceIds: {range: CodeValue, multivalued: true, required: true, description: "SRQ-011."}
+
+  GeneralizationMethod:
+    description: "A method that generalizes a public location, with the least distance that it keeps from a point given. SRQ-081."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-081."}
+      value: {required: true, pattern: "\\S", description: "SRQ-081."}
+      summary: {range: MultilingualText, inlined: true, description: "SRQ-081."}
+      minDistanceMeters: {range: integer, minimum_value: 1, required: true, description: "A published point lies at least this far from each point given. SRQ-081."}
+      sourceIds: {range: CodeValue, multivalued: true, description: "Required outside core. SRQ-011."}
+
+  ClosureSubReason:
+    description: "A sub-reason under one closure reason, with its label. SRQ-042, SRQ-044."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-042."}
+      reason: {range: RequestClosureReason, required: true, description: "SRQ-042."}
+      label: {range: MultilingualText, inlined: true, required: true, description: "SRQ-043."}
 
   ReferralRule:
     description: "Whether a body must refer a request for a matter outside its competence. SRQ-054."
@@ -742,6 +786,7 @@ classes:
     attributes:
       anonymity: {range: AnonymityRule, required: true, description: "allowed. SRQ-014, SRQ-072."}
       generalizationMethod: {required: true, pattern: "\\S", description: "segment-midpoint-45m. SRQ-014, SRQ-081."}
+      generalizationMinDistanceMeters: {range: integer, minimum_value: 1, required: true, description: "20, the least distance of the method of core. SRQ-014, SRQ-081."}
       publishText: {range: boolean, required: true, description: "false. SRQ-014, SRQ-082."}
       publishMedia: {range: boolean, required: true, description: "false. SRQ-014, SRQ-082."}
       confidentialSourceWhenEnforcement: {range: boolean, required: true, description: "true. SRQ-014, SRQ-073."}
@@ -767,7 +812,7 @@ enums:
     permissible_values: {allowed: {}, contact-required: {}, account-required: {}}
   LocationPrecision:
     description: SRQ-034.
-    permissible_values: {device-gps: {}, map-pin: {}, geocoded-address: {}, asset: {}, described: {}}
+    permissible_values: {device-gps: {}, map-pin: {}, geocoded-address: {}, asset: {}, staff-placed: {}, described: {}}
   ClassificationSource:
     description: SRQ-028.
     permissible_values: {reporter: {}, staff: {}, automated: {}}
@@ -786,7 +831,7 @@ enums:
     permissible_values: {stale: {}, overdue: {}}
   VerificationMethod:
     description: SRQ-044.
-    permissible_values: {inspection: {}, work-order-completion: {}, photo: {}, crew-report: {}}
+    permissible_values: {inspection: {}, work-order-completion: {}, photo: {}, crew-report: {}, handoff-outcome: {}}
   AttemptResult:
     description: SRQ-044, SRQ-045.
     permissible_values: {found: {}, not-found: {}, no-access: {}}

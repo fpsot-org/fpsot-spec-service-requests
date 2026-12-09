@@ -26,7 +26,7 @@ Le code sert de `service_code` Open311 selon SRQ-103, de sorte qu’il reste le 
 [[SRQ-021]]
 *SRQ-021.* Chaque catégorie DOIT avoir une `CategoryDeclaration` de `model/service-requests.yaml`, avec un code, une version et un statut.
 La version suit Semantic Versioning 2.0.0, et le statut DOIT être `draft`, `active` ou `retired`.
-Seule une catégorie `active` PEUT recevoir une nouvelle requête.
+Une catégorie qui n’est pas `active` NE DOIT PAS recevoir de nouvelle requête.
 La déclaration DOIT énoncer, en données, les paramètres de ce tableau.
 
 [cols="1,3",options="header"]
@@ -35,7 +35,7 @@ La déclaration DOIT énoncer, en données, les paramètres de ce tableau.
 |`visibility` |`public`, `private` ou `staff-only`. Une catégorie privée est réservée à l’auteur et au personnel. Une catégorie réservée au personnel ne reçoit que les constats du personnel.
 |`attributes` |Les questions de la catégorie, selon SRQ-022.
 |`emergencyRedirect` |La réception s’arrête et affiche le numéro d’urgence, selon SRQ-024.
-|`damageClaimRelevant` |L’accusé de réception indique qu’une requête n’est pas une réclamation, selon SRQ-025.
+|`damageClaimRelevant`, `claimsRoute` et `claimsRouteUrl` |L’accusé de réception indique qu’une requête n’est pas une réclamation, et donne la voie de réclamation d’un profil et la page de l’organisme, selon SRQ-025.
 |`enforcementCapable` |La question peut mener à une amende ou à une ordonnance contre une personne, selon SRQ-073.
 |`redirectOnly` |La réception indique où s’adresser, selon SRQ-026.
 |`publicationLevel` et `tiedToDwelling` |La précision permise d’un lieu public, selon SRQ-081.
@@ -91,9 +91,13 @@ Le signalement d’une odeur de gaz ou d’un fil tombé ne doit jamais attendre
 [[SRQ-025]]
 *SRQ-025.* Un service NE DOIT PAS présenter ni traiter une requête de service comme une réclamation.
 Dans une catégorie marquée `damageClaimRelevant`, l’accusé de réception DOIT indiquer que la requête n’est pas une réclamation.
-Il DOIT aussi donner la voie de réclamation et le délai d’avis, tirés de la voie de réclamation d’un profil.
+Il DOIT aussi donner, d’après un profil, le délai d’avis et l’événement qui le fait courir.
+Il DOIT renvoyer à la page de l’organisme qui dit où et comment réclamer, que la déclaration nomme dans `claimsRouteUrl`.
+Cette page DOIT se trouver sur un domaine de l’organisme, selon APP-086.
 
-Au Québec, une personne avise le greffier par écrit dans les 15 jours, et en Ontario dans les 10 jours.
+Le profil contient ce que la loi fixe, et chaque organisme tient son propre bureau, son adresse et son formulaire.
+Au Québec, une personne avise le greffier par écrit dans les 15 jours qui suivent l’événement.
+L’Ontario accorde 10 jours.
 L’auteur qui croit qu’un signalement de nid-de-poule est une réclamation peut laisser passer ce délai.
 La page xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques] demande comment rédiger la note.
 

@@ -10,8 +10,8 @@
     "updated_datetime": "2026-11-05T17:00:00Z",
     "expected_datetime": "2026-11-05T15:00:00Z",
     "address": "Rue des Érables",
-    "lat": 45.51234,
-    "long": -73.61234,
+    "lat": 45.51262,
+    "long": -73.61201,
     "extended_attributes": {
       "status_code": "closed",
       "closure_reason": "completed",
@@ -37,6 +37,8 @@
     "updated_datetime": "2026-11-05T17:00:00Z",
     "expected_datetime": "2026-11-05T15:00:00Z",
     "address": "Rue des Érables",
+    "lat": 45.51262,
+    "long": -73.61201,
     "extended_attributes": {
       "status_code": "closed",
       "closure_reason": "completed",

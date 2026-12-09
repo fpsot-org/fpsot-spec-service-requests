@@ -10,8 +10,7 @@
   "data": {
     "issueId": "019e0502-0001-7000-8000-000000000001",
     "contestId": "019e050f-0001-7000-8000-000000000001",
-    "result": "linked-issue",
-    "linkedIssueId": "019e0502-0003-7000-8000-000000000003",
+    "result": "reopened",
     "contestedAt": "2026-12-17T20:00:00Z",
     "actor": {
       "actorId": "resident-compte-0815",

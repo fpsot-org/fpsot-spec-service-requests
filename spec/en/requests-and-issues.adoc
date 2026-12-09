@@ -73,9 +73,9 @@ SRQ-074 keeps the second apart.
 
 [[SRQ-035]]
 *SRQ-035.* Each request MUST belong to exactly one `Issue`, the condition in one place.
-The first request of a condition MUST create its issue.
+The first request of a condition MUST create its issue, and an issue MUST NOT exist without a request.
 The issue MUST hold its id, its public id, its category, its location and its state.
-It MUST hold the received instant of its first request.
+It MUST hold the received instant of its first request, even at a body that referred it here.
 It MUST also hold its history, its owner, its clocks and its closures.
 The state that a request shows MUST derive from the state of its issue.
 
@@ -95,7 +95,7 @@ FixMyStreet shows nearby reports before a person submits, and lets the person su
 == Duplicates and merges
 
 [[SRQ-037]]
-*SRQ-037.* Only a person MAY merge two issues or move a request to another issue.
+*SRQ-037.* A merge of issues or a move of a request MUST be the act of a person.
 A service MAY suggest a merge, and MUST NOT merge on its own, as APP-095 and CAS-104 set.
 A merge MUST be an `IssueMerge`, with the surviving and absorbed issues, the moved requests, the actor and a reason.
 It MUST move each request of the absorbed issue to the surviving issue, and record the move on the request.
@@ -112,6 +112,8 @@ The counts of requests and issues stay separate, under SRQ-064.
 The kinds are `case`, `application`, `booking` and `work-order`.
 A `work-order` MUST name the record of the outside system by its identifier and scheme, under DAT-066.
 The issue MUST show the progress of a handoff as its owner gives it, and MUST NOT set it.
+Each handoff MUST record whether it passed the reporter record, under SRQ-077.
+SRQ-057 sets the life of the issue while a case, an application or a booking runs.
 
 A noise complaint that may lead to a fine becomes a case, under SRQ-002.
 The reporter still follows the issue, whose state then reflects the case.

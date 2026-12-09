@@ -24,7 +24,7 @@ It also sets the open-data export.
 * The channel.
 * The responsible body and the expected date.
 
-A description or a media item MAY join them only under SRQ-082.
+A description or a media item MUST NOT join them except under SRQ-082.
 A request of a `private` or a `staff-only` category MUST NOT appear in any public output.
 
 A whitelist fails safe.
@@ -34,23 +34,40 @@ A new field of the model stays private until a release of this specification add
 
 [[SRQ-081]]
 *SRQ-081.* A public location MUST follow the publication level of the category: `exact`, `segment`, `area` or `none`.
-The `exact` level MUST apply only to a condition of public space away from any home.
-The `segment` and `area` levels MUST use the generalization method that a profile names, or the method of `core`.
-The method of `core` moves the point to the middle of the nearest street segment longer than 45 meters.
 A category flagged `tiedToDwelling`, such as noise near a home, MUST use the level `segment` or a less precise one.
-Unless the level is `exact`, a public location MUST NOT be the point, address or asset that the reporter gave.
+These hold at each level.
+
+* The `exact` level MUST apply only to a condition of public space away from any home.
+* At that level, a public point MUST be the location that staff placed for the issue, such as an asset.
+  Its precision MUST be `asset` or `staff-placed`, and it MUST NOT be a point that a reporter gave.
+* The `segment` and `area` levels MUST use the generalization method of a profile, or the method of `core`.
+* Each method MUST state the least distance that it keeps from each point given.
+  A public point MUST lie at least that far, or the service MUST publish at the next less precise level.
+* The method of `core` moves the point to the middle of the nearest street segment over 45 meters.
+  It keeps at least 20 meters.
+* Unless the level is `exact`, a public location MUST NOT be the point, address or asset that the reporter gave.
+  A public address MUST NOT hold a street number at those levels.
+* All the requests of an issue MUST publish the same location.
 
 The method stays in the profile, since a country may prefer a postal prefix or an area.
 An address of a home in a public output would name the household.
+A point moved by a few centimeters differs from the point given, and still finds the home.
+A reporter often stands in front of a home to report a pothole or a streetlight.
+The point of the phone is then not the place of the asset.
 
 == Moderation
 
 [[SRQ-082]]
-*SRQ-082.* A description or a media item MAY become public only when its category allows it.
-A person MUST also approve it.
-Its moderation state MUST be `pending`, `published`, `redacted` or `hidden`, and starts `pending`.
-Each act of moderation MUST record its state, its instant, its actor and a reason code.
-Moderation MUST keep the original, and MUST remove names, addresses of private persons, plates, faces and accusations.
+*SRQ-082.* A description or a media item MUST NOT become public unless its category allows it.
+A person MUST also approve it, and these hold.
+
+* Its moderation state MUST be `pending`, `published`, `redacted` or `hidden`, and starts `pending`.
+* Each act of moderation MUST record its state, its instant, its actor and a reason code.
+* Moderation MUST keep the original.
+  It MUST remove from a text the names, the addresses of private persons, the vehicle plates and the accusations.
+  It treats faces and plates in a media item under SRQ-083.
+* Each public address of a media item, such as the Open311 `media_url`, MUST point to a public rendition.
+  That rendition MUST belong to a media item of the request or of its issue, in the state `published`.
 
 FixMyStreet keeps the original text and photos, and logs each act of moderation with a reason.
 Vigilo blurs photos until a moderator approves them.
@@ -73,7 +90,8 @@ A public rendition carries no trace of the device or of the place of the reporte
 *SRQ-084.* A body that publishes its requests as open data MUST use the fields of `OpenDataRecord` of `model/service-requests.yaml`.
 The export MUST declare its license, how often it refreshes and the generalization method of its locations.
 It MUST state how it shows a duplicate: one row per request, with the public id of its issue.
-It MUST hold every request of the period, open ones included.
+It MUST hold every request of a public category of the period, open ones included.
+For each category that is not public, it MUST publish only the count of the requests that it withholds.
 A profile MAY map the export to an outside standard, field by field.
 
 The profile `ca-qc` maps the export to the standard "Requêtes citoyennes 311" of Données Québec.
@@ -90,7 +108,7 @@ The example `examples/open-data-export/` holds such a mapping.
 * link:https://www.paris.fr/pages/comment-bien-utiliser-l-application-dansmarue-24151[Comment bien utiliser l'application DansMaRue], Ville de Paris. link:https://web.archive.org/web/20261115143516/https://www.paris.fr/pages/comment-bien-utiliser-l-application-dansmarue-24151[Archived copy]
 * link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/FixMyStreet/App/Controller/Moderate.pm[FixMyStreet, Moderate.pm], mySociety, commit 51f43c2.
 * link:https://raw.githubusercontent.com/jesuisundesdeux/vigilo-backend/bb1a5bf11f55f9ca60198cdacec4aca7b233f821/doc/FONCTIONNEMENT.md[Vigilo, FONCTIONNEMENT.md], commit bb1a5bf.
-* link:https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Requêtes citoyennes 311, standard de données], Données Québec. link:https://web.archive.org/web/20260608121733/https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Archived copy]
+* link:https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Requêtes citoyennes 311, standard de données], Données Québec, read 2026-12-08. link:https://web.archive.org/web/20260608121733/https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Archived copy of 2026-06-08, older than the text read]
 
 == Document history
 

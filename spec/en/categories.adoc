@@ -26,7 +26,7 @@ The code serves as the Open311 `service_code` under SRQ-103, so it stays the sam
 [[SRQ-021]]
 *SRQ-021.* Each category MUST have a `CategoryDeclaration` of `model/service-requests.yaml`, with a code, a version and a status.
 The version follows Semantic Versioning 2.0.0, and the status MUST be `draft`, `active` or `retired`.
-Only an `active` category MAY take a new request.
+A category that is not `active` MUST NOT take a new request.
 The declaration MUST state, as data, the settings of this table.
 
 [cols="1,3",options="header"]
@@ -35,7 +35,7 @@ The declaration MUST state, as data, the settings of this table.
 |`visibility` |`public`, `private` or `staff-only`. A private category is for the reporter and staff. A staff-only category takes findings of staff only.
 |`attributes` |The questions of the category, under SRQ-022.
 |`emergencyRedirect` |Intake stops and shows the emergency number, under SRQ-024.
-|`damageClaimRelevant` |The acknowledgment says that a request is not a claim, under SRQ-025.
+|`damageClaimRelevant`, `claimsRoute` and `claimsRouteUrl` |The acknowledgment says that a request is not a claim, and gives the claims route of a profile and the page of the body, under SRQ-025.
 |`enforcementCapable` |The matter may lead to a fine or an order against a person, under SRQ-073.
 |`redirectOnly` |Intake shows where to go instead, under SRQ-026.
 |`publicationLevel` and `tiedToDwelling` |How precise a public location may be, under SRQ-081.
@@ -91,9 +91,14 @@ A report of a gas smell or a fallen wire must never wait in a queue of potholes.
 [[SRQ-025]]
 *SRQ-025.* A service MUST NOT present or process a service request as a damage claim.
 In a category flagged `damageClaimRelevant`, the acknowledgment MUST say that the request is not a claim.
-It MUST also give the claims route and the notice period, from the claims route of a profile.
+It MUST also give the notice period and the event that starts it, from the claims route of a profile.
+It MUST link to the page of the body that says where and how to claim.
+The declaration names that page in `claimsRouteUrl`.
+That page MUST be on a domain of the body, under APP-086.
 
-In Québec a person gives a written notice to the clerk within 15 days, and in Ontario within 10 days.
+The profile holds what the law sets, and each body holds its own office, address and form.
+In Québec a person gives the clerk a written notice within 15 days of the event.
+Ontario allows 10 days.
 A reporter who believes that a pothole report is a claim may miss that time.
 The page xref:questions-for-counsel.adoc[Questions for counsel] asks how to word the note.
 

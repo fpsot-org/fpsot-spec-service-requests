@@ -9,9 +9,9 @@
 - [Categories](spec/en/categories.adoc): SRQ-020 to SRQ-028.
 - [Requests and issues](spec/en/requests-and-issues.adoc): SRQ-030 to SRQ-039.
 - [States and closures](spec/en/states-and-closures.adoc): SRQ-040 to SRQ-049.
-- [Routing and ownership](spec/en/routing-and-ownership.adoc): SRQ-050 to SRQ-056.
+- [Routing and ownership](spec/en/routing-and-ownership.adoc): SRQ-050 to SRQ-057.
 - [Service levels and statistics](spec/en/service-levels.adoc): SRQ-060 to SRQ-066.
-- [Reporter privacy](spec/en/reporter-privacy.adoc): SRQ-070 to SRQ-076.
+- [Reporter privacy](spec/en/reporter-privacy.adoc): SRQ-070 to SRQ-077.
 - [Public view and open data](spec/en/public-view.adoc): SRQ-080 to SRQ-084.
 - [Notifications and language](spec/en/notifications-and-language.adoc): SRQ-090 to SRQ-095.
 - [Open311 facade](spec/en/open311-facade.adoc): SRQ-100 to SRQ-112.

@@ -31,6 +31,10 @@ Le règlement ontarien compte ce qu’une municipalité devrait raisonnablement 
 Ou seul l’article 88 protège-t-il la personne qui s’est plainte, quand la communication lui nuirait sérieusement?
 Quel libellé le fondement d’un refus devrait-il employer?
 
+. *Personne plaignante comme témoin.* Une affaire sur un règlement municipal peut exiger le témoignage de la personne qui s’est plainte.
+Une ordonnance de confidentialité de l’affaire peut-elle cacher son identité à la personne visée, selon SRQ-077?
+Que doit dire l’organisme à l’auteur avant qu’une transmission communique son identité?
+
 . *Note sur les réclamations.* Dans `ca-qc`, l’accusé de réception peut-il dire qu’un signalement n’est pas une réclamation?
 Peut-il donner le délai d’avis de 15 jours?
 Doit-il aussi nommer les trois ans que l’article 2930 du Code civil garde pour le préjudice corporel?

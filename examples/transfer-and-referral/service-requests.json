@@ -327,7 +327,8 @@
               "actorId": "contremaitre-parcs-0004",
               "role": "staff"
             },
-            "verifiedAt": "2026-11-07T17:50:00Z"
+            "verifiedAt": "2026-11-07T17:50:00Z",
+            "attemptId": "019e0406-0001-7000-8000-000000000001"
           }
         }
       ],
@@ -502,6 +503,18 @@
         "role": "staff"
       },
       "reason": "provincial-road"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "019e0406-0001-7000-8000-000000000001",
+      "issueId": "019e0402-0001-7000-8000-000000000001",
+      "at": "2026-11-07T17:45:00Z",
+      "actor": {
+        "actorId": "contremaitre-parcs-0004",
+        "role": "staff"
+      },
+      "result": "found"
     }
   ],
   "reporters": [

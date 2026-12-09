@@ -9,16 +9,26 @@
 # segment longer than 45 meters; no public text or media; a confidential source in each category
 # that can lead to enforcement; a referral that a body should make; a warning, never a merge, on a
 # possible duplicate; and a query of the facade of at most 90 days and 1000 requests, as in
-# Open311 GeoReport v2.
+# Open311 GeoReport v2. A published point of the method of core lies at least 20 meters from each
+# point given (SRQ-081); this distance is a choice of the specification, not a value of a law.
+# The sub-reasons under not-responsible and no-further-action are no value of a law either, so core
+# holds them (SRQ-044); a jurisdiction profile may add others.
 code: core
 version: 0.1.0
 title: {en: Core profile, fr: Profil de base}
 defaults:
   anonymity: allowed
   generalizationMethod: segment-midpoint-45m
+  generalizationMinDistanceMeters: 20
   publishText: false
   publishMedia: false
   confidentialSourceWhenEnforcement: true
   referralStrength: should
   duplicateAction: warn
   queryLimits: {maxDays: 90, maxResults: 1000}
+closureSubReasons:
+  - {code: private-property, reason: not-responsible, label: {en: "On private property", fr: "Sur un terrain privé"}}
+  - {code: outside-territory, reason: not-responsible, label: {en: "Outside the territory of the body", fr: "Hors du territoire de l’organisme"}}
+  - {code: within-standard, reason: no-further-action, label: {en: "Within the maintenance standard", fr: "Conforme à la norme d’entretien"}}
+  - {code: resolved-before-visit, reason: no-further-action, label: {en: "Resolved before the visit", fr: "Réglé avant la visite"}}
+  - {code: handoff-ended-without-action, reason: no-further-action, label: {en: "The handed-off record ended with no action", fr: "Le dossier transmis s’est terminé sans mesure"}}

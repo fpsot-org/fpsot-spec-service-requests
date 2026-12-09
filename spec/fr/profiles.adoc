@@ -51,7 +51,7 @@ Il NE DOIT PAS en coder une en dur.
 Les valeurs juridiques sont les suivantes.
 
 * Le numéro d’urgence que la réception affiche, et tout numéro abrégé comme le 311.
-* La voie de réclamation, avec son délai d’avis.
+* Le délai d’avis d’une réclamation et ce qui le fait courir, alors que chaque organisme tient sa page de réclamation.
 * L’obligation, ou non, de renvoyer une requête sur une question hors de la compétence de l’organisme.
 * Les langues, la langue de désignation, et le moment où une autre langue peut servir une personne.
 * Les fondements sur lesquels un organisme peut refuser de communiquer l’identité d’une source confidentielle.
@@ -70,7 +70,7 @@ Dans un profil, il n’atteint que les organismes de cette collectivité, et sa 
 [[SRQ-013]]
 *SRQ-013.* Une catégorie NE DOIT PAS devenir `active` tant qu’une valeur dont elle a besoin manque à ses profils.
 Une catégorie marquée `emergencyRedirect` a besoin d’un numéro d’urgence.
-Une catégorie marquée `damageClaimRelevant` a besoin d’une voie de réclamation.
+Une catégorie marquée `damageClaimRelevant` a besoin d’une voie de réclamation, et d’une page de l’organisme pour celle-ci.
 Une cible qui compte en jours ouvrables a besoin d’un calendrier.
 Le service NE DOIT PAS supposer une telle valeur.
 
@@ -85,14 +85,17 @@ Chaque catégorie DOIT nommer `core` parmi ses profils.
 
 * Une personne peut signaler une situation de l’espace public sans donner de nom ni de coordonnées, selon SRQ-072.
 * Près d’une habitation, un lieu publié est le milieu du plus proche tronçon de plus de 45 mètres, selon SRQ-081.
+Il se trouve à au moins 20 mètres de chaque point donné.
+* Les sous-motifs de `not-responsible` et de `no-further-action` sont ceux de `core`, selon SRQ-044.
 * Le texte libre et les médias ne sont pas publics, selon SRQ-082.
 * L’auteur d’un signalement dans une catégorie marquée `enforcementCapable` est une source confidentielle, selon SRQ-073.
 * Un organisme DEVRAIT renvoyer une requête sur une question hors de sa compétence, selon SRQ-054.
-* Un doublon possible déclenche un avertissement, et rien ne joint deux problèmes signalés de lui-même, selon SRQ-037.
+* Un doublon possible déclenche un avertissement, et rien ne fusionne deux problèmes signalés de lui-même, selon SRQ-037.
 * Une interrogation de la façade couvre au plus 90 jours et 1 000 requêtes, selon SRQ-109.
 
 Le profil `core` ne contient aucune source, aucun numéro d’urgence, aucune voie de réclamation et aucune règle de conservation.
 Ces valeurs par défaut énoncent la pratique de la {abbr-fpsot}, pas une loi.
+La distance de 20 mètres et les sous-motifs sont des choix de cette spécification.
 La règle des 45 mètres vient des données ouvertes de Montréal.
 Montréal déplace chaque point au milieu d’un tel tronçon.
 

@@ -48,7 +48,7 @@ The rules of this specification then stay the same.
 The legal values are these.
 
 * The emergency number that intake shows, and any short code such as 311.
-* The claims route, with its notice period.
+* The notice period of a claim and its trigger, while each body holds its own claims page.
 * Whether a body must refer a request for a matter outside its competence.
 * The languages, the language of designation, and when another language may serve a person.
 * The bases on which a body may refuse to disclose a confidential source.
@@ -57,7 +57,7 @@ The legal values are these.
 * The calendars on which a target counts, by reference to a profile of the applications specification.
 
 A profile MUST point to each calendar by reference, under CAS-012, and MUST NOT copy its holidays.
-A profile MUST NOT relax a MUST of the core rules.
+A profile MUST NOT relax what the core rules require.
 
 A wrong emergency number in code would reach every body that runs the code.
 In a profile, it reaches only the bodies of that jurisdiction, and its source shows where it comes from.
@@ -67,7 +67,7 @@ In a profile, it reaches only the bodies of that jurisdiction, and its source sh
 [[SRQ-013]]
 *SRQ-013.* A category MUST NOT become `active` while a value that it needs is missing from its profiles.
 A category flagged `emergencyRedirect` needs an emergency number.
-A category flagged `damageClaimRelevant` needs a claims route.
+A category flagged `damageClaimRelevant` needs a claims route, and a page of the body for it.
 A target that counts in working days needs a calendar.
 The service MUST NOT assume such a value.
 
@@ -82,6 +82,8 @@ Each category MUST name `core` among its profiles.
 
 * A person may report a condition of public space without giving a name or a contact, under SRQ-072.
 * A published location near a home sits in the middle of the nearest street segment over 45 meters, under SRQ-081.
+It lies at least 20 meters from each point given.
+* The sub-reasons under `not-responsible` and `no-further-action` are those of `core`, under SRQ-044.
 * Free text and media are not public, under SRQ-082.
 * A reporter in a category flagged `enforcementCapable` is a confidential source, under SRQ-073.
 * A body SHOULD refer a request for a matter outside its competence, under SRQ-054.
@@ -90,6 +92,7 @@ Each category MUST name `core` among its profiles.
 
 The `core` profile holds no source, no emergency number, no claims route and no retention rule.
 These defaults state the practice of {abbr-fpsot}, not a law.
+The distance of 20 meters and the sub-reasons are choices of this specification.
 The rule of 45 meters comes from the open data of Montréal.
 Montréal moves each point to the middle of such a segment.
 

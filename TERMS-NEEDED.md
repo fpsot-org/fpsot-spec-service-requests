@@ -4,7 +4,7 @@ Entries in the format of `termbase/terms.yaml` of fpsot-spec-writing, for a pull
 The pages of this specification write these terms in plain text for now, and will use the term attributes once the term base has them.
 French forms marked "to confirm" have no record that the writer could check in the Grand dictionnaire terminologique (GDT) of the Office québécois de la langue française or in TERMIUM Plus.
 French forms that come from a French text that the research read say so in their source.
-The term base already holds *case*, *case owner*, *stalled case*, *suspension*, *clock*, *reference number*, *status projection*, *acknowledgment*, *service standard*, *deploying body*, *conformance class*, *jurisdiction profile*, *legal hold*, *retention class*, *redaction*, *booking* and *case link*, which these pages reuse.
+The term base already holds *case*, *case owner*, *stalled case*, *suspension*, *clock*, *reference number*, *status projection*, *acknowledgment*, *service standard*, *deploying body*, *conformance class*, *jurisdiction profile*, *legal hold*, *retention class*, *redaction*, *booking*, *case link* and *confidentiality order*, which these pages reuse.
 
 ## Decisions for the lead (provisional French forms)
 
@@ -22,6 +22,9 @@ The term base already holds *case*, *case owner*, *stalled case*, *suspension*, 
 12. **Class names.** The model names its closure reasons `RequestClosureReason`, its owner change `IssueOwnerChange` and its actor `SrqActor`, since the imported case and applications models already hold `ClosureReason`, `OwnerChange` and `ActingParty`. `ActingParty` needs the party whose file it is, and an anonymous request has none.
 13. **Concept scheme dates.** The Turtle sources of the four schemes carry `dct:modified` 2026-12-09 and `dct:publisher` <https://fpsot.org/>, which VOC-035 and VOC-053 ask for; the release should set the date of the tag. The closure reasons, the sources and the publication levels are closed lists, since the rules name each code; the seed scheme is open (VOC-037).
 14. **Ontario.** The comparison data puts Ontario in `jurisdictions/ca/on.yaml`, a subdivision file, as the benchmark that the plan asked for. Ontario has no profile.
+15. **merge → « fusion »**, verb « fusionner », for the merge of two issues (SRQ-037). The case specification says « jonction » for the joinder of cases, which is another act, so the French pages use « fusion » throughout. To confirm.
+16. **closure sub-reason → « sous-motif de fermeture »**, the refinement of a closure reason from a list of a profile (SRQ-042, SRQ-044). To confirm.
+17. **least distance → « distance minimale »**, the distance that a generalization method keeps between a published point and each point given (SRQ-081). To confirm.
 
 ```yaml
   - id: service-request
@@ -59,6 +62,16 @@ The term base already holds *case*, *case owner*, *stalled case*, *suspension*, 
     en: {full: "closure reason", definition: "One code of a closed list that says why an issue closed, such as completed, duplicate or unable to locate."}
     fr: {full: "motif de fermeture", definition: "Code d’une liste fermée qui dit pourquoi un problème signalé a été fermé, comme travaux faits, doublon ou introuvable."}
     source: {name: "FPSOT service requests specification, SRQ-042, after the closure reasons of CAS-034; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-service-requests", checked: "2026-12-09"}
+  - id: merge
+    kind: term
+    en: {full: "merge", definition: "The act of a person who moves every request of an issue to another issue of the same condition, and closes the first as a duplicate without deleting anything."}
+    fr: {full: "fusion", definition: "Acte d’une personne qui déplace chaque requête d’un problème signalé vers un autre problème signalé de la même situation, et ferme le premier comme doublon sans rien supprimer."}
+    source: {name: "FPSOT service requests specification, SRQ-037; French form to confirm, see decision 15", url: "https://github.com/fpsot-org/fpsot-spec-service-requests", checked: "2026-12-09"}
+  - id: closure-sub-reason
+    kind: term
+    en: {full: "closure sub-reason", definition: "A code from a list of a profile that refines a closure reason, such as private property under not responsible."}
+    fr: {full: "sous-motif de fermeture", definition: "Code d’une liste d’un profil qui précise un motif de fermeture, comme un terrain privé sous non responsable."}
+    source: {name: "FPSOT service requests specification, SRQ-042 and SRQ-044; French form to confirm, see decision 16", url: "https://github.com/fpsot-org/fpsot-spec-service-requests", checked: "2026-12-09"}
   - id: visit-attempt
     kind: term
     en: {full: "visit attempt", definition: "One visit or inspection of a reported condition, with its result: found, not found or no access."}
@@ -66,8 +79,8 @@ The term base already holds *case*, *case owner*, *stalled case*, *suspension*, 
     source: {name: "FPSOT service requests specification, SRQ-045; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-service-requests", checked: "2026-12-09"}
   - id: closure-contest
     kind: term
-    en: {full: "closure contest", definition: "The objection of a reporter to a closure as completed, which reopens the issue or opens a linked one."}
-    fr: {full: "contestation de la fermeture", definition: "Objection d’un auteur à une fermeture pour travaux faits, qui rouvre le problème signalé ou en ouvre un autre lié."}
+    en: {full: "closure contest", definition: "The objection of a reporter to a closure as completed, which reopens the issue, or opens a linked issue for another condition."}
+    fr: {full: "contestation de la fermeture", definition: "Objection d’un auteur à une fermeture pour travaux faits, qui rouvre le problème signalé, ou en ouvre un autre lié pour une autre situation."}
     source: {name: "FPSOT service requests specification, SRQ-048; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-service-requests", checked: "2026-12-09"}
   - id: routing-rule
     kind: term
@@ -119,6 +132,11 @@ The term base already holds *case*, *case owner*, *stalled case*, *suspension*, 
     en: {full: "publication level", definition: "How precise the public location of a request of a category may be: exact, street segment, area or none."}
     fr: {full: "niveau de publication", definition: "Précision permise du lieu public d’une requête d’une catégorie : exact, tronçon de rue, secteur ou aucun."}
     source: {name: "FPSOT service requests specification, SRQ-081; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-service-requests", checked: "2026-12-09"}
+  - id: least-distance
+    kind: term
+    en: {full: "least distance", definition: "The distance that a generalization method keeps, at a minimum, between a published point and each point that a reporter gave."}
+    fr: {full: "distance minimale", definition: "Distance qu’une méthode de généralisation garde au moins entre un point publié et chaque point qu’un auteur a donné."}
+    source: {name: "FPSOT service requests specification, SRQ-081; French form to confirm, see decision 17", url: "https://github.com/fpsot-org/fpsot-spec-service-requests", checked: "2026-12-09"}
   - id: whitelist
     kind: term
     en: {full: "whitelist", definition: "The list of the only fields that a public page, the Open311 facade and open data may hold."}
@@ -131,8 +149,8 @@ The term base already holds *case*, *case owner*, *stalled case*, *suspension*, 
     source: {name: "FPSOT service requests specification, SRQ-024, after Telecom Decision CRTC 2004-71; French form to confirm, see decision 9", url: "https://github.com/fpsot-org/fpsot-spec-service-requests", checked: "2026-12-09"}
   - id: claims-route
     kind: term
-    en: {full: "claims route", definition: "Where and how a person claims damages from a public body, with the notice period, which a service request never replaces."}
-    fr: {full: "voie de réclamation", definition: "Où et comment une personne réclame des dommages à un organisme public, avec le délai d’avis, qu’une requête de service ne remplace jamais."}
+    en: {full: "claims route", definition: "Where and how a person claims damages from a public body, with the notice period and the event that starts it, which a service request never replaces."}
+    fr: {full: "voie de réclamation", definition: "Où et comment une personne réclame des dommages à un organisme public, avec le délai d’avis et l’événement qui le fait courir, qu’une requête de service ne remplace jamais."}
     source: {name: "FPSOT service requests specification, SRQ-025, after article 585 of the Loi sur les cités et villes; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-service-requests", checked: "2026-12-09"}
   - id: open311-facade
     kind: term

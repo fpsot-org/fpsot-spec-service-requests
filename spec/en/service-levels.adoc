@@ -15,13 +15,15 @@ It also sets the expected date that a reporter sees, and figures that keep every
 [[SRQ-060]]
 *SRQ-060.* A category SHOULD declare its service targets, each as a `ServiceTarget` that follows CAS-024.
 Each target MUST name its start and stop events, its period and the share of issues that should meet it.
-The start event is `first-request-received`, the default, or `triaged`.
-The stop event is `closed-completed`, the default, `first-inspection` or `closed`.
+The start event MUST be `first-request-received`, the receipt of the first request of the issue.
+The stop event MUST be `closed-completed`, the default, `first-inspection` or `handed-off` under SRQ-057.
 A target that counts in working days MUST name a calendar of a profile, by reference under APP-055.
 An acknowledgment MUST NOT stop a target of the work.
 
 A category MAY declare a target for the first inspection beside a target for the repair.
 It then says so, and publishes both.
+A start at triage would let a body leave an issue in `submitted`, and start the clock later.
+A stop at any closure would count a duplicate or a closure with no action as work done.
 Buckinghamshire attends an emergency defect of a road within two hours, and repairs others within five or 28 working days.
 
 == The clock of an issue
@@ -31,7 +33,7 @@ Buckinghamshire attends an emergency defect of a road within two hours, and repa
 The clock MUST start at the instant of its start event.
 It MUST record its changes as a clock state under APP-054.
 A transfer, a change of category or a reopening MUST NOT start the clock again or move its start.
-The clock MUST stop at the instant of its stop event.
+The clock MUST stop at the instant of its stop event, and its `metAt` MUST be that instant.
 
 The clock that matters to a reporter runs from the first report to the closure.
 A unit MAY keep its own clock for its share, under SRQ-053.
@@ -40,11 +42,15 @@ A unit MAY keep its own clock for its share, under SRQ-053.
 
 [[SRQ-062]]
 *SRQ-062.* A body MAY declare an `Operation`, such as a snowstorm, with its categories, its area and its period.
-A clock MAY stop for an operation only as a `TargetSuspension`, with a reason code, the operation and its actor.
-The suspension MUST name the notices sent to the reporters and followers of the issue.
-A clock MUST NOT run during a suspension on record.
-Its due date MUST move by the suspended time, as CAS-064 sets.
-A service MUST NOT leave an issue out of a target without a suspension on record.
+A clock MUST NOT stop for an operation except as a `TargetSuspension`, and these hold.
+
+* The suspension MUST give a reason code, the operation and its actor.
+* It MUST lie within the period of its operation.
+* Its issue MUST be of a category of the operation and, when the operation names an area, inside it.
+* It MUST name the notices sent to the reporters and followers of the issue.
+* A clock MUST NOT run during a suspension on record.
+  Its due date MUST move by the suspended time, as CAS-064 sets.
+* A service MUST NOT leave an issue out of a target without a suspension on record.
 
 Toronto excludes declared major snowstorms from its dashboard.
 The research found its exclusions in a published note, and that the dashboard could not yet remove them.
@@ -71,11 +77,12 @@ Chicago mixed goals and past medians under one label.
 * The closures, by closure reason.
 * The count of open issues at the end of the period, and the age of the oldest.
 * The time from the first request to the first act of staff.
-* The share of issues within each target.
+* The share of issues within each target, where a closure that a contest reopened counts as not met.
 * The count of reopened issues.
 
 [[SRQ-065]]
 *SRQ-065.* Published figures MUST count every issue that is still open, and MUST state their measurement rules.
+For a category that is not `public`, they MUST hold counts only, never a row per request, under SRQ-080.
 The rules name the population, the start and stop events and each exclusion.
 A figure on a contact center, such as the time to answer, MUST NOT stand for the work done.
 

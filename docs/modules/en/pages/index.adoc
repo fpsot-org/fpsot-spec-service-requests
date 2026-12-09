@@ -11,7 +11,9 @@ The files in `examples/` follow eight synthetic requests through every step.
 
 Find the profile whose law applies to your categories, such as `ca-qc` or `ca-federal`, under SRQ-010.
 Cite a source for each value, under SRQ-011.
-Keep the emergency number, the claims route, the languages and the retention in the profile, never in code, under SRQ-012.
+Keep the emergency number, the claim notice period, the languages and the retention in the profile, under SRQ-012.
+Never put them in code.
+Publish your own claims page on your domain, and name it in each category that needs it, under SRQ-025.
 
 == Publish your categories
 
@@ -42,7 +44,8 @@ Flag an issue that nothing moves, under SRQ-055.
 == Close with proof
 
 Close each issue with one reason of the closed list, under SRQ-042.
-Record how you verified a completed repair, and who verified it, under SRQ-044.
+Record the proof behind each closure, under SRQ-044.
+For a completed repair, record how you verified it and who verified it.
 Record each visit that found nothing, before you close as `unable-to-locate`, under SRQ-045.
 Let a reporter contest a closure, under SRQ-048.
 
@@ -50,6 +53,7 @@ Let a reporter contest a closure, under SRQ-048.
 
 Keep the identity and contact of each reporter apart from the request, under SRQ-070.
 Treat the reporter in a category that can lead to a fine as a confidential source, under SRQ-073.
+Hand such a complaint to a case without its reporter, under SRQ-077.
 Publish only the whitelist of SRQ-080, with locations generalized under SRQ-081.
 
 == Serve Open311

@@ -23,7 +23,7 @@ Une recherche sur des renseignements personnels DOIT employer `POST`, selon API-
 Les données de chaque type DOIVENT suivre son schéma JSON dans `registry/events/`, selon API-103.
 Le `subject` de chaque événement DOIT être l’identifiant du problème signalé.
 Il DOIT être l’identifiant de l’opération pour `operation.changed`, et de la réorientation pour `intake.redirected`.
-Les données NE DOIVENT contenir que des identifiants, des codes et des instants.
+Les données DOIVENT contenir seulement des identifiants, des codes et des instants.
 
 Les données DOIVENT nommer leur acteur par un identifiant opaque et un rôle, selon OBS-092.
 Elles NE DOIVENT PAS contenir un numéro de référence, un nom, des coordonnées, une adresse, un point ou une description.

@@ -10,8 +10,8 @@
     "requested_datetime": "2026-11-10T01:12:00Z",
     "updated_datetime": "2026-11-11T15:00:00Z",
     "expected_datetime": "2026-11-13T15:00:00Z",
-    "lat": 45.50817,
-    "long": -73.55402,
+    "lat": 45.50829,
+    "long": -73.55391,
     "extended_attributes": {
       "status_code": "scheduled",
       "issue_id": "020001f5-5a1e-41f5-9002-0000000009c5",

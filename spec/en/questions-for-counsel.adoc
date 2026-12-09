@@ -31,6 +31,10 @@ The Ontario regulation counts what a municipality ought reasonably to know, in s
 Or does only article 88 protect the person who complained, when disclosure would seriously harm them?
 What wording should the basis of a refusal use?
 
+. *Complainant as witness.* A by-law case may need the person who complained as a witness.
+Can a confidentiality order of the case keep their identity from the person reported, under SRQ-077?
+What must the body tell the reporter before a handoff passes their identity?
+
 . *Note on claims.* In `ca-qc`, may the acknowledgment say that a report is not a claim?
 May it give the 15 days of notice?
 Must it also name the three years that article 2930 of the Civil Code keeps for bodily injury?

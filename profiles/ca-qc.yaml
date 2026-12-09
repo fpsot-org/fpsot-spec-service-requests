@@ -7,8 +7,10 @@
 # copy is older than the text read, a comment on the source says so: such a copy is not a proof of
 # that text. Not legal advice.
 # A service request is not a claim. A person who claims damages from a city or a town gives a
-# written notice to the clerk within 15 days (Cities and Towns Act, article 585), and from a
-# municipality under the Municipal Code within 15 days too (article 1112.1). For bodily injury, the
+# written notice to the clerk within 15 days of the event (Cities and Towns Act, article 585), and
+# from a municipality under the Municipal Code within 15 days too (article 1112.1). The profile
+# holds the period and what starts it; the route itself, which office and which form, is a page of
+# each body, which its category declaration names on a domain of the body (SRQ-025, APP-086). For bodily injury, the
 # three-year prescription of the Civil Code still applies (article 2930). Neither code makes a
 # municipality liable for damage to tires or suspension caused by the state of the road (articles
 # 604.1 and 1127.2). How the acknowledgment should word the note is a question for counsel.
@@ -74,6 +76,7 @@ sources:
     date: "2004-11-05"
     verification: read
   # A data standard, not a law: the profile names it so that the open-data export can map to it.
+  # The archived copy dates from 2026-06-08, older than the text read; no later copy exists.
   - id: donnees-quebec-311
     title: "Requêtes citoyennes 311, standard de données, Données Québec"
     url: "https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/"
@@ -97,17 +100,17 @@ shortCodes:
 claimsRoutes:
   - code: claim-cities-towns
     notice:
-      en: "This report is not a claim. To claim damages from the city, send a written notice to the clerk within 15 days."
-      fr: "Ce signalement n’est pas une réclamation. Pour réclamer des dommages à la ville, envoyez un avis écrit au greffier dans les 15 jours."
+      en: "This report is not a claim. To claim damages from the city, send a written notice to the clerk within 15 days of the event."
+      fr: "Ce signalement n’est pas une réclamation. Pour réclamer des dommages à la ville, envoyez un avis écrit au greffier dans les 15 jours qui suivent l’événement."
     noticePeriod: P15D
-    routeUrl: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19"
+    trigger: event
     sourceIds: [cities-towns-act, civil-code]
   - code: claim-municipal-code
     notice:
-      en: "This report is not a claim. To claim damages from the municipality, send a written notice to the clerk-treasurer within 15 days."
-      fr: "Ce signalement n’est pas une réclamation. Pour réclamer des dommages à la municipalité, envoyez un avis écrit au greffier-trésorier dans les 15 jours."
+      en: "This report is not a claim. To claim damages from the municipality, send a written notice to the clerk-treasurer within 15 days of the event."
+      fr: "Ce signalement n’est pas une réclamation. Pour réclamer des dommages à la municipalité, envoyez un avis écrit au greffier-trésorier dans les 15 jours qui suivent l’événement."
     noticePeriod: P15D
-    routeUrl: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-27.1"
+    trigger: event
     sourceIds: [municipal-code, civil-code]
 languages:
   - {language: fr, designation: true, sourceId: charter-french-language}
@@ -133,6 +136,7 @@ retentionRules:
 generalizationMethods:
   - code: segment-midpoint-45m
     value: "Middle of the nearest street segment longer than 45 meters"
+    minDistanceMeters: 20
     summary: {en: "The method of the open data of Montréal.", fr: "La méthode des données ouvertes de Montréal."}
     sourceIds: [montreal-311-open-data]
 openDataMappings:

@@ -335,7 +335,7 @@
             45.50112
           ]
         },
-        "precision": "device-gps"
+        "precision": "staff-placed"
       },
       "firstReceivedAt": "2026-11-04T15:00:00Z",
       "state": "closed",
@@ -897,6 +897,12 @@
       "reopened": 0,
       "measurementRules": "https://services.saint-exemple.example.org/donnees/regles-de-mesure",
       "excludesOpen": false
+    }
+  ],
+  "withheldCounts": [
+    {
+      "categoryCode": "noise",
+      "requests": 1
     }
   ]
 }

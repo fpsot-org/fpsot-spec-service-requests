@@ -17,25 +17,33 @@ It runs three kinds of checks, and reports every failure with the rule it breaks
   their types, and the Open311 fixtures against the schemas of the OpenAPI description, with a
   small reader of the keywords that they use. The concept schemes in vocabularies/ must hold the
   same codes as the enumerations of the model.
-- Integrity: no file names MD5 or SHA-1; links and telephone numbers in the examples are synthetic;
-  no file stores a device id.
+- Integrity: no file names MD5 or SHA-1; links and telephone numbers in the examples are synthetic,
+  apart from the texts of law that the profiles cite; no file stores a device id.
 - Structural checks of the rules: the core profile holds no value of a law, and every other
   profile cites its sources; categories take every legal value from their profiles; an emergency
   or a redirect category creates no request; requests have a public id apart from their reference;
-  issues move only along the moves of SRQ-041, have one owner while open, carry the stale and
-  overdue flags when they apply, close with one reason of the closed list and with the proof that
-  the reason needs (a verification for completed, a visit for unable-to-locate, a merge for
-  duplicate, a referral for referred-externally), and notify each reporter and follower of each
-  closure; a merge keeps every request and moves each one with a record; a transfer never starts a
-  clock again; a referral closes its issue at once; suspensions name an operation and their
-  notices, and the due date counts the suspended time; the expected date says what it is; open
-  data and the facade hold only the whitelist, with locations generalized by category, and never
-  hold a private category, reporter data or a reference; the facade maps each state to open or
-  closed and gives the closure reason in status_notes; statistics count every open issue; events
-  name their actor and hold no personal value; the English and French features match.
+  each issue has a request, whose receipt opens it; issues move only along the moves of SRQ-041,
+  have one owner from their opening, carry the stale and overdue flags when they apply, judged on a
+  last act derived from the records, close with one reason of the closed list and with the proof
+  that the reason needs (SRQ-044), and notify each reporter and follower of each closure; a
+  completed closure is verified and closed by staff, and never follows a visit or a work order that
+  found nothing; a merge keeps every request and moves each one with a record; a transfer never
+  starts a clock again; every clock starts at the first request and is met at its stop event; a
+  referral closes its issue at once; a handed-off issue stays in progress and closes when its record
+  ends, and passes no confidential source; a contest reopens its issue, or links an issue that the
+  contester reported; suspensions lie within their operation and name their notices, and the due
+  date counts the suspended time; the expected date says what it is; open data and the facade hold
+  only the whitelist, with one location per issue, generalized by category to the least distance
+  of its method, and never hold a private category, reporter data, a street number or a reference;
+  a media address is a moderated rendition; the facade maps each state to open or closed, gives the
+  closure reason in status_notes, takes no key from a query and accepts jurisdiction_id on every
+  read; statistics count every open issue, and the open data counts what it withholds; a claims
+  page is on the domain of the body; events name their actor and hold no personal value; the
+  English and French features match.
 """
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -53,8 +61,9 @@ UUID4 = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-
 WEAK_DIGEST = re.compile(r"(?i)(md5|sha-?1)(?![0-9])")
 DEVICE = re.compile(r'"(device_id|deviceId|account_id|accountId)"\s*:')
 SYNTHETIC_HOST = re.compile(r"(^|\.)(example\.(org|com|net)|[a-z0-9-]+\.example)$")
-# Hosts that the fixtures may name: texts of law that profiles cite, and the Open311 namespace.
-LAW_HOST = re.compile(r"^(laws-lois\.justice\.gc\.ca|www\.legisquebec\.gouv\.qc\.ca|wiki\.open311\.org)$")
+# The namespace of Open311, which the discovery document names. The hosts of the texts of law that the
+# fixtures may name come from the sources of the profiles, never from this script (SRQ-012).
+OPEN311_HOST = "wiki.open311.org"
 
 # Moves between issue states (SRQ-041). None is the opening of an issue.
 MOVES = {None: {"submitted"},
@@ -68,10 +77,14 @@ MOVES = {None: {"submitted"},
 # What a reporter sees (SRQ-049).
 LABELS = {"submitted": "received", "triaged": "received", "assigned": "in-progress", "in-progress": "in-progress",
           "scheduled": "scheduled", "on-hold": "on-hold", "closed": "closed"}
-START_EVENTS = {"first-request-received", "triaged"}
-STOP_EVENTS = {"closed-completed", "first-inspection", "closed"}
+START_EVENTS = {"first-request-received"}
+STOP_EVENTS = {"closed-completed", "first-inspection", "handed-off"}
 LEVELS = ["exact", "segment", "area", "none"]
-NOTE_FREE = {"completed", "entered-in-error"}
+NOTE_FREE = {"completed"}
+# Channels where an agent keys in the request for a caller (SRQ-039).
+ASSISTED = {"assisted-digital", "counter", "telephone", "paper"}
+# Handoffs whose record continues the work of the issue (SRQ-057).
+CONTINUING = {"case", "application", "booking"}
 # The fields that never appear in a public output (SRQ-080, SRQ-105, SRQ-106).
 FORBIDDEN_OPEN311 = {"email", "phone", "first_name", "last_name", "device_id", "account_id", "address_id", "zipcode",
                      "token"}
@@ -79,7 +92,8 @@ FORBIDDEN_OPEN311 = {"email", "phone", "first_name", "last_name", "device_id", "
 LAW_KEYS = ("sources", "jurisdiction", "calendars", "emergencyContacts", "shortCodes", "claimsRoutes", "referralRules",
             "languages", "languageRules", "confidentialSourceBases", "retentionRules", "generalizationMethods",
             "openDataMappings", "queryLimits", "rules")
-CORE_DEFAULTS = {"anonymity": "allowed", "generalizationMethod": "segment-midpoint-45m", "publishText": False,
+CORE_DEFAULTS = {"anonymity": "allowed", "generalizationMethod": "segment-midpoint-45m", "generalizationMinDistanceMeters": 20,
+                 "publishText": False,
                  "publishMedia": False, "confidentialSourceWhenEnforcement": True, "referralStrength": "should",
                  "duplicateAction": "warn", "queryLimits": {"maxDays": 90, "maxResults": 1000}}
 
@@ -108,6 +122,13 @@ def duration(iso):
         return None
     w, d, h, mi, s = (int(g or 0) for g in m.groups())
     return timedelta(weeks=w, days=d, hours=h, minutes=mi, seconds=s)
+
+
+def distance_m(a, b):
+    """The distance in meters between two points [longitude, latitude], on a sphere."""
+    lon1, lat1, lon2, lat2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 2 * 6371008.8 * math.asin(math.sqrt(h))
 
 
 def reference_ok(ref):
@@ -416,6 +437,14 @@ def check_categories(c):
                 routes = {r.get("code") for r in c.items(cat, "claimsRoutes")}
                 if cat.get("claimsRoute") not in routes:
                     fail(w, "is active and flagged damageClaimRelevant, but names no claims route of its profiles", "SRQ-013, SRQ-025")
+                # The route is a page of the body, on its own domain; the examples publish the scheme of
+                # each body on that domain (SRQ-020), so its host is the domain of the body.
+                url = cat.get("claimsRouteUrl")
+                body = urllib.parse.urlparse(cat.get("scheme", "")).hostname
+                if not url:
+                    fail(w, "is active and flagged damageClaimRelevant, but names no page of the body for its claims route", "SRQ-013, SRQ-025")
+                elif urllib.parse.urlparse(url).hostname != body:
+                    fail(w, f"gives a claims route on {urllib.parse.urlparse(url).hostname}, which is not a domain of the body", "SRQ-025, APP-086")
             for t in cat.get("targets") or []:
                 if t.get("calendar") and t["calendar"] not in {k.get("code") for k in c.items(cat, "calendars")}:
                     fail(w, f"target {t.get('code')} counts on the calendar {t['calendar']}, which no profile holds", "SRQ-013, SRQ-060")
@@ -507,12 +536,26 @@ def check_issue(c, i):
         fail(w, "its state is not the last state of its history", "SRQ-041")
     if any(instant(b["at"]) < instant(a["at"]) for a, b in zip(hist, hist[1:])):
         fail(w, "its history is not in order", "SRQ-041")
-    # One owner at all times while open (SRQ-052).
+    # One owner at all times while open (SRQ-052): from the opening, with no gap, and the last entry.
+    owners = i.get("ownerHistory") or []
     if i.get("state") != "closed" and not i.get("owner"):
         fail(w, "is open and has no owner", "SRQ-052")
+    if owners and hist and instant(owners[0]["at"]) > instant(hist[0]["at"]):
+        fail(w, f"has no owner from {hist[0]['at']} to {owners[0]['at']}", "SRQ-052")
+    if any(instant(b["at"]) < instant(a["at"]) for a, b in zip(owners, owners[1:])):
+        fail(w, "its owner history is not in order", "SRQ-052")
+    if i.get("state") != "closed" and owners and i.get("owner") != owners[-1].get("owner"):
+        fail(w, "its owner is not the last entry of its owner history", "SRQ-052")
+    # Each issue has a request, and the first of them opens it (SRQ-035).
     reqs = c.requests_of(i["id"])
-    if reqs and instant(i["firstReceivedAt"]) > min(instant(r["receivedAt"]) for r in reqs):
-        fail(w, "its first received instant comes after the receipt of one of its requests", "SRQ-035")
+    current = [r for r in c.reqs.values() if r.get("issueId") == i["id"]]
+    if not reqs:
+        fail(w, "has no request", "SRQ-035")
+    else:
+        first = min(instant(r["receivedAt"]) for r in reqs)
+        referred_in = any(r.get("source") == "partner-body" for r in reqs)
+        if instant(i["firstReceivedAt"]) > first or (not referred_in and instant(i["firstReceivedAt"]) != first):
+            fail(w, "its first received instant is not the receipt of its first request", "SRQ-035")
     # Closures (SRQ-042 to SRQ-047).
     closures = i.get("closures") or []
     closing = [h for h in hist if h.get("state") == "closed"]
@@ -528,22 +571,62 @@ def check_issue(c, i):
             fail(cw, "comes before the first request of the issue", "SRQ-042")
         if reason not in NOTE_FREE and not cl.get("publicNote"):
             fail(cw, f"closes as {reason} with no public note for the reporters", "SRQ-043")
+        before = [a for a in c.attempts.values() if a.get("issueId") == i["id"] and instant(a["at"]) <= instant(cl["at"])]
+        move = next((h for h in hist if h.get("state") == "closed" and h.get("at") == cl.get("at")), {})
         if reason == "completed":
             v = cl.get("verification")
             if not v:
                 fail(cw, "closes as completed with no verification record", "SRQ-044")
             else:
-                need = {"inspection": "attemptId", "work-order-completion": "workOrder", "photo": "mediaId"}.get(v.get("method"))
+                if (v.get("verifiedBy") or {}).get("role") != "staff":
+                    fail(cw, "is verified by an actor who is not a person of the staff", "SRQ-044")
+                method = v.get("method")
+                need = {"inspection": "attemptId", "work-order-completion": "workOrder", "photo": "mediaId",
+                        "handoff-outcome": "handoffRecordId"}.get(method)
                 if need and not v.get(need):
-                    fail(cw, f"verifies by {v.get('method')} and names no {need}", "SRQ-044")
+                    fail(cw, f"verifies by {method} and names no {need}", "SRQ-044")
+                if method == "crew-report" and not (v.get("attemptId") or v.get("workOrder")):
+                    fail(cw, "verifies by crew-report and names no visit and no work order", "SRQ-044")
+                if v.get("workOrder"):
+                    if not v.get("workOrderOutcome") or not v.get("workOrderResult"):
+                        fail(cw, "names a work order with no outcome of the outside system", "SRQ-044")
+                    elif v["workOrderResult"] != "found":
+                        fail(cw, f"rests on a work order whose outcome means {v['workOrderResult']}", "SRQ-044")
                 a = c.attempts.get(v.get("attemptId"))
-                if v.get("attemptId") and (a is None or a.get("result") != "found"):
+                if v.get("attemptId") and (a is None or a.get("issueId") != i["id"] or a.get("result") != "found"):
                     fail(cw, "closes as completed on a visit that found nothing or had no access", "SRQ-044")
                 if v.get("mediaId") and v["mediaId"] not in c.media:
                     fail(cw, "names a photo that the example does not hold", "SRQ-044")
-            last = [a for a in c.attempts.values() if a.get("issueId") == i["id"] and instant(a["at"]) <= instant(cl["at"])]
-            if last and max(last, key=lambda a: a["at"]).get("result") != "found" and not (v and v.get("method") == "work-order-completion"):
+                if method == "handoff-outcome" and not any(
+                        h.get("id") == v.get("handoffRecordId") and h.get("endedAt") and instant(h["endedAt"]) <= instant(cl["at"])
+                        for h in i.get("handoffs") or []):
+                    fail(cw, "verifies by handoff-outcome and names no ended handoff of the issue", "SRQ-044, SRQ-057")
+            if (move.get("actor") or {}).get("role") != "staff":
+                fail(cw, "closes as completed by an actor who is not a person of the staff", "SRQ-044, SRQ-028")
+            # The latest visit before the closure found the condition, whatever the method (SRQ-044).
+            if before and max(before, key=lambda a: a["at"]).get("result") != "found":
                 fail(cw, "closes as completed while its last visit found nothing or had no access", "SRQ-044")
+        if reason == "withdrawn-by-reporter":
+            if any(not r.get("withdrawnAt") or instant(r["withdrawnAt"]) > instant(cl["at"])
+                   or (r.get("withdrawnBy") or {}).get("role") != "reporter" for r in current):
+                fail(cw, "closes as withdrawn-by-reporter, while a request of the issue was not withdrawn by its reporter", "SRQ-044")
+            if any(f.get("issueId") == i["id"] and instant(f["since"]) <= instant(cl["at"])
+                   and (not f.get("endedAt") or instant(f["endedAt"]) > instant(cl["at"])) for f in c.followers.values()):
+                fail(cw, "closes as withdrawn-by-reporter, while a follower still follows the issue", "SRQ-044")
+        if reason == "entered-in-error":
+            keyed = all(r.get("source") == "internal-patrol" or r.get("channel") in ASSISTED for r in current)
+            acked = any(n.get("issueId") == i["id"] and n.get("kind") == "acknowledgment" for n in c.notices)
+            if not keyed or acked:
+                fail(cw, "closes as entered-in-error an issue that a member of the public reported or that was acknowledged", "SRQ-044")
+        if reason == "not-actionable":
+            photo = any(m.get("issueId") == i["id"] and not m.get("requestId") and instant(m["createdAt"]) <= instant(cl["at"])
+                        for m in c.media.values())
+            if not any(a.get("result") == "found" for a in before) and not photo:
+                fail(cw, "closes as not-actionable with no visit that found the condition and no photo of the staff", "SRQ-044")
+        if reason in ("not-responsible", "no-further-action"):
+            subs = {x.get("code") for x in c.items(cat, "closureSubReasons") if x.get("reason") == reason}
+            if cl.get("subReason") not in subs:
+                fail(cw, f"closes as {reason} with no sub-reason of its profiles", "SRQ-044")
         if reason == "unable-to-locate":
             atts = [c.attempts.get(x) for x in cl.get("attemptIds") or []]
             if not atts or any(a is None or a.get("issueId") != i["id"] or a.get("result") not in ("not-found", "no-access")
@@ -582,11 +665,28 @@ def check_issue(c, i):
             fail(w, "says that its expected date is a target, and it is not the due date of a target", "SRQ-063")
         if not kind:
             fail(w, "gives an expected date and does not say whether it is a target or a planned date", "SRQ-063")
+    decisions = {d["id"]: d for d in c.doc.get("disclosureDecisions") or []}
     for h in i.get("handoffs") or []:
         if h.get("kind") == "work-order" and not h.get("externalId"):
             fail(w, "hands off a work order with no identifier of the outside system", "SRQ-038")
         if h.get("kind") != "work-order" and not h.get("id"):
             fail(w, f"hands off a {h.get('kind')} with no id", "SRQ-038")
+        # A confidential source never travels with a handoff, unless a confidentiality order or a
+        # decision to disclose covers it (SRQ-077).
+        if cat.get("enforcementCapable") and h.get("reporterPassed"):
+            dd = decisions.get(h.get("disclosureDecisionId")) or {}
+            ordered = h.get("confidentialityOrderId") and h.get("kind") == "case"
+            decided = dd.get("outcome") in ("disclosed", "partly-disclosed") and instant(dd["decidedAt"]) <= instant(h["at"])
+            if not (ordered or decided):
+                fail(w, "passes the reporter record of a confidential source with no confidentiality order and no disclosure decision", "SRQ-077")
+        # A handed-off issue stays in progress while the record runs, and closes when it ends (SRQ-057).
+        if h.get("kind") in CONTINUING and i.get("state") != "closed":
+            if h.get("endedAt") and instant(h["endedAt"]) <= c.exported:
+                fail(w, f"its handoff {h['kind']} ended at {h['endedAt']}, and the issue is still open", "SRQ-057")
+            elif not h.get("endedAt") and i.get("state") != "in-progress":
+                fail(w, f"has an open handoff {h['kind']} and is not in-progress", "SRQ-057")
+        if h.get("endedAt") and not h.get("outcome"):
+            fail(w, f"its handoff {h.get('kind')} ended with no outcome", "SRQ-057")
     rules = {r.get("code"): r for r in c.items(cat, "retentionRules")}
     for part in (i.get("retention") or {}).get("parts") or []:
         rule = rules.get(part.get("ruleCode"))
@@ -608,9 +708,21 @@ def check_clocks(c, i, cat):
         kw = f"{w}: clock {code}"
         changes = (k.get("history") or {}).get("changes") or []
         starts = [ch for ch in changes if ch.get("change") == "started"]
-        expected_start = i["firstReceivedAt"] if t.get("startEvent") == "first-request-received" else None
-        if expected_start and k.get("startedAt") != expected_start:
-            fail(kw, f"starts at {k.get('startedAt')}, not at the first request of {expected_start}", "SRQ-061")
+        # Every clock starts at the first request of the issue (SRQ-060, SRQ-061).
+        if instant(k["startedAt"]) != instant(i["firstReceivedAt"]):
+            fail(kw, f"starts at {k.get('startedAt')}, not at the first request of {i['firstReceivedAt']}", "SRQ-061")
+        if k.get("metAt"):
+            met = instant(k["metAt"])
+            stop = t.get("stopEvent")
+            atts = sorted(instant(a["at"]) for a in c.attempts.values() if a.get("issueId") == i["id"])
+            hands = sorted(instant(h["at"]) for h in i.get("handoffs") or [] if h.get("kind") in CONTINUING)
+            ok = {"closed-completed": any(cl.get("reason") == "completed" and instant(cl["at"]) == met for cl in i.get("closures") or []),
+                  "first-inspection": bool(atts) and atts[0] == met,
+                  "handed-off": bool(hands) and hands[0] == met}.get(stop, False)
+            if not ok:
+                fail(kw, f"is met at {k['metAt']}, which is not the instant of its stop event", "SRQ-061")
+            if any(cl.get("contestId") and instant(cl["at"]) == met for cl in i.get("closures") or []):
+                fail(kw, "is met at a closure that a contest reopened", "SRQ-048, SRQ-064")
         if len(starts) != 1 or starts[0].get("at") != k.get("startedAt"):
             fail(kw, "starts more than once, or not at its start instant", "SRQ-061")
         for tr in transfers:
@@ -619,8 +731,17 @@ def check_clocks(c, i, cat):
         susp = k.get("suspensions") or []
         total = timedelta()
         for s in susp:
-            if s.get("operationId") not in c.operations:
+            op = c.operations.get(s.get("operationId"))
+            if op is None:
                 fail(kw, "is suspended for an operation that the example does not declare", "SRQ-062")
+            else:
+                # A suspension lies within its operation, for one of its categories (SRQ-062).
+                if i.get("categoryCode") not in (op.get("categoryCodes") or []):
+                    fail(kw, f"is suspended for an operation that does not cover the category {i.get('categoryCode')}", "SRQ-062")
+                s_end = instant(s["endedAt"]) if s.get("endedAt") else c.exported
+                op_end = instant(op["endedAt"]) if op.get("endedAt") else c.exported
+                if instant(s["startedAt"]) < instant(op["declaredAt"]) or s_end > op_end:
+                    fail(kw, "has a suspension that lies outside the period of its operation", "SRQ-062")
             for nid in s.get("noticeIds") or []:
                 if not any(x.get("id") == nid and x.get("kind") == "suspension" for x in c.notices):
                     fail(kw, f"names the notice {nid}, which is not a notice of suspension of the example", "SRQ-062")
@@ -641,15 +762,26 @@ def check_clocks(c, i, cat):
 
 def check_flags(c, i, cat):
     w = f"{c.where}: issue {i['id']}"
+    # The last act is derived: a move, a visit, a handoff or a progress report of a handoff. A change
+    # of owner or a note alone is not an act (SRQ-055).
+    acts = [h["at"] for h in i.get("stateHistory") or []]
+    acts += [a["at"] for a in c.attempts.values() if a.get("issueId") == i["id"]]
+    for h in i.get("handoffs") or []:
+        acts += [h["at"]] + [x["at"] for x in h.get("progressHistory") or []]
+    last = max(acts, key=instant) if acts else None
+    if last and instant(i["lastActAt"]) != instant(last):
+        fail(w, f"its lastActAt {i['lastActAt']} is not the instant of its last act, {last}", "SRQ-055")
     if i.get("state") == "closed":
         return
     open_flags = {f.get("kind") for f in i.get("flags") or [] if not f.get("clearedAt")}
     stale = duration(cat.get("staleAfter"))
-    if stale is not None and c.exported - instant(i["lastActAt"]) > stale and "stale" not in open_flags:
-        fail(w, f"had no act since {i['lastActAt']}, past the staleAfter of its category, and carries no stale flag", "SRQ-055")
-    acts = [h["at"] for h in i.get("stateHistory") or []] + [o["at"] for o in i.get("ownerHistory") or []]
-    if acts and instant(max(acts)) > instant(i["lastActAt"]):
-        fail(w, "its lastActAt comes before its last move or change of owner", "SRQ-055")
+    if stale is not None and last and c.exported - instant(last) > stale and "stale" not in open_flags:
+        fail(w, f"had no act since {last}, past the staleAfter of its category, and carries no stale flag", "SRQ-055")
+    for k in i.get("clocks") or []:
+        for s in k.get("suspensions") or []:
+            op = c.operations.get(s.get("operationId")) or {}
+            if not s.get("endedAt") and op.get("endedAt") and instant(op["endedAt"]) < c.exported and "stale" not in open_flags:
+                fail(w, "stays suspended after its operation ended, and carries no stale flag", "SRQ-055")
     late = [k for k in i.get("clocks") or [] if k.get("dueAt") and not k.get("metAt") and instant(k["dueAt"]) < c.exported]
     if late and "overdue" not in open_flags:
         fail(w, "is past the due date of a target and carries no overdue flag", "SRQ-055")
@@ -715,10 +847,15 @@ def check_others(c):
         window = duration(cat.get("contestWindow"))
         if window is not None and instant(k["contestedAt"]) > instant(k["closureAt"]) + window:
             fail(w, "comes after the contest window of the category", "SRQ-048")
-        if k.get("result") == "linked-issue" and k.get("linkedIssueId") not in c.issues:
-            fail(w, "names a linked issue that the example does not hold", "SRQ-048")
-        if k.get("result") == "reopened" and not (cl and cl[0].get("reopenedAt")):
-            fail(w, "says that it reopened the issue, and the closure was not reopened", "SRQ-048")
+        if k.get("result") == "linked-issue":
+            # A linked issue is another condition, which the reporter who contests reports anew.
+            who = (c.reqs.get(k.get("requestId")) or {}).get("reporterId")
+            if k.get("linkedIssueId") not in c.issues or not who or not any(
+                    r.get("issueId") == k["linkedIssueId"] and r.get("reporterId") == who
+                    and instant(r["receivedAt"]) >= instant(k["contestedAt"]) for r in c.reqs.values()):
+                fail(w, "names a linked issue with no request of the reporter who contests", "SRQ-048")
+        if k.get("result") == "reopened" and not (cl and cl[0].get("reopenedAt") and cl[0].get("contestId") == k["id"]):
+            fail(w, "says that it reopened the issue, and the closure was not reopened by this contest", "SRQ-048")
     for f in c.followers.values():
         w = f"{c.where}: follower {f['id']}"
         if f.get("reporterId") not in c.reporters or f.get("issueId") not in c.issues:
@@ -792,11 +929,45 @@ def methods(c, cat):
     return {m.get("code") for m in c.items(cat, "generalizationMethods")} | {c.profiles.get("core", {}).get("defaults", {}).get("generalizationMethod")}
 
 
+def min_distance(c, cat, code=None):
+    """The least distance of a method of the profiles of the category, or of the method of core."""
+    mine = {m.get("code"): m.get("minDistanceMeters") for m in c.items(cat, "generalizationMethods")}
+    core = c.profiles.get("core", {}).get("defaults", {})
+    if code in mine:
+        return mine[code]
+    if mine:
+        return next(iter(mine.values()))
+    return core.get("generalizationMinDistanceMeters")
+
+
+def check_public_point(c, w, cat, issue, point, level, method, exact_message):
+    """A public point follows the level of its category (SRQ-081)."""
+    pt = [round(x, 6) for x in point[:2]]
+    given = points_of(c, issue.get("id"))
+    if level == "exact":
+        # At the level exact, the point is the location that staff placed for the issue, such as the
+        # position of an asset, never a point that a reporter gave as it came.
+        loc = issue.get("location") or {}
+        placed = [round(x, 6) for x in ((loc.get("point") or {}).get("coordinates") or [])[:2]]
+        if loc.get("precision") not in ("asset", "staff-placed") or pt != placed:
+            fail(w, "publishes at the level exact a point that is not the location that staff placed for the issue", "SRQ-081")
+        return
+    if pt in given:
+        fail(w, exact_message, "SRQ-081")
+        return
+    least = min_distance(c, cat, method)
+    if given and least:
+        near = min(distance_m(pt, g) for g in given)
+        if near < least:
+            fail(w, f"gives a point {near:.0f} m from a point given, closer than the {least} m of its method", "SRQ-081")
+
+
 def check_open_data(c, root):
     rows = c.doc.get("openData") or []
     if not rows:
         return
     by_public = {r.get("publicId"): r for r in c.reqs.values()}
+    points = {}
     for o in rows:
         w = f"{c.where}: open-data row {o.get('publicId')}"
         r = by_public.get(o.get("publicId"))
@@ -814,21 +985,32 @@ def check_open_data(c, root):
             fail(w, f"publishes at the level {lvl}, more precise than the level {cat.get('publicationLevel')} of its category", "SRQ-081")
         if lvl == "none" and o.get("location"):
             fail(w, "publishes a location at the level none", "SRQ-081")
-        if lvl != "exact" and o.get("location"):
-            if [round(x, 6) for x in o["location"]["coordinates"][:2]] in points_of(c, i.get("id")):
-                fail(w, "publishes the exact point that the reporter gave: the location is not generalized", "SRQ-081")
-            if o.get("generalizationMethod") not in methods(c, cat):
+        elif o.get("location"):
+            check_public_point(c, w, cat, i, o["location"]["coordinates"], lvl, o.get("generalizationMethod"),
+                               "publishes the exact point that the reporter gave: the location is not generalized")
+            points.setdefault(o.get("issuePublicId"), set()).add(tuple(round(x, 6) for x in o["location"]["coordinates"][:2]))
+            if lvl != "exact" and o.get("generalizationMethod") not in methods(c, cat):
                 fail(w, f"names the method {o.get('generalizationMethod')}, which neither its profiles nor core give", "SRQ-081")
         if o.get("state") != i.get("state"):
             fail(w, "shows another state than its issue", "SRQ-084")
         last = (i.get("closures") or [{}])[-1]
         if i.get("state") == "closed" and o.get("closureReason") != last.get("reason"):
             fail(w, "shows a closed issue without its closure reason", "SRQ-080")
+    for issue, pts in points.items():
+        if len(pts) > 1:
+            fail(f"{c.where}: open data", f"publishes two points for the issue {issue}: one issue has one public location", "SRQ-081")
     published = {o.get("publicId") for o in rows}
+    withheld = {}
     for r in c.reqs.values():
         cat = c.cats.get(r["categoryCode"]) or {}
         if cat.get("visibility") == "public" and r.get("publicId") not in published:
             fail(f"{c.where}: open data", f"leaves out the request {r['publicId']}, whose category is public", "SRQ-084, SRQ-065")
+        if cat.get("visibility") != "public":
+            withheld[cat.get("code")] = withheld.get(cat.get("code"), 0) + 1
+    counts = {x.get("categoryCode"): x.get("requests") for x in c.doc.get("withheldCounts") or []}
+    for code, n in sorted(withheld.items()):
+        if counts.get(code) != n:
+            fail(f"{c.where}: open data", f"withholds {n} requests of the category {code} and does not publish their count", "SRQ-084")
     for s in c.doc.get("statistics") or []:
         w = f"{c.where}: statistics of {s.get('categoryCode')}"
         if s.get("excludesOpen") is not False:
@@ -836,14 +1018,21 @@ def check_open_data(c, root):
         open_issues = [i for i in c.issues.values() if i.get("categoryCode") == s.get("categoryCode") and i.get("state") != "closed"]
         if s.get("openAtEnd") != len(open_issues):
             fail(w, f"count {s.get('openAtEnd')} open issues, while the example holds {len(open_issues)}", "SRQ-065")
-    geo = os.path.join(root, "examples", c.folder, "donnees-quebec.geojson")
-    if os.path.exists(geo):
+    # Each GeoJSON file of the example is named after the code of the standard that a profile maps
+    # the export to (SRQ-084); the code itself is data of the profile.
+    for geo in sorted(glob.glob(os.path.join(root, "examples", c.folder, "*.geojson"))):
+        name = os.path.basename(geo)
+        standard = name[:-len(".geojson")]
         fc = load(geo)
-        maps = [m for p in c.profiles.values() for m in p.get("openDataMappings") or [] if m.get("standard") == "donnees-quebec-requetes-311"]
-        fields = {m["field"] for m in maps if m["field"] != "GEOM"}
+        maps = [m for p in c.profiles.values() for m in p.get("openDataMappings") or [] if m.get("standard") == standard]
+        if not maps:
+            fail(f"{c.folder}/{name}", f"no profile maps the standard {standard}", "SRQ-084")
+            continue
+        point_fields = {m["field"] for m in maps if m["fromField"] == "location"}
+        fields = {m["field"] for m in maps} - point_fields
         rows_by_id = {o.get("publicId"): o for o in rows}
         for n, f in enumerate(fc.get("features") or []):
-            w = f"{c.folder}/donnees-quebec.geojson: feature {n}"
+            w = f"{c.folder}/{name}: feature {n}"
             props = f.get("properties") or {}
             if set(props) != fields:
                 fail(w, f"holds the fields {sorted(props)}, not those of the mapping of the profile", "SRQ-084")
@@ -868,6 +1057,10 @@ def check_open311(c, root, api):
         if DEVICE.search(open(path, encoding="utf-8").read()):
             fail(rel(path), "holds a device id or an account id", "SRQ-105")
     query_of = lambda name: load(os.path.join(folder, name)) if os.path.exists(os.path.join(folder, name)) else {}
+    # No key in a query: the facade takes api_key in the body of a POST only (SRQ-102, API-091).
+    for path in sorted(glob.glob(os.path.join(folder, "*.query.json"))):
+        if "api_key" in load(path):
+            fail(rel(path), "passes api_key in a query", "SRQ-102, API-091")
     public = {k: v for k, v in c.cats.items() if v.get("status") == "active" and v.get("visibility") == "public"
               and not v.get("emergencyRedirect") and not v.get("redirectOnly")}
     some = next(iter(c.cats.values()), {})
@@ -951,6 +1144,7 @@ def check_open311(c, root, api):
                 instant(q["end_date"]) - instant(q["start_date"]) > timedelta(days=limits["maxDays"]):
             fail(rel(path), f"answers a window longer than {limits['maxDays']} days", "SRQ-109")
         close_labels = c.labels.get("service-request-closure-reasons", {})
+        points = {}
         for n, x in enumerate(lst):
             w = f"{rel(path)}: item {n}"
             for k in FORBIDDEN_OPEN311 & set(x):
@@ -987,12 +1181,29 @@ def check_open311(c, root, api):
             if ("lat" in x or "long" in x):
                 if level == "none":
                     fail(w, "gives a location for a category whose level is none", "SRQ-081")
-                elif level != "exact" and [round(x.get("long", 0), 6), round(x.get("lat", 0), 6)] in points_of(c, i.get("id")):
-                    fail(w, "gives the exact point of the reporter: the location is not generalized", "SRQ-081")
+                else:
+                    pt = [x.get("long", 0), x.get("lat", 0)]
+                    check_public_point(c, w, cat, i, pt, level, None, "gives the exact point of the reporter: the location is not generalized")
+                    points.setdefault(i.get("publicId"), set()).add(tuple(round(v, 6) for v in pt))
+            if x.get("address") and level != "exact":
+                # A generalized address names a street or an area, never a street number (SRQ-081).
+                numbers = {(loc.get("address") or {}).get("streetNumber") for loc in [i.get("location") or {}]
+                           + [q.get("location") or {} for q in c.requests_of(i.get("id"))]} - {None}
+                if re.match(r"\s*\d", x["address"]) or any(re.search(rf"\b{re.escape(num)}\b", x["address"]) for num in numbers):
+                    fail(w, f"gives a street number in address, at the level {level}", "SRQ-081")
             if "description" in x and not (cat.get("allowsPublicText") and r.get("descriptionModeration") == "published"):
                 fail(w, "publishes a description that its category or its moderation does not allow", "SRQ-082")
-            if "media_url" in x and not cat.get("allowsPublicMedia"):
-                fail(w, "publishes a media item that its category does not allow", "SRQ-082")
+            if "media_url" in x:
+                # The address is a public rendition of a media item of the request or of its issue, which
+                # a person of the staff approved (SRQ-082, SRQ-083).
+                urls = {rd.get("url") for m in c.media.values()
+                        if (m.get("requestId") == r["id"] or m.get("issueId") == r["issueId"]) and m.get("moderation") == "published"
+                        and any(a.get("state") == "published" and (a.get("actor") or {}).get("role") == "staff" for a in m.get("moderationHistory") or [])
+                        for rd in m.get("renditions") or []}
+                if not cat.get("allowsPublicMedia"):
+                    fail(w, "publishes a media item that its category does not allow", "SRQ-082")
+                if x["media_url"] not in urls:
+                    fail(w, "gives a media_url that is no public rendition of a published media item of the request", "SRQ-082")
             ext = x.get("extended_attributes")
             if q.get("extensions") and ext is None:
                 fail(w, "lacks extended_attributes, while the query asked for them", "SRQ-108")
@@ -1004,6 +1215,22 @@ def check_open311(c, root, api):
                 moved = [m for m in r.get("issueHistory") or [] if m.get("mergeId")]
                 if moved and ext.get("duplicate_of") != i.get("publicId"):
                     fail(w, "does not name the surviving issue in duplicate_of", "SRQ-108")
+        for issue, pts in points.items():
+            if len(pts) > 1:
+                fail(rel(path), f"publishes two points for the issue {issue}: one issue has one public location", "SRQ-081")
+
+
+def check_openapi(api):
+    """Every read endpoint accepts jurisdiction_id, as Open311 clients send it on each call (SRQ-101)."""
+    params = (api.get("components") or {}).get("parameters") or {}
+    for route, ops in (api.get("paths") or {}).items():
+        op = ops.get("get")
+        if op is None:
+            continue
+        names = {(params.get(x["$ref"].rsplit("/", 1)[-1]) or {}).get("name") if "$ref" in x else x.get("name")
+                 for x in op.get("parameters") or []}
+        if "jurisdiction_id" not in names:
+            fail("openapi/open311-facade.yaml", f"GET {route} does not accept jurisdiction_id", "SRQ-101")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1057,7 +1284,8 @@ def check_features(root):
             fail(os.path.relpath(b, root), "has another number of scenarios than the English feature", "SRQ-123")
 
 
-def check_integrity(root):
+def check_integrity(root, profiles):
+    law_hosts = {urllib.parse.urlparse(s.get("url", "")).hostname for p in profiles.values() for s in p.get("sources") or []}
     for pattern in ("profiles/*.yaml", "registry/events/*.json", "model/service-requests.yaml", "openapi/*.yaml",
                     "vocabularies/*.jsonld", "examples/*/*.json", "examples/*/*.geojson", "examples/*/events/*.json",
                     "examples/*/open311/**/*.json", "examples/features/*/*.feature"):
@@ -1074,7 +1302,7 @@ def check_integrity(root):
             continue
         text = urllib.parse.unquote(open(path, encoding="utf-8").read())
         for host in re.findall(r"https?://([^/\s\"\\#]+)", text):
-            if not SYNTHETIC_HOST.search(host) and not LAW_HOST.match(host) and host != "fpsot.org":
+            if not SYNTHETIC_HOST.search(host) and host not in law_hosts and host not in (OPEN311_HOST, "fpsot.org"):
                 fail(os.path.relpath(path, root), f"links to {host}, which is not a domain reserved for documentation", "SRQ-124")
         for host in re.findall(r"@([a-z0-9.-]+)", text):
             if "." in host and not SYNTHETIC_HOST.search(host):
@@ -1090,6 +1318,7 @@ def main():
     profiles = check_profiles(model, root)
     labels = check_vocabularies(model, root)
     api = load(os.path.join(root, "openapi", "open311-facade.yaml"))
+    check_openapi(api)
     paths = sorted(glob.glob(os.path.join(root, "examples", "*", "service-requests.json")))
     if len(paths) < 8:
         fail("examples", f"holds {len(paths)} examples, fewer than the eight of the conformance suite", "SRQ-123")
@@ -1111,7 +1340,7 @@ def main():
         check_open311(c, root, api)
     check_events(root, subjects)
     check_features(root)
-    check_integrity(root)
+    check_integrity(root, profiles)
     for f in failures:
         print(f)
     if failures:

@@ -75,9 +75,9 @@ SRQ-074 garde le second à part.
 
 [[SRQ-035]]
 *SRQ-035.* Chaque requête DOIT appartenir à exactement un `Issue`, la situation en un lieu.
-La première requête d’une situation DOIT créer son problème signalé.
+La première requête d’une situation DOIT créer son problème signalé, qui NE DOIT PAS exister sans requête.
 Le problème signalé DOIT contenir son identifiant, son identifiant public, sa catégorie, son lieu et son état.
-Il DOIT contenir l’instant de réception de sa première requête.
+Il DOIT contenir l’instant de réception de sa première requête, même reçue par un organisme qui l’a renvoyé.
 Il DOIT aussi contenir son historique, son titulaire, ses décomptes et ses fermetures.
 L’état qu’affiche une requête DOIT découler de l’état de son problème signalé.
 
@@ -94,15 +94,15 @@ Le service NE DOIT PAS publier une personne abonnée ni la compter comme un sign
 
 FixMyStreet affiche les signalements proches avant qu’une personne dépose, et lui permet de s’abonner à l’un d’eux.
 
-== Doublons et jonctions
+== Doublons et fusions
 
 [[SRQ-037]]
-*SRQ-037.* Seule une personne PEUT joindre deux problèmes signalés ou déplacer une requête vers un autre problème signalé.
-Un service PEUT suggérer une jonction, et NE DOIT PAS joindre de lui-même, comme le fixent APP-095 et CAS-104.
-Une jonction DOIT être un `IssueMerge`, avec les problèmes conservé et absorbé, les requêtes déplacées, l’acteur et un motif.
+*SRQ-037.* Une fusion de problèmes signalés ou un déplacement de requête DOIT être l’acte d’une personne.
+Un service PEUT suggérer une fusion, et NE DOIT PAS fusionner de lui-même, comme le fixent APP-095 et CAS-104.
+Une fusion DOIT être un `IssueMerge`, avec les problèmes conservé et absorbé, les requêtes déplacées, l’acteur et un motif.
 Elle DOIT déplacer chaque requête du problème absorbé vers le problème conservé, et consigner le déplacement sur la requête.
 Le problème absorbé DOIT être fermé avec le motif `duplicate` selon SRQ-046.
-Une jonction NE DOIT PAS supprimer de requête ni de problème signalé.
+Une fusion NE DOIT PAS supprimer de requête ni de problème signalé.
 
 Chaque auteur d’une requête déplacée suit le problème conservé, et reçoit l’avis de SRQ-091.
 Les comptes de requêtes et de problèmes signalés restent distincts, selon SRQ-064.
@@ -114,6 +114,8 @@ Les comptes de requêtes et de problèmes signalés restent distincts, selon SRQ
 Les genres sont `case`, `application`, `booking` et `work-order`.
 Un `work-order` DOIT nommer la donnée du système externe par son identifiant et son schéma, selon DAT-066.
 Le problème signalé DOIT afficher l’avancement d’une transmission tel que son responsable le donne, et NE DOIT PAS le fixer.
+Chaque transmission DOIT consigner si elle a transmis la fiche de l’auteur, selon SRQ-077.
+SRQ-057 fixe la vie du problème signalé tant qu’une affaire, une demande ou une réservation suit son cours.
 
 Une plainte pour bruit qui peut mener à une amende devient une affaire, selon SRQ-002.
 L’auteur suit encore le problème signalé, dont l’état reflète alors l’affaire.

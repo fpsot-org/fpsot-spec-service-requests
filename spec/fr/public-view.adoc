@@ -14,7 +14,7 @@ Elle fixe aussi l’exportation en données ouvertes.
 == Liste d’autorisation
 
 [[SRQ-080]]
-*SRQ-080.* Une page publique, la façade Open311 et les données ouvertes NE DOIVENT contenir que les champs de cette liste.
+*SRQ-080.* Une page publique, la façade Open311 et les données ouvertes DOIVENT contenir seulement les champs de cette liste.
 
 * L’identifiant public de la requête et de son problème signalé.
 * La catégorie, avec son libellé.
@@ -24,7 +24,7 @@ Elle fixe aussi l’exportation en données ouvertes.
 * Le canal.
 * L’organisme responsable et la date prévue.
 
-Une description ou un média PEUT s’y joindre seulement selon SRQ-082.
+Une description ou un média NE DOIT PAS s’y joindre autrement que selon SRQ-082.
 Une requête d’une catégorie `private` ou `staff-only` NE DOIT PAS paraître dans une sortie publique.
 
 Une liste d’autorisation échoue de façon sûre.
@@ -34,24 +34,40 @@ Un nouveau champ du modèle reste privé jusqu’à ce qu’une version de cette
 
 [[SRQ-081]]
 *SRQ-081.* Un lieu public DOIT suivre le niveau de publication de la catégorie : `exact`, `segment`, `area` ou `none`.
-Le niveau `exact` NE DOIT s’appliquer qu’à une situation de l’espace public éloignée de toute habitation.
-Les niveaux `segment` et `area` DOIVENT employer la méthode de généralisation que nomme un profil, ou la méthode de `core`.
-La méthode de `core` déplace le point au milieu du tronçon le plus proche de plus de 45 mètres.
-Une catégorie marquée `tiedToDwelling`, comme le bruit près d’une habitation, DOIT employer le niveau `segment` ou un niveau moins précis.
-Sauf au niveau `exact`, un lieu public NE DOIT PAS être le point, l’adresse ou l’actif que l’auteur a donné.
+Une catégorie marquée `tiedToDwelling`, comme le bruit près d’une habitation, DOIT employer le niveau `segment` ou moins précis.
+Ces règles s’appliquent à chaque niveau.
+
+* Le niveau `exact` DOIT s’appliquer seulement à une situation de l’espace public éloignée de toute habitation.
+* À ce niveau, un point public DOIT être le lieu que le personnel a placé, comme celui d’un actif.
+  Sa précision DOIT être `asset` ou `staff-placed`, et il NE DOIT PAS être un point qu’un auteur a donné.
+* Les niveaux `segment` et `area` DOIVENT employer la méthode de généralisation d’un profil, ou la méthode de `core`.
+* Chaque méthode DOIT indiquer la distance minimale qu’elle garde de chaque point donné.
+  Un point public DOIT être au moins à cette distance, sinon le service DOIT publier au niveau moins précis suivant.
+* La méthode de `core` déplace le point au milieu du tronçon le plus proche de plus de 45 mètres.
+  Elle garde au moins 20 mètres.
+* Sauf au niveau `exact`, un lieu public NE DOIT PAS être le point, l’adresse ou l’actif que l’auteur a donné.
+  À ces niveaux, une adresse publique NE DOIT PAS contenir de numéro civique.
+* Toutes les requêtes d’un problème signalé DOIVENT publier le même lieu.
 
 La méthode reste dans le profil, puisqu’un pays peut préférer un préfixe postal ou un secteur.
 L’adresse d’une habitation dans une sortie publique nommerait le ménage.
+Un point déplacé de quelques centimètres diffère du point donné, et permet encore de trouver l’habitation.
+Un auteur se tient souvent devant une habitation pour signaler un nid-de-poule ou un réverbère.
+Le point du téléphone n’est alors pas le lieu de l’actif.
 
 == Modération
 
 [[SRQ-082]]
-*SRQ-082.* Une description ou un média PEUT devenir public seulement quand sa catégorie le permet.
-Une personne DOIT aussi l’approuver.
-Son état de modération DOIT être `pending`, `published`, `redacted` ou `hidden`, et commence à `pending`.
-Chaque acte de modération DOIT consigner son état, son instant, son acteur et un code de motif.
-La modération DOIT garder l’original.
-Elle DOIT retirer les noms, les adresses de particuliers, les plaques, les visages et les accusations.
+*SRQ-082.* Une description ou un média NE DOIT PAS devenir public, sauf si sa catégorie le permet.
+Une personne DOIT aussi l’approuver, et ces règles s’appliquent.
+
+* Son état de modération DOIT être `pending`, `published`, `redacted` ou `hidden`, et commence à `pending`.
+* Chaque acte de modération DOIT consigner son état, son instant, son acteur et un code de motif.
+* La modération DOIT garder l’original.
+  Elle DOIT retirer d’un texte les noms, les adresses de particuliers, les plaques d’immatriculation et les accusations.
+  Elle traite les visages et les plaques d’un média selon SRQ-083.
+* Chaque adresse publique d’un média, comme le `media_url` d’Open311, DOIT mener à une version dérivée publique.
+  Cette version DOIT appartenir à un média de la requête ou de son problème signalé, à l’état `published`.
 
 FixMyStreet garde le texte et les photos d’origine, et journalise chaque acte de modération avec un motif.
 Vigilo floute les photos jusqu’à ce qu’un modérateur les approuve.
@@ -74,7 +90,8 @@ Une version dérivée publique ne porte aucune trace de l’appareil ni du lieu 
 *SRQ-084.* Un organisme qui publie ses requêtes en données ouvertes DOIT employer les champs de `OpenDataRecord` de `model/service-requests.yaml`.
 L’exportation DOIT déclarer sa licence, sa fréquence de mise à jour et la méthode de généralisation de ses lieux.
 Elle DOIT indiquer comment elle montre un doublon : une ligne par requête, avec l’identifiant public de son problème signalé.
-Elle DOIT contenir chaque requête de la période, y compris les requêtes ouvertes.
+Elle DOIT contenir chaque requête d’une catégorie publique de la période, y compris les requêtes ouvertes.
+Pour chaque catégorie qui n’est pas publique, elle DOIT publier seulement le nombre des requêtes qu’elle retient.
 Un profil PEUT faire correspondre l’exportation à une norme externe, champ par champ.
 
 Le profil `ca-qc` fait correspondre l’exportation au standard « Requêtes citoyennes 311 » de Données Québec.
@@ -91,7 +108,7 @@ L’exemple `examples/open-data-export/` contient une telle correspondance.
 * link:https://www.paris.fr/pages/comment-bien-utiliser-l-application-dansmarue-24151[Comment bien utiliser l’application DansMaRue], Ville de Paris. link:https://web.archive.org/web/20261115143516/https://www.paris.fr/pages/comment-bien-utiliser-l-application-dansmarue-24151[Copie archivée]
 * link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/FixMyStreet/App/Controller/Moderate.pm[FixMyStreet, Moderate.pm], mySociety, commit 51f43c2.
 * link:https://raw.githubusercontent.com/jesuisundesdeux/vigilo-backend/bb1a5bf11f55f9ca60198cdacec4aca7b233f821/doc/FONCTIONNEMENT.md[Vigilo, FONCTIONNEMENT.md], commit bb1a5bf.
-* link:https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Requêtes citoyennes 311, standard de données], Données Québec. link:https://web.archive.org/web/20260608121733/https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Copie archivée]
+* link:https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Requêtes citoyennes 311, standard de données], Données Québec, lu le 2026-12-08. link:https://web.archive.org/web/20260608121733/https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Copie archivée du 2026-06-08, antérieure au texte lu]
 
 == Historique du document
 

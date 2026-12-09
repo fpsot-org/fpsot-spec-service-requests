@@ -99,11 +99,11 @@ Elle NE DOIT PAS définir le sien.
 |===
 |Élément |Responsable et règles
 |Instants, dates, durées, identifiants, texte multilingue et géométrie |Types de données : DAT-004, DAT-005, DAT-010, DAT-014, DAT-015, DAT-020 à DAT-024, DAT-060 à DAT-067, DAT-080 à DAT-082
-|Parties, codes, coordonnées et historique |Modèles de données : DMO-021 à DMO-023, DMO-030, DMO-031, DMO-034, DMO-040 à DMO-056
+|Parties, codes, coordonnées et historique |Modèles de données : DMO-021 à DMO-023, DMO-030, DMO-031, DMO-034, DMO-040 à DMO-047, DMO-050 à DMO-056
 |Enregistrements de réception, numéros de référence, décomptes et calendriers, pièces jointes, projection d’état, notifications et canaux |Demandes : APP-040 à APP-046, APP-054 à APP-056, APP-060 à APP-065, APP-080 à APP-088, APP-090 à APP-096
 |Types d’affaires, titulaires, signalements d’affaires en souffrance, suspensions, liens, événements et statistiques |Traitement des affaires : CAS-024, CAS-031 à CAS-041, CAS-062, CAS-064, CAS-100 à CAS-104, CAS-121 à CAS-123
 |Rendez-vous |Rendez-vous : APT-035
-|Schémas de concepts, correspondances et leurs fichiers |Vocabulaires : VOC-001 à VOC-005, VOC-008, VOC-010, VOC-015, VOC-030 à VOC-044, VOC-050 à VOC-054, VOC-060 à VOC-063
+|Schémas de concepts, correspondances et leurs fichiers |Vocabulaires : VOC-001 à VOC-005, VOC-008, VOC-010, VOC-015, VOC-030 à VOC-037, VOC-040 à VOC-044, VOC-050 à VOC-054, VOC-060 à VOC-063
 |Interfaces, idempotence, erreurs, langues, sécurité et événements |API REST : API-008, API-009, API-020, API-021, API-049, API-060 à API-063, API-072 à API-074, API-083, API-085, API-095, API-100 à API-104
 |Niveaux d’assurance et autorisation |Identité : IAM-001 à IAM-004, IAM-050, IAM-051, IAM-057
 |Événements d’accès, événements d’affaires, vie privée, conservation et préservation de la preuve |Observabilité : OBS-042, OBS-070 à OBS-079, OBS-090 à OBS-096, OBS-100 à OBS-104
@@ -186,11 +186,13 @@ Elle suit leurs règles.
 Le dossier `examples/` contient huit exemples synthétiques sous les profils `core`, `ca-federal` et `ca-qc`.
 Chaque personne, numéro, organisme et adresse qu’il contient est fictif, sauf les textes de loi que les profils citent.
 
-* `pothole-merged/` contient un nid-de-poule signalé par deux personnes, joint en un seul problème signalé, fermé comme `completed` après une inspection.
+* `pothole-merged/` contient un nid-de-poule signalé par deux personnes, fusionné en un seul problème signalé, fermé comme `completed` après une inspection.
 * `streetlight-open311/` contient un réverbère éteint signalé par la façade Open311, avec les réponses de la façade.
-* `noise-confidential-source/` contient une plainte pour bruit d’une source confidentielle, transmise à une affaire, avec une communication refusée.
+* `noise-confidential-source/` contient une plainte pour bruit d’une source confidentielle, transmise à une affaire sans son auteur.
+Elle contient aussi l’avancement de l’affaire et une communication refusée.
 * `transfer-and-referral/` contient un transfert interne qui garde le décompte, et un renvoi à un autre organisme.
 * `snowstorm-suspension/` contient une opération de déneigement déclarée qui suspend des cibles, avec les avis.
+Il contient aussi une contestation qui rouvre un problème signalé fermé.
 * `open-data-export/` contient une exportation de données ouvertes aux lieux généralisés, sa correspondance avec Données Québec et ses statistiques.
 * `emergency-redirect/` contient un signalement d’odeur de gaz que la redirection d’urgence arrête.
 * `unable-to-locate/` contient une fermeture comme `unable-to-locate` avec ses tentatives consignées.

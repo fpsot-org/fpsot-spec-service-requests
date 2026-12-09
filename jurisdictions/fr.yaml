@@ -9,12 +9,12 @@ code: FR
 name: {en: France, fr: France}
 rows:
   - id: SRQ-054
-    text: {en: "An administration that receives a request outside its competence sends it to the competent one and tells the person. To be verified.", fr: "Une administration saisie d’une demande qui ne relève pas de sa compétence la transmet à l’administration compétente et en avise l’intéressé. À vérifier."}
+    text: {en: "An administration that receives a request outside its competence sends it to the competent one and tells the person. To be verified.", fr: "Quand une demande arrive à une administration qui n’est pas compétente, celle-ci l’envoie à celle qui l’est et le fait savoir à la personne. À vérifier."}
     status: stricter
     source: {title: "Code des relations entre le public et l'administration, article L114-2 (à vérifier)", date: "2025-12-07", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/", archive: "https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf"}
     last_checked: "2026-12-08"
   - id: SRQ-073
-    text: {en: "A document that reveals the behavior of a person, where disclosure could harm that person, goes only to that person. To be verified.", fr: "Un document qui révèle le comportement d’une personne, quand sa divulgation pourrait lui porter préjudice, n’est communicable qu’à elle. À vérifier."}
+    text: {en: "A document that reveals the behavior of a person, where disclosure could harm that person, goes only to that person. To be verified.", fr: "Un document qui fait connaître la conduite d’une personne, quand sa diffusion pourrait lui nuire, est réservé à cette personne. À vérifier."}
     status: stricter
     source: {title: "Code des relations entre le public et l'administration, article L311-6 (à vérifier)", date: "2025-12-07", url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/", archive: "https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf"}
     last_checked: "2026-12-08"

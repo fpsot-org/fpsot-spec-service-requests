@@ -16,13 +16,15 @@ Elle fixe aussi la date prévue que voit l’auteur, et des chiffres qui gardent
 [[SRQ-060]]
 *SRQ-060.* Une catégorie DEVRAIT déclarer ses cibles de service, chacune comme une `ServiceTarget` qui suit CAS-024.
 Chaque cible DOIT nommer ses événements de début et de fin, sa période et la part de problèmes visée.
-L’événement de début est `first-request-received`, par défaut, ou `triaged`.
-L’événement de fin est `closed-completed`, par défaut, `first-inspection` ou `closed`.
+L’événement de début DOIT être `first-request-received`, la réception de la première requête du problème signalé.
+L’événement de fin DOIT être `closed-completed`, par défaut, `first-inspection` ou `handed-off` selon SRQ-057.
 Une cible qui compte en jours ouvrables DOIT nommer un calendrier d’un profil, par référence selon APP-055.
 Un accusé de réception NE DOIT PAS mettre fin à une cible des travaux.
 
 Une catégorie PEUT déclarer une cible pour la première inspection à côté d’une cible pour la réparation.
 Elle l’indique alors, et publie les deux.
+Un début au tri permettrait de laisser un problème signalé à `submitted`, puis de lancer le décompte plus tard.
+Une fin à toute fermeture compterait un doublon ou une fermeture sans mesure comme des travaux faits.
 Le Buckinghamshire traite un défaut routier urgent en deux heures, et répare les autres en cinq ou 28 jours ouvrables.
 
 == Le décompte d’un problème signalé
@@ -32,7 +34,7 @@ Le Buckinghamshire traite un défaut routier urgent en deux heures, et répare l
 Le décompte DOIT commencer à l’instant de son événement de début.
 Il DOIT consigner ses changements comme un état de décompte selon APP-054.
 Un transfert, un changement de catégorie ou une réouverture NE DOIT PAS faire repartir le décompte ni déplacer son début.
-Le décompte DOIT s’arrêter à l’instant de son événement de fin.
+Le décompte DOIT s’arrêter à l’instant de son événement de fin, et son `metAt` DOIT être cet instant.
 
 Le décompte qui compte pour l’auteur court du premier signalement à la fermeture.
 Une unité PEUT tenir son propre décompte pour sa part, selon SRQ-053.
@@ -41,11 +43,15 @@ Une unité PEUT tenir son propre décompte pour sa part, selon SRQ-053.
 
 [[SRQ-062]]
 *SRQ-062.* Un organisme PEUT déclarer une `Operation`, comme une tempête de neige, avec ses catégories, son secteur et sa période.
-Un décompte PEUT s’arrêter pour une opération seulement par une `TargetSuspension`, avec un code de motif, l’opération et son acteur.
-La suspension DOIT nommer les avis envoyés aux auteurs et aux personnes abonnées du problème signalé.
-Un décompte NE DOIT PAS courir pendant une suspension consignée.
-Son échéance DOIT reculer du temps suspendu, comme le fixe CAS-064.
-Un service NE DOIT PAS exclure un problème signalé d’une cible sans suspension consignée.
+Un décompte NE DOIT PAS s’arrêter pour une opération sans une `TargetSuspension`, et ces règles s’appliquent.
+
+* La suspension DOIT donner un code de motif, l’opération et son acteur.
+* Elle DOIT se situer dans la période de son opération.
+* Son problème signalé DOIT relever d’une catégorie de l’opération et, si l’opération nomme un secteur, s’y trouver.
+* Elle DOIT nommer les avis envoyés aux auteurs et aux personnes abonnées du problème signalé.
+* Un décompte NE DOIT PAS courir pendant une suspension consignée.
+  Son échéance DOIT reculer du temps suspendu, comme le fixe CAS-064.
+* Un service NE DOIT PAS exclure un problème signalé d’une cible sans suspension consignée.
 
 Toronto exclut de son tableau de bord les grosses tempêtes de neige déclarées.
 La recherche a trouvé ces exclusions dans une note publiée.
@@ -73,11 +79,12 @@ Chicago mêlait les objectifs et les médianes passées sous une seule étiquett
 * Les fermetures, par motif de fermeture.
 * Le nombre de problèmes signalés ouverts à la fin de la période, et l’âge du plus ancien.
 * Le délai entre la première requête et le premier acte du personnel.
-* La part des problèmes signalés qui respectent chaque cible.
+* La part des problèmes signalés qui respectent chaque cible, où une fermeture qu’une contestation a rouverte compte comme non respectée.
 * Le nombre de problèmes signalés rouverts.
 
 [[SRQ-065]]
 *SRQ-065.* Les chiffres publiés DOIVENT compter chaque problème signalé encore ouvert, et DOIVENT énoncer leurs règles de mesure.
+Pour une catégorie qui n’est pas `public`, ils DOIVENT contenir des nombres seulement, jamais une ligne par requête, selon SRQ-080.
 Les règles nomment la population, les événements de début et de fin et chaque exclusion.
 Un chiffre sur un centre d’appels, comme le délai de réponse, NE DOIT PAS mesurer les travaux faits.
 

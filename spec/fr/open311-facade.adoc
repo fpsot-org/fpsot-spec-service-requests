@@ -3,9 +3,9 @@ include::_fpsot-terms.adoc[]
 
 Open311 GeoReport v2 est petit et figé, et de nombreuses villes, de nombreux fournisseurs et applications le lisent encore.
 Il a deux statuts, `open` et `closed`, et définit `closed` comme résolu.
-Sa requête par défaut couvre 90 jours ou les 1 000 premières requêtes, selon la limite la plus petite.
+Sa consultation par défaut couvre 90 jours ou les 1 000 premières requêtes, selon la limite la plus petite.
 Chicago et Helsinki gardent des statuts plus riches, dans des extensions ou dans des valeurs qu’Open311 ne définit pas.
-Le dépôt de la norme n’a reçu aucun commit depuis le 2021-04-30.
+Le dépôt de la norme n’a reçu aucune validation depuis le 2021-04-30.
 Son wiki à wiki.open311.org a échoué à sa négociation sécurisée le 2026-12-08.
 
 Cette page fixe une façade Open311 en JSON de GeoReport v2, à côté de l’interface native.
@@ -32,7 +32,10 @@ La plupart des serveurs actifs que la recherche a joints servent du JSON.
 [[SRQ-101]]
 *SRQ-101.* La façade DOIT offrir chaque point de terminaison de ce tableau au niveau qu’il indique.
 Le document de découverte DOIT énumérer chaque point de terminaison que la façade offre.
-Une façade qui n’offre aucun `POST` DOIT le dire dans son document de découverte, et ne sert que les lectures.
+Une façade qui n’offre aucun `POST` DOIT l’omettre de sa description OpenAPI, et DOIT répondre `405` à `POST requests.json`.
+Chaque point de terminaison DOIT accepter `jurisdiction_id`, comme Open311 l’énumère pour chacun.
+Une façade pour un seul organisme DOIT l’ignorer.
+Une façade pour plusieurs organismes DOIT le vérifier par rapport au domaine de l’organisme.
 
 [cols="2,1,3",options="header"]
 |===
@@ -44,8 +47,15 @@ Une façade qui n’offre aucun `POST` DOIT le dire dans son document de découv
 |`GET requests/{service_request_id}.json` |DOIT |Une requête, par son identifiant public.
 |`POST requests.json` |DEVRAIT |Une nouvelle requête, selon SRQ-105.
 |`GET tokens/{token}.json` |NE DOIT PAS |Chaque nouvelle requête reçoit aussitôt son identifiant public, donc chaque service est du type `realtime`.
-|`GET servicerequestupdates.json` et `POST servicerequestupdates.json` |PEUT |L’extension de mises à jour de mySociety, pour les clients de FixMyStreet.
+|`GET servicerequestupdates.json` et `POST servicerequestupdates.json` |PEUT |L’extension de mises à jour de mySociety, dans chaque format que la façade offre.
 |===
+
+Un client JSON de GeoReport v2 emploie la façade telle quelle, pour la découverte, les services, `POST` et `GET`.
+FixMyStreet, comme client, ne lit que le XML, et il a donc besoin de la forme XML que SRQ-100 permet.
+Un organisme dont les partenaires emploient un tel client offre aussi le XML.
+FixMyStreet envoie aussi sa clé dans les paramètres d’adresse de `GET servicerequestupdates.json`.
+Ce point de terminaison sert des données publiques sans clé.
+SRQ-102 ne laisse jamais compter une clé placée dans l’adresse.
 
 == Dérogations aux règles sur les API REST
 
@@ -59,7 +69,7 @@ Toute autre règle de cette spécification DOIT encore s’y appliquer, dont API
 |API-010, API-050 |Le chemin commence par `/open311/v2/`, la version d’Open311, et non la version de la façade.
 |API-013 |Un chemin se termine par `.json`, ou par `.xml` quand le XML est offert.
 |API-015, API-042 |Une liste est un tableau JSON au premier niveau, sans objet de page.
-|API-016, API-017 |Les champs gardent les noms d’Open311, comme `service_request_id`, en snake case.
+|API-016, API-017 |Les champs gardent les noms d’Open311, comme `service_request_id`, en casse serpent.
 |API-022 |La façade sert sa description à `/open311/v2/openapi.json`.
 |API-030 à API-036 |Une erreur est un tableau JSON d’objets avec un `code` et une `description`, selon SRQ-111.
 |API-041, API-044 |Une liste se pagine par une fenêtre de dates et un numéro de page facultatif, selon SRQ-109.
@@ -68,8 +78,12 @@ Toute autre règle de cette spécification DOIT encore s’y appliquer, dont API
 |API-090 |Une application cliente se nomme par l’`api_key` d’Open311, dans le corps d’un `POST`.
 |===
 
+La façade DOIT prendre l’`api_key` seulement dans le corps d’un `POST`, selon API-091.
+Un `GET` sert des données publiques et n’exige aucune clé.
+Une clé placée dans les paramètres d’adresse NE DOIT PAS compter, et la façade DOIT la retirer de ses journaux.
+
 La façade accepte encore un `Idempotency-Key` sur un `POST`, et un client d’Open311 qui n’en envoie jamais fonctionne encore.
-Aucun secret, aucun jeton ni aucun renseignement personnel ne va jamais dans un chemin ou une requête d’URL.
+Aucun secret, aucun jeton ni aucun renseignement personnel ne va jamais dans un chemin ni dans les paramètres d’une adresse.
 
 == Services
 
@@ -121,7 +135,7 @@ Le `service_request_id` DOIT être l’identifiant public de la nouvelle requêt
 [cols="1,3",options="header"]
 |===
 |Paramètre d’Open311 |Destination
-|`jurisdiction_id` |Vérifié par rapport au domaine de l’organisme, seulement sur un serveur pour plusieurs organismes.
+|`jurisdiction_id` |Vérifié par rapport au domaine de l’organisme sur un serveur pour plusieurs organismes, et ignoré sinon, comme pour chaque point de terminaison selon SRQ-101.
 |`service_code` |La catégorie, qui DOIT être `active` et `public`.
 |`lat`, `long` |Un point GeoJSON, la longitude d’abord, avec la précision `map-pin` ou `device-gps`.
 |`address_string` |Une adresse que le service géocode, avec la précision `geocoded-address`.
@@ -143,7 +157,7 @@ Aucun autre client ne lit jamais cette réponse.
 [[SRQ-106]]
 *SRQ-106.* Chaque requête de `requests.json` et de `requests/{service_request_id}.json` DOIT suivre ce tableau.
 Elle reprend la requête et son problème signalé.
-Elle NE DOIT contenir que les champs de la liste d’autorisation de SRQ-080, sous la forme d’Open311.
+Elle DOIT contenir seulement les champs de la liste d’autorisation de SRQ-080, sous la forme d’Open311.
 Une requête d’une catégorie `private` ou `staff-only` NE DOIT PAS paraître, et son identifiant DOIT recevoir `404`.
 
 [cols="1,3",options="header"]
@@ -170,7 +184,7 @@ Une requête d’une catégorie `private` ou `staff-only` NE DOIT PAS paraître,
 
 [[SRQ-107]]
 *SRQ-107.* Le `status` d’une requête DOIT être `closed` quand son problème signalé est `closed`, et `open` dans tout autre état.
-Aucune autre valeur NE DOIT paraître.
+Le `status` NE DOIT PAS prendre d’autre valeur.
 Les `status_notes` d’une requête `closed` DOIVENT contenir le libellé de son motif de fermeture.
 
 [cols="1,1,2",options="header"]
@@ -220,6 +234,8 @@ Un `service_request_id` de plusieurs identifiants DOIT l’emporter sur tout aut
 Un `status` valant `open`, `closed` ou les deux DOIT filtrer les requêtes.
 La façade PEUT accepter `page` et `page_size`.
 
+Une limite plus basse d’un profil s’écarte d’Open311, comme l’indique la page sur l’alignement.
+
 == Langue
 
 [[SRQ-110]]
@@ -236,7 +252,8 @@ Un organisme québécois répond en français, puisque le français est la premi
 [[SRQ-111]]
 *SRQ-111.* Une erreur DOIT être un tableau d’objets, chacun avec un `code` et une `description`.
 La description DOIT employer la langue de la réponse.
-Le statut DOIT être `400` pour une requête erronée, et `403` pour une `api_key` absente ou erronée.
+Le statut DOIT être `400` pour une requête HTTP erronée, et `403` pour une `api_key` absente ou erronée.
+Il DOIT être `405` pour un `POST` sur une façade qui n’en offre aucun.
 Il DOIT être `404` pour une ressource inconnue ou privée.
 Un `POST` vers une catégorie marquée `emergencyRedirect` DOIT recevoir `400`, avec le numéro d’urgence du profil dans la `description`.
 

@@ -31,7 +31,10 @@ Most live servers that the research reached serve JSON.
 [[SRQ-101]]
 *SRQ-101.* The facade MUST offer each endpoint of this table at the level that it gives.
 The discovery document MUST list each endpoint that the facade offers.
-A facade that offers no `POST` MUST say so in its discovery document, and serves the reads only.
+A facade that offers no `POST` MUST leave it out of its OpenAPI description, and MUST answer `POST requests.json` with `405`.
+Every endpoint MUST accept `jurisdiction_id`, as Open311 lists it on each one.
+A facade for one body MUST ignore it.
+A facade for several bodies MUST check it against the domain of the body.
 
 [cols="2,1,3",options="header"]
 |===
@@ -43,8 +46,14 @@ A facade that offers no `POST` MUST say so in its discovery document, and serves
 |`GET requests/{service_request_id}.json` |MUST |One request, by its public id.
 |`POST requests.json` |SHOULD |A new request, under SRQ-105.
 |`GET tokens/{token}.json` |MUST NOT |Each new request gets its public id at once, so every service is of the type `realtime`.
-|`GET servicerequestupdates.json` and `POST servicerequestupdates.json` |MAY |The update extension of mySociety, for clients of FixMyStreet.
+|`GET servicerequestupdates.json` and `POST servicerequestupdates.json` |MAY |The update extension of mySociety, in each format that the facade offers.
 |===
+
+A JSON client of GeoReport v2 uses the facade with no change, for discovery, services, `POST` and `GET`.
+FixMyStreet, as a client, reads XML only, so it needs the XML form that SRQ-100 allows.
+A body whose partners run such a client offers XML as well.
+FixMyStreet also sends its key in the query of `GET servicerequestupdates.json`.
+That endpoint serves public data with no key, and SRQ-102 never lets a key in a query count.
 
 == Exemptions from the RESTful API rules
 
@@ -66,6 +75,10 @@ Every other rule of that specification MUST still apply to it, among them API-00
 |API-072 |A response holds one language, under SRQ-110.
 |API-090 |A client application names itself by the `api_key` of Open311, in the body of a `POST`.
 |===
+
+The facade MUST take `api_key` only from the body of a `POST`, under API-091.
+A `GET` serves public data and needs no key.
+A key in a query MUST NOT count for anything, and the facade MUST remove it from its logs.
 
 The facade still accepts an `Idempotency-Key` on `POST`, and a client of Open311 that never sends one still works.
 No secret, token or personal data ever goes in a path or a query.
@@ -120,7 +133,7 @@ The `service_request_id` MUST be the public id of the new request, never its ref
 [cols="1,3",options="header"]
 |===
 |Open311 parameter |Destination
-|`jurisdiction_id` |Checked against the domain of the body, only on a server for several bodies.
+|`jurisdiction_id` |Checked against the domain of the body on a server for several bodies, and ignored otherwise, as on every endpoint under SRQ-101.
 |`service_code` |The category, which MUST be `active` and `public`.
 |`lat`, `long` |A GeoJSON point, longitude first, with the precision `map-pin` or `device-gps`.
 |`address_string` |A street address that the service geocodes, with the precision `geocoded-address`.
@@ -167,7 +180,7 @@ A request of a `private` or a `staff-only` category MUST NOT appear, and its id 
 
 [[SRQ-107]]
 *SRQ-107.* The `status` of a request MUST be `closed` when its issue is `closed`, and `open` in every other state.
-No other value MAY appear.
+The `status` MUST NOT take any other value.
 The `status_notes` of a `closed` request MUST hold the label of its closure reason.
 
 [cols="1,1,2",options="header"]
@@ -217,6 +230,8 @@ A `service_request_id` of several ids MUST override every other parameter.
 A `status` of `open`, `closed` or both MUST filter the requests.
 The facade MAY accept `page` and `page_size`.
 
+A lower limit of a profile departs from Open311, as the page on alignment says.
+
 == Language
 
 [[SRQ-110]]
@@ -233,6 +248,7 @@ A Québec body answers in French, since French is the first language of its prof
 *SRQ-111.* An error MUST be an array of objects, each with a `code` and a `description`.
 The description MUST use the language of the response.
 The status MUST be `400` for a wrong request, and `403` for a missing or wrong `api_key`.
+It MUST be `405` for a `POST` on a facade that offers none.
 It MUST be `404` for a resource that is unknown or private.
 A `POST` to a category flagged `emergencyRedirect` MUST get `400`, with the emergency number of the profile in the `description`.
 

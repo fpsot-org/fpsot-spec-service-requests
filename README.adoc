@@ -19,9 +19,9 @@ Each requirement has an ID from `SRQ-001` to `SRQ-126`.
 * Publish your categories as a concept scheme with a versioned declaration each; stop intake for emergencies; never treat a request as a claim (SRQ-020 to SRQ-028).
 * Keep each report as a request with a private reference and a public id, under one issue; merge duplicates only by a person (SRQ-030 to SRQ-039).
 * Move issues along seven states, close with one coded reason and its proof, reopen and contest without a new record (SRQ-040 to SRQ-049).
-* Route by rules as data, give each open issue one owner, transfer without a new clock, refer and close, flag stale issues (SRQ-050 to SRQ-056).
+* Route by rules as data, give each open issue one owner, transfer without a new clock, refer and close, flag stale issues (SRQ-050 to SRQ-057).
 * Declare targets, run clocks that never restart, suspend for declared operations, publish honest figures (SRQ-060 to SRQ-066).
-* Keep reporters in a restricted record, protect confidential sources, accept anonymous reports, retain by part (SRQ-070 to SRQ-076).
+* Keep reporters in a restricted record, protect confidential sources, accept anonymous reports, retain by part (SRQ-070 to SRQ-077).
 * Publish only the whitelist, with generalized locations, moderated text and stripped media (SRQ-080 to SRQ-084).
 * Acknowledge, notify each change and each closure, in the language of the reporter, on accessible channels (SRQ-090 to SRQ-095).
 * Serve the Open311 facade, described in `openapi/open311-facade.yaml` (SRQ-100 to SRQ-112).
