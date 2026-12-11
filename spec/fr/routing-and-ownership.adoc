@@ -138,5 +138,5 @@ Un organisme le fermerait alors pour un motif qui ne convient pas.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-10 |Première version.
 |===

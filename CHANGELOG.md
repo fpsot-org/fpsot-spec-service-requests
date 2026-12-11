@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-10
+
 ### Added
 
 - Scope, boundary, conformance classes, legal status, owners of the parts and conformance SRQ-001 to SRQ-007: reports of a condition of public space and requests for a routine public service, in any channel; a decision about a party goes to an application, an investigation to a case, field work to a work order and a visit with the person to a booking; the classes `request-service`, `front-end`, `open311-facade`, `profile` and `operator`; no claim that a request, a closure or a target meets a law; each part taken from the specification that owns it; pinned versions; suites that check output only.
@@ -32,3 +34,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - Several archived copies of the Québec texts and of the Local Government Services List are older than the text read, and no later copy exists; the references and the profiles say so for each one.
 - The check computes no street segment, so it shows only that a generalized point keeps the least distance of its method from each point given, that the method is one of a profile, and that one issue has one location.
 - The `examples` job installs neither LinkML nor rdflib, so the continuous integration runs neither `linkml-validate` nor the checks of the concept schemes; `examples/test-examples.sh` runs both where they are installed.
+
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-service-requests/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/fpsot-org/fpsot-spec-service-requests/releases/tag/v0.1.0

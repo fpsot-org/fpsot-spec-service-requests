@@ -117,5 +117,5 @@ The Inspector General of Chicago warned that a service led by complaints can dee
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |Unreleased |First version.
+|0.1.0 |2026-12-10 |First version.
 |===

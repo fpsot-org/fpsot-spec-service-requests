@@ -200,7 +200,7 @@
 
 <https://fpsot.org/vocabularies/service-request-seed-categories> a skos:ConceptScheme ;
     dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
-    dct:modified "2026-12-09"^^xsd:date ;
+    dct:modified "2026-12-10"^^xsd:date ;
     dct:publisher <https://fpsot.org/> ;
     dct:references <http://id.esd.org.uk/service/> ;
     owl:versionInfo "0.1.0" ;

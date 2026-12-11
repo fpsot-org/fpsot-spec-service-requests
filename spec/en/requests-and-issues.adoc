@@ -147,5 +147,5 @@ A service built only for apps would miss most of the people who report.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |Unreleased |First version.
+|0.1.0 |2026-12-10 |First version.
 |===

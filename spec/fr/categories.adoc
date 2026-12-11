@@ -151,5 +151,5 @@ New York a retiré son robot conversationnel pour les entreprises après qu’un
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-10 |Première version.
 |===

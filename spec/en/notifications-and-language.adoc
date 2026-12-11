@@ -77,5 +77,5 @@ San Diego recommended a phone option for 3-1-1, so that people without an app re
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |Unreleased |First version.
+|0.1.0 |2026-12-10 |First version.
 |===

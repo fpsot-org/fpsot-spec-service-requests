@@ -149,5 +149,5 @@ Un service conçu seulement pour les applications manquerait la plupart des pers
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-10 |Première version.
 |===

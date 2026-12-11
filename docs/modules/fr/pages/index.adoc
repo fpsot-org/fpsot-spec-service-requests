@@ -75,5 +75,5 @@ Un fournisseur qui en remplace un autre réussit la même suite, selon SRQ-125.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-10 |Première version.
 |===

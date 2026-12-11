@@ -89,7 +89,7 @@
 
 <https://fpsot.org/vocabularies/service-request-closure-reasons> a skos:ConceptScheme ;
     dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
-    dct:modified "2026-12-09"^^xsd:date ;
+    dct:modified "2026-12-10"^^xsd:date ;
     dct:publisher <https://fpsot.org/> ;
     owl:versionInfo "0.1.0" ;
     skos:definition "Why an issue of service requests closed (SRQ-042). A profile may refine a reason, never add one."@en,

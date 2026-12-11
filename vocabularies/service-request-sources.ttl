@@ -44,7 +44,7 @@
 
 <https://fpsot.org/vocabularies/service-request-sources> a skos:ConceptScheme ;
     dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
-    dct:modified "2026-12-09"^^xsd:date ;
+    dct:modified "2026-12-10"^^xsd:date ;
     dct:publisher <https://fpsot.org/> ;
     owl:versionInfo "0.1.0" ;
     skos:definition "Who started a service request (SRQ-032)."@en,
