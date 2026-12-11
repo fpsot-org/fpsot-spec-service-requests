@@ -1,0 +1,5 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/service-request-publication-levels/concepts/area,area,Area,Secteur,"The center of an area, such as a district, that holds the condition.","Le centre d’un secteur, comme un quartier, qui contient la situation.",,false,
+https://fpsot.org/vocabularies/service-request-publication-levels/concepts/exact,exact,Exact,Exact,"The location as recorded, for a condition of public space away from any home.","Le lieu tel que consigné, pour une situation de l’espace public éloignée de toute habitation.",,false,
+https://fpsot.org/vocabularies/service-request-publication-levels/concepts/none,none,Not published,Non publié,No location at all in public output.,Aucun lieu dans les données publiques.,,false,
+https://fpsot.org/vocabularies/service-request-publication-levels/concepts/segment,segment,Street segment,Tronçon de rue,"A point that the generalization method of the profile places on a street segment, never at an address.","Un point que la méthode de généralisation du profil place sur un tronçon de rue, jamais à une adresse.",,false,

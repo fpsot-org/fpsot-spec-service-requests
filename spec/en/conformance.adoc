@@ -1,0 +1,108 @@
+= Interfaces, events and conformance
+include::_fpsot-terms.adoc[]
+
+A body may change its product for service requests, and keep its requests, its issues and their history.
+Ottawa changed its system in 2024, and the status of its older requests stopped changing in its open data.
+This page sets the native interface, the events, the handoffs and the fixtures that prove them.
+
+== Interfaces
+
+[[SRQ-120]]
+*SRQ-120.* A native interface MUST create each request and each closure with `POST`.
+The same holds for each move, merge, transfer, referral and attempt.
+It MUST accept an `Idempotency-Key` on each, under API-060 to API-063.
+A change to an issue MUST carry `If-Match` with its last entity tag, under API-008 and API-009.
+A closure, a merge or a withdrawal MUST be a new record, never a `DELETE`.
+A search on personal information MUST use `POST`, under API-049.
+
+== Events
+
+[[SRQ-121]]
+*SRQ-121.* The service MUST send the events of this table as CloudEvents, under API-100 to API-104.
+The data of each type MUST follow its JSON Schema in `registry/events/`, under API-103.
+The `subject` of each event MUST be the id of the issue.
+It MUST be the id of the operation for `operation.changed`, and of the redirect for `intake.redirected`.
+The data MUST hold ids, codes and instants only.
+
+The data MUST name its actor by an opaque id and a role, under OBS-092.
+It MUST NOT hold a reference, a name, a contact, an address, a point or a description.
+It MUST NOT name a member of the staff either.
+
+Each event MUST also be a business event under OBS-070, whose main object is the issue, under OBS-079.
+
+[cols="2,3",options="header"]
+|===
+|Type |When
+|`org.fpsot.service-requests.request.received` |A request arrives, under SRQ-031.
+|`org.fpsot.service-requests.request.moved` |A merge or a person moves a request to another issue, under SRQ-037.
+|`org.fpsot.service-requests.issue.changed` |An issue opens, moves to another state, closes or reopens, under SRQ-041 to SRQ-047.
+|`org.fpsot.service-requests.issue.flagged` |A flag is raised or cleared, under SRQ-055.
+|`org.fpsot.service-requests.owner.changed` |The owner changes by routing, triage or transfer, under SRQ-050 to SRQ-053.
+|`org.fpsot.service-requests.category.changed` |The category of an issue changes, under SRQ-053.
+|`org.fpsot.service-requests.referral.sent` |A referral sends the issue to another body, under SRQ-054.
+|`org.fpsot.service-requests.attempt.recorded` |A visit or an inspection records its result, under SRQ-045.
+|`org.fpsot.service-requests.closure.contested` |A reporter contests a closure, under SRQ-048.
+|`org.fpsot.service-requests.target.changed` |A clock starts, stops, is suspended or resumes, or the expected date moves, under SRQ-061 to SRQ-063.
+|`org.fpsot.service-requests.operation.changed` |An operation is declared or ends, under SRQ-062.
+|`org.fpsot.service-requests.handoff.created` |An issue starts a record in another specification or system, under SRQ-038.
+|`org.fpsot.service-requests.follower.changed` |A person follows or stops following an issue, under SRQ-036.
+|`org.fpsot.service-requests.media.moderated` |A description or a media item changes moderation state, under SRQ-082.
+|`org.fpsot.service-requests.disclosure.decided` |A decision on the disclosure of a confidential source is made, under SRQ-073.
+|`org.fpsot.service-requests.intake.redirected` |An emergency or a redirect category stops an intake, under SRQ-024 and SRQ-026.
+|===
+
+A consumer reads the issue by its id, with its own authority.
+
+== Handoffs
+
+[[SRQ-122]]
+*SRQ-122.* A request service MUST hand each record to the specification or system that owns it, under SRQ-002 and SRQ-038.
+A decision on a party goes to an application, and an investigation to a case.
+A visit goes to a booking, and field work to a work order.
+The request service MUST NOT set the state of a case, an application, a booking or a work order.
+It reads each one from its owner.
+
+== Fixtures
+
+[[SRQ-123]]
+*SRQ-123.* A conformance suite MUST hold categories with their routing rules, and requests with their issues.
+It MUST hold merges, transfers, referrals and closures.
+It MUST hold the answers of the facade and an open-data export.
+It MUST also hold scenarios in English and in French, under TST-020 to TST-036.
+Each scenario MUST state its dates, its states and its public ids.
+A producer SHOULD test each event against the schema of its type, under TST-043.
+
+The folder `examples/` holds the first such fixtures, and `examples/test-examples.sh` checks that the check rejects broken copies.
+
+[[SRQ-124]]
+*SRQ-124.* Fixtures, examples and tests MUST use synthetic data only, under TST-050.
+Persons, contacts, references, addresses and bodies MUST be fictional.
+Domains MUST be those that standards reserve for documentation.
+
+== Migration and replacement
+
+[[SRQ-125]]
+*SRQ-125.* A body that moves to another product MUST carry each open issue, with its requests and its whole history.
+The issue MUST keep its ids, its received instants, its clocks and its closures.
+The states of the moved issues MUST keep changing after the move, in every interface and in the open data.
+A product that replaces another MUST pass the same suite, under TST-045.
+
+== Adapters
+
+[[SRQ-126]]
+*SRQ-126.* A service MAY offer an adapter to FixMyStreet, to Signalen or to another product.
+Such an adapter MUST map each requirement that it claims to a rule of this specification.
+
+== References
+
+=== Informative
+
+* link:https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[311 Service Requests, item metadata], City of Ottawa, open data. link:https://web.archive.org/web/20261209210440/https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-10 |First version.
+|===

@@ -1,0 +1,23 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# The federal statutes were read at the Justice Laws Website, current to 2026-11-12, and Telecom
+# Decision CRTC 2004-71 in an archived copy. 311 is a municipal number, so these rows describe
+# federal bodies that take reports through their own channels. This file is informational and not
+# legal advice.
+code: CA
+name: {en: Canada, fr: Canada}
+rows:
+  - id: SRQ-024
+    text: {en: "The regulator assigned 311 to municipal services that are not emergencies, and ruled that 911 and 311 stay apart.", fr: "Le régulateur a attribué le 311 aux services municipaux non urgents, et a décidé que le 911 et le 311 restent séparés."}
+    status: same
+    source: {title: "Telecom Decision CRTC 2004-71, Assignment of 311 for non-emergency municipal government services", date: "2004-11-05", url: "https://crtc.gc.ca/eng/archive/2004/dt2004-71.htm", archive: "https://web.archive.org/web/20240719212403/https://crtc.gc.ca/eng/archive/2004/dt2004-71.htm"}
+    last_checked: "2026-12-08"
+  - id: SRQ-073
+    text: {en: "An institution may refuse information that would reveal a confidential source in a matter of law enforcement.", fr: "Une institution peut refuser des renseignements qui révéleraient une source confidentielle dans une affaire d’application de la loi."}
+    status: same
+    source: {title: "Access to Information Act, R.S.C. 1985, c. A-1, paragraph 16(1)(c)", date: "2026-11-12", url: "https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html", archive: "https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"}
+    last_checked: "2026-12-08"
+  - id: SRQ-054
+    text: {en: "No general federal statute obliges a body to refer a misdirected report.", fr: "Aucune loi fédérale générale n’oblige un organisme à renvoyer un signalement mal adressé."}
+    status: same
+    source: {title: "Access to Information Act, R.S.C. 1985, c. A-1, section 8, which transfers only access requests", date: "2026-11-12", url: "https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html", archive: "https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"}
+    last_checked: "2026-12-08"

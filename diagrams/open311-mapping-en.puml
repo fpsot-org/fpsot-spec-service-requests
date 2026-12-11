@@ -1,0 +1,24 @@
+@startuml open311-mapping-en
+' SPDX-License-Identifier: Community-Spec-1.0
+' Status mapping of the Open311 facade (spec/en/open311-facade.adoc, SRQ-106 to SRQ-108).
+title Status mapping of the Open311 facade
+skinparam monochrome true
+left to right direction
+rectangle "Issue" as issue {
+  rectangle "submitted\ntriaged\nassigned\nscheduled\nin-progress\non-hold" as openstates
+  rectangle "closed\nwith one closure reason" as closedstate
+}
+rectangle "Open311 request" as o311 {
+  rectangle "status = open\nstatus_notes = label of SRQ-049" as openv
+  rectangle "status = closed\nstatus_notes = closure reason and public note" as closedv
+  rectangle "extended_attributes\nstatus_code, closure_reason,\nissue_id, duplicate_of, notes" as ext
+}
+openstates --> openv
+closedstate --> closedv
+issue --> ext : extensions=true
+note bottom of o311
+  service_request_id = public id, never the reference
+  no email, phone, name, device_id or account_id
+  lat and long generalized by the category
+end note
+@enduml

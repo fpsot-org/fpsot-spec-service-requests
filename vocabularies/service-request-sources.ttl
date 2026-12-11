@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme service-request-sources of the FPSOT service requests specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; service-request-sources.jsonld and service-request-sources.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/service-request-sources/concepts/elected-official> a skos:Concept ;
+    skos:definition "An elected official or their office reported the condition for residents."@en,
+        "Un élu ou son bureau a signalé la situation pour des résidents."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-sources> ;
+    skos:notation "elected-official" ;
+    skos:prefLabel "Elected official"@en,
+        "Élu"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-sources> .
+
+<https://fpsot.org/vocabularies/service-request-sources/concepts/internal-patrol> a skos:Concept ;
+    skos:definition "Staff of the body found the condition during a patrol or an inspection."@en,
+        "Le personnel de l’organisme a constaté la situation pendant une patrouille ou une inspection."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-sources> ;
+    skos:notation "internal-patrol" ;
+    skos:prefLabel "Internal patrol"@en,
+        "Patrouille interne"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-sources> .
+
+<https://fpsot.org/vocabularies/service-request-sources/concepts/partner-body> a skos:Concept ;
+    skos:definition "Another public body or a utility sent the request."@en,
+        "Un autre organisme public ou un service public a transmis la requête."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-sources> ;
+    skos:notation "partner-body" ;
+    skos:prefLabel "Partner body"@en,
+        "Organisme partenaire"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-sources> .
+
+<https://fpsot.org/vocabularies/service-request-sources/concepts/public> a skos:Concept ;
+    skos:definition "A member of the public reported the condition, through any channel."@en,
+        "Une personne du public a signalé la situation, par tout canal."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-sources> ;
+    skos:notation "public" ;
+    skos:prefLabel "Public"@en,
+        "Public"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-sources> .
+
+<https://fpsot.org/vocabularies/service-request-sources> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-10"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "Who started a service request (SRQ-032)."@en,
+        "Qui a lancé une requête de service (SRQ-032)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/service-request-sources/concepts/elected-official>,
+        <https://fpsot.org/vocabularies/service-request-sources/concepts/internal-patrol>,
+        <https://fpsot.org/vocabularies/service-request-sources/concepts/partner-body>,
+        <https://fpsot.org/vocabularies/service-request-sources/concepts/public> ;
+    skos:prefLabel "Sources of a service request"@en,
+        "Origines d’une requête de service"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the service requests specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les requêtes de service nomment chacun d’eux."@fr .
+

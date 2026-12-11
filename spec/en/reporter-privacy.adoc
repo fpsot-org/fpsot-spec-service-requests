@@ -1,0 +1,115 @@
+= Reporter privacy
+include::_fpsot-terms.adoc[]
+
+The harm that the research found is retaliation, after the identity of a reporter reached the person reported.
+In New York, police officers could see the phone numbers of people who reported illegal parking.
+In 2023 the city's investigation department found that officers had harassed two of them.
+The Ontario privacy commissioner upholds the refusal to name the person who complained about a breach of a by-law.
+Québec, the federal access act and France protect such a source in their own terms.
+
+This page keeps the identity and contact of a reporter apart from the facts of the request.
+It sets the confidential source, anonymous reports and retention by part of the record.
+
+== The reporter record
+
+[[SRQ-070]]
+*SRQ-070.* The identity and contact of a reporter or a follower MUST sit in a `ReporterRecord`, in a restricted store.
+That store MUST be apart from the facts of the request.
+The reporter record MUST NOT reach the facade, a public page, the open data, an event or a third party.
+The person reported counts as a third party.
+Staff MUST read it only for a recorded purpose, and each read MUST be an access event under OBS-042.
+The service MUST ask the authorization engine before each read, under IAM-050 and IAM-051.
+
+[[SRQ-071]]
+*SRQ-071.* A service MUST use the contact of a reporter only for notices and questions about the request.
+A body MUST NOT add a reporter to a list for another purpose.
+
+== Anonymous reports
+
+[[SRQ-072]]
+*SRQ-072.* A category of public space MUST accept a report with no name or contact, unless its declaration says otherwise.
+A category MAY ask for a contact or an account, and MUST then state why in `anonymityReason`.
+A service MUST state the assurance level of each category, under IAM-001, from a documented assessment.
+A front end MUST tell a person who gives no contact that no notice will follow.
+
+Paris has required an account since March 2023, and states that anonymous reports caused many useless trips.
+No statute that the research read requires or forbids anonymous reports.
+This specification allows them by default for public space, and the declaration states each exception.
+
+== Confidential source
+
+[[SRQ-073]]
+*SRQ-073.* In a category flagged `enforcementCapable`, a reporter MUST be a confidential source by default.
+Each decision on a request to disclose the source MUST be a `DisclosureDecision`.
+It MUST name who decided and when, the basis of a profile, the reasons and the outcome.
+A service MUST NOT disclose a confidential source to the person reported except through such a decision.
+
+A bare citation of a section is not enough in Ontario.
+The privacy commissioner asked a town to exercise its discretion again before it upheld the refusal.
+The page xref:questions-for-counsel.adoc[Questions for counsel] asks which basis applies to a complaint between neighbors in Québec.
+
+== Location and photos of the reporter
+
+[[SRQ-074]]
+*SRQ-074.* A service MUST NOT store the location of a reporter apart from the location of the condition.
+The exception is a location that the reporter gives as their own.
+A front end MUST NOT read the location in the metadata of a photo without the consent of the reporter.
+It MUST show that location to the reporter as a suggestion before it uses it.
+
+FixMyStreet reads the location of a photo to help place the report.
+It then strips the metadata from the copy that it shows.
+
+== Targeted complaints
+
+[[SRQ-075]]
+*SRQ-075.* A body SHOULD watch for repeated reports against the same person or property in a category flagged `enforcementCapable`.
+It SHOULD review such a pattern before it acts on the next report.
+
+In 2025 the New York City Comptroller found that enforcement on building complaints fell most on some neighborhoods.
+It recommended safeguards against targeted complaints.
+
+== Retention by part
+
+[[SRQ-076]]
+*SRQ-076.* An issue MUST record the retention rule of each part of its record, from a profile.
+The parts are the request facts, the reporter data, the media and the call audio.
+A service MUST be able to destroy the reporter data of a request and keep its facts.
+A claim or a lawsuit MUST place a legal hold, and a hold MUST block disposal, under OBS-103.
+
+Québec keeps requests for three years after they close, and call recordings for three months.
+The facts of a request without its reporter can then serve statistics for longer, when the law allows it.
+
+== Handoffs of a confidential source
+
+[[SRQ-077]]
+*SRQ-077.* A handoff from a category flagged `enforcementCapable` MUST pass the facts of the request without the reporter record.
+It MUST record that it did.
+The reporter record MUST NOT reach a case without a confidentiality order of CAS-094 in that case.
+The scope of that order MUST cover the identity of the reporter.
+The only other way is a `DisclosureDecision` under SRQ-073 that allowed the disclosure before the handoff.
+The handoff MUST name that order or that decision.
+
+In a case on a by-law, the person reported is a party.
+Under CAS-075, an exhibit reaches each affected party unless a confidentiality order covers it.
+A complaint that entered the case with the name of its author would then reach the person reported.
+The page xref:questions-for-counsel.adoc[Questions for counsel] asks what happens when the complainant must testify.
+
+== References
+
+=== Informative
+
+* link:https://comptroller.nyc.gov/newsroom/press-releases/nyc-comptroller-landers-audit-exposes-racial-gaps-in-building-code-enforcement-based-on-311-complaints[Audit exposes racial gaps in building code enforcement based on 311 complaints], New York City Comptroller, 2025-04-21. link:https://web.archive.org/web/20260601012157/https://comptroller.nyc.gov/newsroom/press-releases/nyc-comptroller-landers-audit-exposes-racial-gaps-in-building-code-enforcement-based-on-311-complaints/[Archived copy]
+* link:https://nyc.streetsblog.org/2023/03/30/dept-of-investigation-says-cops-did-harass-311-callers-confirming-streetsblog-account[Department of Investigation says cops did harass 311 callers], Streetsblog NYC, 2023-03-30. link:https://web.archive.org/web/20260807194329/https://nyc.streetsblog.org/2023/03/30/dept-of-investigation-says-cops-did-harass-311-callers-confirming-streetsblog-account[Archived copy]
+* link:https://decisions.ipc.on.ca/ipc-cipvp/orders/en/132566/1/document.do[Order MO-2043, County of Norfolk], Information and Privacy Commissioner of Ontario, 2006-04-24. link:https://web.archive.org/web/20261209210109/https://decisions.ipc.on.ca/ipc-cipvp/orders/en/132566/1/document.do[Archived copy]
+* link:https://decisions.ipc.on.ca/ipc-cipvp/orders/en/144754/1/document.do[Order MO-3309-F], Information and Privacy Commissioner of Ontario, 2016-04-29. link:https://web.archive.org/web/20261209210120/https://decisions.ipc.on.ca/ipc-cipvp/orders/en/144754/1/document.do[Archived copy]
+* link:https://www.paris.fr/pages/dansmarue-pourquoi-la-connexion-a-monparis-est-devenue-obligatoire-24148[DansMaRue : pourquoi la connexion à MonParis est devenue obligatoire], Ville de Paris. link:https://web.archive.org/web/20260624003442/https://www.paris.fr/pages/dansmarue-pourquoi-la-connexion-a-monparis-est-devenue-obligatoire-24148[Archived copy]
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/FixMyStreet/ImageMagick.pm[FixMyStreet, ImageMagick.pm], mySociety, commit 51f43c2.
+* link:https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx[Recueil des règles de conservation des documents des organismes municipaux, rules 03-340 and 03-350], Bibliothèque et Archives nationales du Québec, version 2025. link:https://web.archive.org/web/20260123110205/https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-10 |First version.
+|===

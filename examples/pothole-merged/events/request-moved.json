@@ -1,0 +1,22 @@
+{
+  "specversion": "1.0",
+  "id": "019e0108-0002-7000-8000-000000000002",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.request.moved",
+  "time": "2026-11-03T16:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e0102-0001-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.request.moved.schema.json",
+  "data": {
+    "issueId": "019e0102-0001-7000-8000-000000000001",
+    "requestId": "019e0101-0002-7000-8000-000000000002",
+    "fromIssueId": "019e0102-0002-7000-8000-000000000002",
+    "mergeId": "019e0105-0001-7000-8000-000000000001",
+    "reason": "same-pothole",
+    "movedAt": "2026-11-03T16:00:00Z",
+    "actor": {
+      "actorId": "agent-voirie-0042",
+      "role": "staff"
+    }
+  }
+}

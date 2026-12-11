@@ -1,12 +1,55 @@
 # Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
-# This example row compares requirement TPL-001. Replace it with the rows of this specification.
-# Add one file per jurisdiction, such as ca.yaml or ca/qc.yaml, only when a source exists.
+# The international column draws on Open311 GeoReport v2, FixMyStreet and the audits of 311
+# services in Chicago, San Diego and Dallas, which bind no Canadian body. This file is
+# informational and not legal advice.
 topics:
-  keywords: {en: Requirement keywords, fr: Mots clés des exigences}
+  emergencies: {en: Emergencies and 311, fr: Urgences et 311}
+  claims: {en: Reports and damage claims, fr: Signalements et réclamations}
+  referral: {en: Referral to the competent body, fr: Renvoi à l’organisme compétent}
+  reporter-privacy: {en: Confidential source, fr: Source confidentielle}
+  open-data: {en: Location in open data, fr: Lieu dans les données ouvertes}
+  retention: {en: Retention of requests, fr: Conservation des requêtes}
+  service-levels: {en: Service targets, fr: Cibles de service}
 rows:
-  - id: TPL-001
-    topic: keywords
-    requirement: {en: Use the BCP 14 keywords., fr: Utiliser les mots clés du BCP 14.}
-    international: {en: "BCP 14 defines MUST, SHOULD and MAY. Only the capital forms carry that meaning.", fr: "Le BCP 14 définit MUST, SHOULD et MAY. Seules les majuscules ont ce sens."}
-    international_source: {title: "RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (BCP 14)", version: "BCP 14", date: "2017-05", url: "https://www.rfc-editor.org/info/rfc8174", archive: "https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/"}
-    fpsot: {en: "Keywords in capitals, with a fixed French mapping.", fr: "Mots clés en majuscules, avec une correspondance française fixe."}
+  - id: SRQ-024
+    topic: emergencies
+    requirement: {en: "Show the emergency number at intake, and never create a request in a category flagged for emergencies.", fr: "Afficher le numéro d’urgence à la réception, et ne jamais créer de requête dans une catégorie marquée pour les urgences."}
+    international: {en: "Open311 GeoReport v2 defines no emergency redirect: any service of the list takes a request.", fr: "Open311 GeoReport v2 ne définit aucune réorientation d’urgence : tout service de la liste accepte une requête."}
+    international_source: {title: "Open311 GeoReport v2, index.md, commit d65f0b9", date: "2021-04-30", url: "https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/index.md", archive: "https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/index.md"}
+    fpsot: {en: "A category flagged emergencyRedirect creates no request, and intake shows the emergency number of the profile.", fr: "Une catégorie marquée emergencyRedirect ne crée aucune requête, et la réception affiche le numéro d’urgence du profil."}
+  - id: SRQ-025
+    topic: claims
+    requirement: {en: "Never treat a request as a damage claim, and give the claims route and its notice period where it matters.", fr: "Ne jamais traiter une requête comme une réclamation, et donner la voie de réclamation et son délai d’avis quand il le faut."}
+    international: {en: "Open311 has no notion of a claim, and FixMyStreet sends reports to the body with no note on claims.", fr: "Open311 n’a aucune notion de réclamation, et FixMyStreet transmet les signalements à l’organisme sans note sur les réclamations."}
+    international_source: {title: "Open311 GeoReport v2, index.md, commit d65f0b9", date: "2021-04-30", url: "https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/index.md", archive: "https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/index.md"}
+    fpsot: {en: "The acknowledgment of a category flagged damageClaimRelevant says that the request is not a claim, with the route of a profile.", fr: "L’accusé de réception d’une catégorie marquée damageClaimRelevant dit que la requête n’est pas une réclamation, avec la voie d’un profil."}
+  - id: SRQ-054
+    topic: referral
+    requirement: {en: "Refer a request outside the competence of the body to the competent body, close it here and tell the reporter.", fr: "Renvoyer une requête hors de la compétence de l’organisme à l’organisme compétent, la fermer ici et en aviser l’auteur."}
+    international: {en: "San Diego showed referred requests as referred and closed at the same time, and its auditor asked it to stop.", fr: "San Diego montrait les requêtes renvoyées comme renvoyées et fermées à la fois, et son vérificateur lui a demandé d’y mettre fin."}
+    international_source: {title: "Performance Audit of the City's Get It Done Application and Service Requests Management, OCA-23-004, Office of the City Auditor, San Diego", date: "2022-10", url: "https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf", archive: "https://web.archive.org/web/20260112210151/https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf"}
+    fpsot: {en: "A referral is a SHOULD in core, which a profile may make a MUST; it closes the issue as referred-externally at once.", fr: "Le renvoi est une recommandation dans le noyau, qu’un profil peut rendre obligatoire; il ferme aussitôt le problème signalé comme referred-externally."}
+  - id: SRQ-073
+    topic: reporter-privacy
+    requirement: {en: "Treat the reporter in a category that can lead to enforcement as a confidential source, and record each decision to disclose.", fr: "Traiter l’auteur dans une catégorie qui peut mener à une sanction comme une source confidentielle, et consigner chaque décision de communication."}
+    international: {en: "In New York, officers could see the phone numbers of people who reported illegal parking, and harassed two of them.", fr: "À New York, des policiers pouvaient voir le numéro de téléphone des personnes qui signalaient du stationnement illégal, et en ont harcelé deux."}
+    international_source: {title: "Department of Investigation says cops did harass 311 callers, Streetsblog NYC", date: "2023-03-30", url: "https://nyc.streetsblog.org/2023/03/30/dept-of-investigation-says-cops-did-harass-311-callers-confirming-streetsblog-account", archive: "https://web.archive.org/web/20260807194329/https://nyc.streetsblog.org/2023/03/30/dept-of-investigation-says-cops-did-harass-311-callers-confirming-streetsblog-account"}
+    fpsot: {en: "The reporter is a confidential source by default in such a category, and a disclosure decision names its basis and its reasons.", fr: "L’auteur est une source confidentielle par défaut dans une telle catégorie, et une décision de communication nomme son fondement et ses motifs."}
+  - id: SRQ-081
+    topic: open-data
+    requirement: {en: "Generalize each public location by the level of its category, and never publish the address of a home.", fr: "Généraliser chaque lieu public selon le niveau de sa catégorie, et ne jamais publier l’adresse d’une habitation."}
+    international: {en: "San Francisco publishes no description, since staff cannot check it for personal data, and keeps the fields of Open311.", fr: "San Francisco ne publie aucune description, faute de pouvoir y vérifier l’absence de données personnelles, et garde les champs d’Open311."}
+    international_source: {title: "311 Cases, dataset explainer, DataSF", date: "2026-10-08", url: "https://sfdigitalservices.gitbook.io/dataset-explainers/311-cases", archive: "https://web.archive.org/web/20261008084536/https://sfdigitalservices.gitbook.io/dataset-explainers/311-cases"}
+    fpsot: {en: "Levels exact, segment, area and none; the default of core moves a point to the middle of the nearest street segment longer than 45 meters.", fr: "Niveaux exact, segment, area et none; la valeur par défaut du noyau place le point au milieu du tronçon de rue le plus proche de plus de 45 mètres."}
+  - id: SRQ-076
+    topic: retention
+    requirement: {en: "Keep each part of the record under its own retention rule, and let a legal hold block disposal.", fr: "Conserver chaque partie du dossier selon sa propre règle de conservation, et laisser une préservation de la preuve bloquer l’élimination."}
+    international: {en: "Open311 sets no retention, and FixMyStreet keeps reports until a person asks to hide them.", fr: "Open311 ne fixe aucune conservation, et FixMyStreet garde les signalements jusqu’à ce qu’une personne demande de les masquer."}
+    international_source: {title: "FixMyStreet, db/schema.sql, mySociety, commit 51f43c2", date: "2026-12-08", url: "https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/db/schema.sql", archive: "https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/db/schema.sql"}
+    fpsot: {en: "No retention in core; a profile sets the rule for request facts, reporter data, media and call audio, each with its schedule.", fr: "Aucune conservation dans le noyau; un profil fixe la règle des faits, des données de l’auteur, des médias et des enregistrements d’appel, chacune avec son calendrier."}
+  - id: SRQ-060
+    topic: service-levels
+    requirement: {en: "Declare each service target of a category by its start event, its stop event, its period and its share.", fr: "Déclarer chaque cible de service d’une catégorie par son événement de départ, son événement d’arrêt, sa période et sa part."}
+    international: {en: "Buckinghamshire attends an emergency defect of a road within two hours, and repairs others within five or 28 working days.", fr: "Le Buckinghamshire intervient sur un défaut urgent de la chaussée en deux heures, et répare les autres en cinq ou 28 jours ouvrables."}
+    international_source: {title: "Highway safety inspection policy, defect categorisation, Buckinghamshire Council", date: "2024-06-07", url: "https://www.buckinghamshire.gov.uk/parking-roads-and-transport/transport-policies-strategies-and-plans/highway-policies/highway-safety-inspection-policy/defect-categorisation", archive: "https://web.archive.org/web/20260109160123/https://www.buckinghamshire.gov.uk/parking-roads-and-transport/transport-policies-strategies-and-plans/highway-policies/highway-safety-inspection-policy/defect-categorisation/"}
+    fpsot: {en: "No target in core; each category declares its own, and a profile may cite a law that sets one.", fr: "Aucune cible dans le noyau; chaque catégorie déclare les siennes, et un profil peut citer une loi qui en fixe une."}

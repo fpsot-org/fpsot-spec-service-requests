@@ -1,0 +1,944 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+id: https://fpsot.org/model/service-requests
+name: service_requests
+title: FPSOT service requests model
+description: >-
+  LinkML model of the FPSOT service requests specification: the category declaration that a
+  deploying body publishes for each category of its concept scheme, with its Open311 attributes,
+  its flags, its publication level, its targets and its sub-states; the routing rule; the declared
+  operation; the service request, one per report of one person, with its public id, its reference,
+  its source, its channel, the location of the condition and its moves between issues; the issue,
+  the condition in one place, with its states, its one owner, its flags, its closures with their
+  verification, its clock and its handoffs; the merge, the transfer, the referral, the visit
+  attempt and the contest of a closure; the follower; the restricted reporter record and the
+  decision on a disclosure of a confidential source; the media item with its renditions and its
+  moderation; the notice; the intake redirect of an emergency category; the open-data record and
+  the published statistics; and the jurisdiction profile of service requests. Instants, dates,
+  durations, intervals, points and multilingual text come from the data types specification
+  (DAT-004 to DAT-006, DAT-010, DAT-014, DAT-020 to DAT-024, DAT-080 to DAT-082); parties from the
+  Party model of the data models specification (DMO-040); the profile source, the profile rule,
+  the channel, the digest, the media type and the clock state from the applications specification
+  (APP-010, APP-011, APP-054, APP-062, APP-091); and the service standard, the calendar reference
+  and the external identifier from the case specification (CAS-012, CAS-024, CAS-102). This model
+  redefines none of them. Each element cites its requirement IDs. The model says nothing about
+  storage (DMO-003). The request, the issue, the merge, the transfer, the referral, the attempt,
+  the contest, the operation, the follower, the reporter record, the disclosure decision, the
+  media item, the notice and the intake redirect are entities under DMO-021, each with its id. A
+  category declaration, a routing rule and a profile are published versioned artifacts,
+  identified by code and version, so they have no id.
+version: 0.1.0
+license: Community-Spec-1.0
+prefixes:
+  linkml: https://w3id.org/linkml/
+  dat: https://fpsot.org/model/data-types/
+  party: https://fpsot.org/model/party/
+  applications: https://fpsot.org/model/applications/
+  case: https://fpsot.org/model/case/
+  srq: https://fpsot.org/model/service-requests/
+  srqclose: https://fpsot.org/vocabularies/service-request-closure-reasons/concepts/
+  srqsource: https://fpsot.org/vocabularies/service-request-sources/concepts/
+  srqpub: https://fpsot.org/vocabularies/service-request-publication-levels/concepts/
+  srqseed: https://fpsot.org/vocabularies/service-request-seed-categories/concepts/
+default_prefix: srq
+default_range: string
+imports:
+  - linkml:types
+  # A copy of model/data-types.yaml, release v0.1.2 of the FPSOT data types specification, with no
+  # change (DMO-012).
+  - imports/data-types
+  # A copy of model/party.yaml, release v0.1.1 of the FPSOT data models specification, with no
+  # change (DMO-012).
+  - imports/party
+  # A copy of model/applications.yaml, release v0.1.1 of the FPSOT applications specification,
+  # with no change. It is the copy that the case model imports, so both resolve to the same file
+  # content. Its own imports resolve from model/imports/imports/.
+  - imports/applications
+  # A copy of model/case.yaml, release v0.1.0 of the FPSOT case specification, with no change. Its
+  # imports resolve from model/imports/imports/, which holds unchanged copies of the files that
+  # model/imports/ of the case specification holds at that release.
+  - imports/case
+
+classes:
+  ServiceRequestContainer:
+    tree_root: true
+    description: >-
+      A container that carries records of this model in one document, one list per class, such as
+      for a fixture or a bulk export. It is not an entity. DMO-014.
+    attributes:
+      exportedAt: {range: Instant, required: true, description: "The instant at which the records were read; the stale flag of SRQ-055 is judged at that instant. SRQ-055."}
+      categories: {range: CategoryDeclaration, multivalued: true, inlined_as_list: true, description: "Category declarations. SRQ-021."}
+      routingRules: {range: RoutingRule, multivalued: true, inlined_as_list: true, description: "Routing rules. SRQ-050."}
+      operations: {range: Operation, multivalued: true, inlined_as_list: true, description: "Declared operations. SRQ-062."}
+      requests: {range: ServiceRequest, multivalued: true, inlined_as_list: true, description: "Service requests. SRQ-030."}
+      issues: {range: Issue, multivalued: true, inlined_as_list: true, description: "Issues. SRQ-035."}
+      merges: {range: IssueMerge, multivalued: true, inlined_as_list: true, description: "Merges of issues. SRQ-037."}
+      transfers: {range: Transfer, multivalued: true, inlined_as_list: true, description: "Internal transfers. SRQ-053."}
+      referrals: {range: Referral, multivalued: true, inlined_as_list: true, description: "External referrals. SRQ-054."}
+      attempts: {range: VisitAttempt, multivalued: true, inlined_as_list: true, description: "Visit attempts. SRQ-045."}
+      contests: {range: ClosureContest, multivalued: true, inlined_as_list: true, description: "Contests of a completed closure. SRQ-048."}
+      followers: {range: Follower, multivalued: true, inlined_as_list: true, description: "Followers. SRQ-036."}
+      reporters: {range: ReporterRecord, multivalued: true, inlined_as_list: true, description: "Restricted reporter records. SRQ-070."}
+      disclosureDecisions: {range: DisclosureDecision, multivalued: true, inlined_as_list: true, description: "Decisions on a request to disclose a confidential source. SRQ-073."}
+      media: {range: MediaItem, multivalued: true, inlined_as_list: true, description: "Media items. SRQ-083."}
+      notices: {range: RequestNotice, multivalued: true, inlined_as_list: true, description: "Notices sent. SRQ-090 to SRQ-092."}
+      intakeRedirects: {range: IntakeRedirect, multivalued: true, inlined_as_list: true, description: "Intakes that an emergency category stopped. SRQ-024."}
+      withheldCounts: {range: WithheldCount, multivalued: true, inlined_as_list: true, description: "The count of requests that the open-data export withholds, per category that is not public. SRQ-084."}
+      statusProjections: {range: RequestStatusProjection, multivalued: true, inlined_as_list: true, description: "What a reporter or a follower sees. SRQ-049."}
+      openData: {range: OpenDataRecord, multivalued: true, inlined_as_list: true, description: "Rows of the open-data export. SRQ-084."}
+      statistics: {range: StatisticsRecord, multivalued: true, inlined_as_list: true, description: "Published statistics. SRQ-065."}
+
+  SrqActor:
+    description: >-
+      Who did an act: an opaque account id and a role, never a name. The applications model holds
+      ActingParty, which needs the party whose file it is; an anonymous request has no such party,
+      so this model names the actor alone. SRQ-041, IAM-057, OBS-092.
+    attributes:
+      actorId: {range: OpaqueId, required: true, description: "IAM-057, OBS-092."}
+      role: {range: SrqActorRole, required: true, description: "reporter, staff, service or partner. SRQ-041."}
+
+  # Categories (SRQ-020 to SRQ-028)
+
+  CategoryDeclaration:
+    description: >-
+      The settings of one category of the concept scheme of a body, published as a versioned
+      artifact. The labels repeat those of the scheme. SRQ-021.
+    attributes:
+      code: {range: CodeValue, required: true, description: "The skos:notation of the concept, also the Open311 service_code. SRQ-020, SRQ-103."}
+      version: {range: SemanticVersion, required: true, description: "SRQ-021."}
+      status: {range: DeclarationStatus, required: true, description: "draft, active or retired. SRQ-021, SRQ-023."}
+      scheme: {range: uri, required: true, description: "The URI of the concept scheme of the body. SRQ-020, VOC-002."}
+      schemeVersion: {range: SemanticVersion, required: true, description: "The release of that scheme. SRQ-020, VOC-035."}
+      label: {range: MultilingualText, inlined: true, required: true, description: "The skos:prefLabel of the concept in each language of the profiles. SRQ-020, DAT-004."}
+      definition: {range: MultilingualText, inlined: true, required: true, description: "The skos:definition of the concept. SRQ-020."}
+      group: {range: MultilingualText, inlined: true, description: "The label of its top concept or collection, the Open311 group. SRQ-103."}
+      keywords: {range: MultilingualText, inlined: true, description: "Its alternative labels, joined with commas, the Open311 keywords. SRQ-103."}
+      deployingBodyPartyId: {range: Organization, required: true, description: "SRQ-021, DMO-040."}
+      profiles: {range: ProfileReference, multivalued: true, inlined_as_list: true, required: true, description: "The profiles whose law applies, with their releases; core among them. SRQ-010, SRQ-014."}
+      visibility: {range: CategoryVisibility, required: true, description: "public, private or staff-only. SRQ-021, SRQ-080."}
+      attributes: {range: CategoryAttribute, multivalued: true, inlined_as_list: true, description: "SRQ-022."}
+      emergencyRedirect: {range: boolean, required: true, description: "SRQ-024."}
+      damageClaimRelevant: {range: boolean, required: true, description: "SRQ-025."}
+      claimsRoute: {range: CodeValue, description: "The code of the claims route of a profile, required when damageClaimRelevant. SRQ-025."}
+      claimsRouteUrl: {range: uri, description: "The page of the body that says where and how to claim, on a domain of the body; required when damageClaimRelevant. SRQ-025, APP-086."}
+      enforcementCapable: {range: boolean, required: true, description: "SRQ-073."}
+      redirectOnly: {range: boolean, required: true, description: "SRQ-026."}
+      redirectMessage: {range: MultilingualText, inlined: true, description: "Where to go instead, required when redirectOnly. SRQ-026."}
+      publicationLevel: {range: PublicationLevel, required: true, description: "exact, segment, area or none. SRQ-081."}
+      tiedToDwelling: {range: boolean, required: true, description: "True for noise, nuisance or sanitation near a home. SRQ-081."}
+      anonymity: {range: AnonymityRule, required: true, description: "allowed, contact-required or account-required. SRQ-072."}
+      anonymityReason: {range: MultilingualText, inlined: true, description: "Why the category asks for contact or an account; required unless allowed. SRQ-072."}
+      allowsPublicText: {range: boolean, required: true, description: "SRQ-082."}
+      allowsPublicMedia: {range: boolean, required: true, description: "SRQ-082."}
+      subStates: {range: IssueSubState, multivalued: true, inlined_as_list: true, description: "SRQ-040."}
+      targets: {range: ServiceTarget, multivalued: true, inlined_as_list: true, description: "SRQ-060."}
+      staleAfter: {range: Duration, required: true, description: "The time without an act after which an open issue is stale. SRQ-055."}
+      contestWindow: {range: Duration, description: "How long a reporter may contest a completed closure. SRQ-048."}
+      updateWithin: {range: Duration, description: "How soon staff record a field result. SRQ-056."}
+      retentionClass: {range: CodeValue, required: true, description: "SRQ-076."}
+      seedMatch: {range: SeedCategory, description: "The concept of the seed scheme that the category maps to. SRQ-027."}
+      validity: {range: DateInterval, inlined: true, description: "DMO-023."}
+
+  CategoryAttribute:
+    description: "One question of a category, in the form of an Open311 attribute. SRQ-022, SRQ-104."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-022."}
+      datatype: {range: Open311Datatype, required: true, description: "One of the six datatypes of Open311. SRQ-022."}
+      variable: {range: boolean, required: true, description: "False for a note that the person only reads. SRQ-022."}
+      required: {range: boolean, required: true, description: "SRQ-022."}
+      order: {range: integer, minimum_value: 1, required: true, description: "Unique within the category. SRQ-022."}
+      description: {range: MultilingualText, inlined: true, required: true, description: "SRQ-022."}
+      values: {range: AttributeValue, multivalued: true, inlined_as_list: true, description: "Required for the two list datatypes. SRQ-022."}
+
+  AttributeValue:
+    description: "One value of a list attribute. SRQ-022."
+    attributes:
+      key: {range: CodeValue, required: true, description: "SRQ-022."}
+      name: {range: MultilingualText, inlined: true, required: true, description: "SRQ-022."}
+
+  IssueSubState:
+    description: "A sub-state that a category adds under one core state. SRQ-040."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-040."}
+      state: {range: IssueState, required: true, description: "The core state it sits under. SRQ-040."}
+      label: {range: MultilingualText, inlined: true, required: true, description: "SRQ-040."}
+
+  ServiceTarget:
+    is_a: ServiceStandard
+    description: >-
+      A service target of a category: a service standard of CAS-024, with the calendar of a profile
+      on which its period counts and an optional priority band. SRQ-060.
+    slot_usage:
+      startEvent:
+        description: "first-request-received, the only start event. SRQ-060."
+      stopEvent:
+        description: "closed-completed, the default, first-inspection or handed-off. SRQ-060, SRQ-057."
+    attributes:
+      calendar: {range: CodeValue, description: "The code of a calendar of a profile, by reference; absent when the period counts in calendar time. SRQ-060, APP-055."}
+      priority: {range: CodeValue, description: "A priority band, such as urgent-safety. SRQ-060."}
+
+  # Routing (SRQ-050 to SRQ-056)
+
+  RoutingRule:
+    description: "Which body and unit take the issues of a category in an area. SRQ-050."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-050."}
+      version: {range: SemanticVersion, required: true, description: "SRQ-050."}
+      categoryCode: {range: CodeValue, required: true, description: "SRQ-050."}
+      areaRef: {range: uri, description: "The address of the published GeoJSON polygon of the area; absent for a rule that covers the whole territory. SRQ-050, DAT-081."}
+      responsibleBodyPartyId: {range: Organization, required: true, description: "SRQ-050."}
+      unitPartyId: {range: Organization, required: true, description: "SRQ-050, SRQ-052."}
+      queueCode: {range: CodeValue, description: "SRQ-052."}
+      order: {range: integer, minimum_value: 1, required: true, description: "The first matching rule wins. SRQ-050."}
+      ownerActorId: {range: OpaqueId, required: true, description: "Who keeps the rule up to date. SRQ-050."}
+      reviewBy: {range: CalendarDate, required: true, description: "SRQ-050."}
+      validity: {range: DateInterval, inlined: true, required: true, description: "DMO-023."}
+
+  Operation:
+    description: "A declared operation, such as a snowstorm, that suspends targets and may absorb issues. SRQ-062."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      code: {range: CodeValue, required: true, description: "SRQ-062."}
+      kind: {range: CodeValue, required: true, description: "Such as snow-operation or weather-event. SRQ-062."}
+      title: {range: MultilingualText, inlined: true, required: true, description: "SRQ-062."}
+      categoryCodes: {range: CodeValue, multivalued: true, required: true, description: "SRQ-062."}
+      areaRef: {range: uri, description: "The address of the published GeoJSON polygon of the area. SRQ-062, DAT-081."}
+      declaredAt: {range: Instant, required: true, description: "SRQ-062."}
+      declaredBy: {range: SrqActor, inlined: true, required: true, description: "SRQ-062."}
+      endedAt: {range: Instant, description: "SRQ-062."}
+      publicNotice: {range: MultilingualText, inlined: true, required: true, description: "The notice that the body published. SRQ-062."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  # Requests and issues (SRQ-030 to SRQ-039)
+
+  ServiceRequest:
+    description: "One report of one person, or one finding of a patrol, about a condition. SRQ-030."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      publicId: {range: Uuid, required: true, description: "A random version 4 UUID, the Open311 service_request_id and the id of public pages. SRQ-033, DAT-064."}
+      reference: {range: ReferenceNumber, required: true, description: "The private reference of the reporter. SRQ-033, APP-045."}
+      categoryCode: {range: CodeValue, required: true, description: "SRQ-030."}
+      categoryVersion: {range: SemanticVersion, required: true, description: "SRQ-030."}
+      issueId: {range: Issue, required: true, description: "The issue that the request belongs to now. SRQ-035."}
+      issueHistory: {range: IssueMove, multivalued: true, inlined_as_list: true, description: "Each move to another issue. SRQ-037."}
+      source: {range: RequestSource, required: true, description: "SRQ-032."}
+      channel: {range: Channel, required: true, description: "APP-091. SRQ-032."}
+      clientId: {range: CodeValue, description: "The client application that sent it through the facade. SRQ-105."}
+      receivedAt: {range: Instant, required: true, description: "Set by the server on first receipt, never changed. SRQ-031, APP-041."}
+      receiptId: {range: Uuid, required: true, description: "The id of the seal manifest of its receipt record. SRQ-031, APP-042."}
+      language: {range: LanguageTag, required: true, description: "SRQ-093."}
+      location: {range: ConditionLocation, inlined: true, required: true, description: "SRQ-034."}
+      reporterLocation: {range: Point, inlined: true, description: "Only when the reporter gave it as such. SRQ-074."}
+      description: {range: FreeText, description: "As the reporter wrote it, at most 4000 characters. SRQ-030."}
+      descriptionModeration: {range: ModerationState, description: "Required with description. SRQ-082."}
+      answers: {range: AttributeAnswer, multivalued: true, inlined_as_list: true, description: "SRQ-022."}
+      mediaIds: {range: MediaItem, multivalued: true, description: "SRQ-083."}
+      reporterId: {range: ReporterRecord, description: "Absent for an anonymous report. SRQ-070, SRQ-072."}
+      classification: {range: Classification, inlined: true, required: true, description: "SRQ-028."}
+      withdrawnAt: {range: Instant, description: "When the reporter withdrew the request. SRQ-044."}
+      withdrawnBy: {range: SrqActor, inlined: true, description: "The reporter who withdrew it, with the role reporter; required with withdrawnAt. SRQ-044."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  ConditionLocation:
+    description: "Where the condition is. At least one of the four forms. SRQ-034."
+    attributes:
+      point: {range: Point, inlined: true, description: "DAT-080 to DAT-082."}
+      address: {range: LocationAddress, inlined: true, description: "LOC-053."}
+      addressId: {range: ExternalIdentifier, inlined: true, description: "DAT-066."}
+      asset: {range: ExternalIdentifier, inlined: true, description: "An asset of an outside register, such as a pole. SRQ-034."}
+      precision: {range: LocationPrecision, required: true, description: "SRQ-034, SRQ-081."}
+
+  LocationAddress:
+    description: "A street address of a condition, in separate fields as written, never translated. LOC-053, LOC-055."
+    attributes:
+      streetNumber: {description: "LOC-053."}
+      street: {required: true, pattern: "\\S", description: "LOC-055."}
+      crossStreet: {description: "For an intersection. SRQ-034."}
+      municipality: {required: true, pattern: "\\S", description: "LOC-053."}
+      region: {description: "LOC-053."}
+      country: {range: CountryCode, required: true, description: "LOC-053."}
+
+  AttributeAnswer:
+    description: "The answer to one attribute of the category. SRQ-022."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-022."}
+      value: {range: Any, required: true, description: "SRQ-022."}
+
+  Classification:
+    description: "Who chose the category, and whether a person confirmed an automated choice. SRQ-028."
+    attributes:
+      by: {range: ClassificationSource, required: true, description: "reporter, staff or automated. SRQ-028."}
+      confirmedBy: {range: SrqActor, inlined: true, description: "Required for automated. SRQ-028."}
+      confirmedAt: {range: Instant, description: "SRQ-028."}
+
+  IssueMove:
+    description: "A move of a request from one issue to another, with its reason and actor. SRQ-037."
+    attributes:
+      fromIssueId: {range: Issue, required: true, description: "SRQ-037."}
+      toIssueId: {range: Issue, required: true, description: "SRQ-037."}
+      at: {range: Instant, required: true, description: "SRQ-037."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "A staff member; never a service. SRQ-037."}
+      reason: {range: CodeValue, required: true, description: "SRQ-037."}
+      mergeId: {range: IssueMerge, description: "SRQ-037."}
+
+  Issue:
+    description: "The condition in one place, with its state, its owner and its clock. SRQ-035."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      publicId: {range: Uuid, required: true, description: "A random version 4 UUID for public pages. SRQ-033."}
+      categoryCode: {range: CodeValue, required: true, description: "SRQ-035."}
+      categoryVersion: {range: SemanticVersion, required: true, description: "SRQ-035."}
+      categoryHistory: {range: CategoryChange, multivalued: true, inlined_as_list: true, description: "SRQ-053."}
+      deployingBodyPartyId: {range: Organization, required: true, description: "SRQ-035."}
+      location: {range: ConditionLocation, inlined: true, required: true, description: "SRQ-035."}
+      firstReceivedAt: {range: Instant, required: true, description: "The received instant of its first request, also at a body that referred it here. SRQ-035, SRQ-054."}
+      state: {range: IssueState, required: true, description: "SRQ-040."}
+      subState: {range: CodeValue, description: "SRQ-040."}
+      stateHistory: {range: IssueStateChange, multivalued: true, inlined_as_list: true, required: true, description: "SRQ-041."}
+      owner: {range: IssueOwner, inlined: true, description: "Required unless closed. SRQ-052."}
+      ownerHistory: {range: IssueOwnerChange, multivalued: true, inlined_as_list: true, required: true, description: "SRQ-052."}
+      flags: {range: IssueFlag, multivalued: true, inlined_as_list: true, description: "SRQ-055."}
+      lastActAt: {range: Instant, required: true, description: "SRQ-055."}
+      firstActionAt: {range: Instant, description: "The first act of staff. SRQ-064."}
+      closures: {range: IssueClosure, multivalued: true, inlined_as_list: true, description: "Every closure, kept across reopenings. SRQ-042, SRQ-047."}
+      clocks: {range: IssueClock, multivalued: true, inlined_as_list: true, description: "One per target of its category. SRQ-061."}
+      plannedAt: {range: Instant, description: "A planned date that staff set. SRQ-063."}
+      expectedAt: {range: Instant, description: "SRQ-063."}
+      expectedKind: {range: ExpectedKind, description: "target or planned; required with expectedAt. SRQ-063."}
+      operationIds: {range: Operation, multivalued: true, description: "SRQ-062."}
+      handoffs: {range: RequestHandoff, multivalued: true, inlined_as_list: true, description: "SRQ-038."}
+      retention: {range: IssueRetention, inlined: true, required: true, description: "SRQ-076."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  CategoryChange:
+    description: "A change of the category of an issue, on the same issue. SRQ-053."
+    attributes:
+      fromCode: {range: CodeValue, required: true, description: "SRQ-053."}
+      toCode: {range: CodeValue, required: true, description: "SRQ-053."}
+      at: {range: Instant, required: true, description: "SRQ-053."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-053."}
+      reason: {range: CodeValue, required: true, description: "SRQ-053."}
+
+  IssueStateChange:
+    description: "One move of an issue. SRQ-041."
+    attributes:
+      state: {range: IssueState, required: true, description: "The new state. SRQ-041."}
+      subState: {range: CodeValue, description: "SRQ-040."}
+      at: {range: Instant, required: true, description: "DAT-010."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-041."}
+      reason: {range: CodeValue, required: true, description: "SRQ-041."}
+      closureReason: {range: RequestClosureReason, description: "Required for a move to closed. SRQ-042."}
+
+  IssueOwner:
+    description: "The one owner unit of an open issue, or its triage queue. SRQ-052."
+    attributes:
+      unitPartyId: {range: Organization, required: true, description: "SRQ-052."}
+      queueCode: {range: CodeValue, description: "SRQ-051, SRQ-052."}
+      assigneeActorId: {range: OpaqueId, description: "A staff member of the unit. SRQ-052."}
+
+  IssueOwnerChange:
+    description: "One owner of an issue, from an instant. SRQ-052."
+    attributes:
+      owner: {range: IssueOwner, inlined: true, required: true, description: "SRQ-052."}
+      at: {range: Instant, required: true, description: "SRQ-052."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-052."}
+      reason: {range: CodeValue, required: true, description: "SRQ-052."}
+      routingRule: {range: CodeValue, description: "The routing rule that chose the owner. SRQ-050."}
+      transferId: {range: Transfer, description: "SRQ-053."}
+
+  IssueFlag:
+    description: "A flag of an issue, with when it was raised and cleared. SRQ-055."
+    attributes:
+      kind: {range: IssueFlagKind, required: true, description: "stale or overdue. SRQ-055."}
+      raisedAt: {range: Instant, required: true, description: "SRQ-055."}
+      clearedAt: {range: Instant, description: "SRQ-055."}
+
+  IssueClosure:
+    description: "One closure of an issue, kept when the issue reopens. SRQ-042."
+    attributes:
+      at: {range: Instant, required: true, description: "SRQ-042."}
+      reason: {range: RequestClosureReason, required: true, description: "SRQ-042."}
+      subReason: {range: CodeValue, description: "A sub-reason of a profile under the reason; required for not-responsible and no-further-action. SRQ-042, SRQ-044."}
+      publicNote: {range: MultilingualText, inlined: true, description: "Required unless the reason is completed. SRQ-043."}
+      verification: {range: ClosureVerification, inlined: true, description: "Required for completed. SRQ-044."}
+      attemptIds: {range: VisitAttempt, multivalued: true, description: "Required for unable-to-locate. SRQ-045."}
+      duplicateOfIssueId: {range: Issue, description: "Required for duplicate. SRQ-046."}
+      mergeId: {range: IssueMerge, description: "Required for duplicate. SRQ-037."}
+      referralId: {range: Referral, description: "Required for referred-externally. SRQ-054."}
+      reopenedAt: {range: Instant, description: "SRQ-047."}
+      reopenReason: {range: CodeValue, description: "Required with reopenedAt. SRQ-047."}
+      contestId: {range: ClosureContest, description: "The contest that reopened it, if any; such a closure never meets a target. SRQ-048, SRQ-064."}
+
+  ClosureVerification:
+    description: "How the body checked that the work was done, and who checked. SRQ-044."
+    attributes:
+      method: {range: VerificationMethod, required: true, description: "SRQ-044."}
+      verifiedBy: {range: SrqActor, inlined: true, required: true, description: "A person of the staff, with the role staff. SRQ-044, SRQ-028."}
+      verifiedAt: {range: Instant, required: true, description: "SRQ-044."}
+      attemptId: {range: VisitAttempt, description: "The visit, required for inspection; a crew report names it or a work order. SRQ-044."}
+      workOrder: {range: ExternalIdentifier, inlined: true, description: "Required for work-order-completion; a crew report names it or a visit. SRQ-044."}
+      workOrderOutcome: {range: CodeValue, description: "The outcome code of the outside system, as it writes it; required with workOrder. SRQ-044."}
+      workOrderResult: {range: AttemptResult, description: "What that outcome means here: found, not-found or no-access; required with workOrder. SRQ-044."}
+      mediaId: {range: MediaItem, description: "Required for photo. SRQ-044."}
+      handoffRecordId: {range: Uuid, description: "The record of a handoff whose outcome verifies the work, required for handoff-outcome. SRQ-044, SRQ-057."}
+
+  IssueClock:
+    description: >-
+      The clock of one target of the category on an issue. Its changes reuse the ClockState of
+      APP-054. A transfer or a reopening never starts it again. SRQ-061.
+    attributes:
+      targetCode: {range: CodeValue, required: true, description: "SRQ-060."}
+      startedAt: {range: Instant, required: true, description: "The instant of the start event. SRQ-061."}
+      history: {range: ClockState, inlined: true, required: true, description: "APP-054."}
+      suspensions: {range: TargetSuspension, multivalued: true, inlined_as_list: true, description: "SRQ-062."}
+      dueAt: {range: Instant, description: "SRQ-063."}
+      metAt: {range: Instant, description: "The instant of the stop event. SRQ-061."}
+
+  TargetSuspension:
+    description: "A stop of the clock of a target for a declared operation, with its reason and notice. SRQ-062."
+    attributes:
+      id: {range: Uuid, required: true, description: "SRQ-062."}
+      reason: {range: CodeValue, required: true, description: "SRQ-062."}
+      operationId: {range: Operation, required: true, description: "SRQ-062."}
+      startedAt: {range: Instant, required: true, description: "SRQ-062."}
+      endedAt: {range: Instant, description: "SRQ-062."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-062."}
+      noticeIds: {range: RequestNotice, multivalued: true, required: true, description: "The notices to the reporters and followers. SRQ-062."}
+
+  RequestHandoff:
+    description: "A record that an issue started in another specification or system, by kind and id. SRQ-038."
+    attributes:
+      kind: {range: RequestHandoffKind, required: true, description: "case, application, booking or work-order. SRQ-038."}
+      id: {range: Uuid, description: "The id of that record, for the FPSOT kinds. DAT-066."}
+      externalId: {range: ExternalIdentifier, inlined: true, description: "Required for work-order. SRQ-038, DAT-066."}
+      at: {range: Instant, required: true, description: "SRQ-038."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-038."}
+      progressLabel: {range: CodeValue, description: "The status that the owner of that record shows, read from it. SRQ-038, SRQ-122."}
+      progressHistory: {range: HandoffProgress, multivalued: true, inlined_as_list: true, description: "Each change of that status, read from the owner of the record; each one is an act. SRQ-055, SRQ-057."}
+      endedAt: {range: Instant, description: "When the record ended at its owner. SRQ-057."}
+      outcome: {range: CodeValue, description: "The outcome that the owner of the record gives, required with endedAt. SRQ-057."}
+      reporterPassed: {range: boolean, required: true, description: "Whether the handoff passed the reporter record. SRQ-077."}
+      confidentialityOrderId: {range: Uuid, description: "The ConfidentialityOrder of CAS-094 in the case that covers the identity of the reporter. SRQ-077."}
+      disclosureDecisionId: {range: DisclosureDecision, description: "The decision that allowed the disclosure of the reporter. SRQ-073, SRQ-077."}
+
+  HandoffProgress:
+    description: "One change of the status of a handed-off record, as its owner gives it. SRQ-057."
+    attributes:
+      label: {range: CodeValue, required: true, description: "SRQ-057."}
+      at: {range: Instant, required: true, description: "SRQ-055, SRQ-057."}
+
+  IssueRetention:
+    description: "The retention data of an issue and its requests, by record part, as references. SRQ-076."
+    attributes:
+      parts: {range: PartRetention, multivalued: true, inlined_as_list: true, required: true, description: "SRQ-076."}
+      holds: {range: RetentionHold, multivalued: true, inlined_as_list: true, description: "SRQ-076, OBS-103."}
+
+  PartRetention:
+    description: "The rule of the retention schedule for one part of the record. SRQ-076."
+    attributes:
+      part: {range: RecordPart, required: true, description: "SRQ-076."}
+      ruleCode: {range: CodeValue, required: true, description: "The code of a retention rule of a profile. SRQ-076."}
+      eligibleOn: {range: CalendarDate, description: "SRQ-076."}
+      disposedAt: {range: Instant, description: "SRQ-076."}
+
+  RetentionHold:
+    description: "A legal hold on the records of an issue. SRQ-076, OBS-103."
+    attributes:
+      kind: {range: CodeValue, required: true, description: "Such as claim or litigation. SRQ-076."}
+      placedAt: {range: Instant, required: true, description: "OBS-103."}
+      placedBy: {range: SrqActor, inlined: true, required: true, description: "OBS-103."}
+      releasedAt: {range: Instant, description: "OBS-103."}
+
+  IssueMerge:
+    description: "A merge of one issue into another, decided by a person. Nothing is deleted. SRQ-037."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      survivingIssueId: {range: Issue, required: true, description: "SRQ-037."}
+      absorbedIssueId: {range: Issue, required: true, description: "SRQ-037."}
+      movedRequestIds: {range: ServiceRequest, multivalued: true, required: true, description: "SRQ-037."}
+      at: {range: Instant, required: true, description: "SRQ-037."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "A staff member. SRQ-037."}
+      reason: {range: CodeValue, required: true, description: "SRQ-037."}
+      suggestedBy: {range: ClassificationSource, description: "Who suggested the merge, if not the person who decided it. SRQ-037."}
+
+  Transfer:
+    description: "An internal transfer of an issue to another unit of the same body. SRQ-053."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      issueId: {range: Issue, required: true, description: "SRQ-053."}
+      fromUnitPartyId: {range: Organization, required: true, description: "SRQ-053."}
+      toUnitPartyId: {range: Organization, required: true, description: "SRQ-053."}
+      at: {range: Instant, required: true, description: "SRQ-053."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-053."}
+      reason: {range: CodeValue, required: true, description: "SRQ-053."}
+
+  Referral:
+    description: "An external referral of an issue to another body, which closes it here. SRQ-054."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      issueId: {range: Issue, required: true, description: "SRQ-054."}
+      receivingBody: {range: ExternalIdentifier, inlined: true, required: true, description: "The receiving body, by an identifier and its scheme. SRQ-054, CAS-102."}
+      receivingBodyName: {range: MultilingualText, inlined: true, required: true, description: "SRQ-054."}
+      receivingContact: {range: uri, required: true, description: "Where the reporter can reach that body. SRQ-054."}
+      externalReference: {range: ExternalIdentifier, inlined: true, description: "The reference that the receiving body gave, if any. SRQ-054."}
+      at: {range: Instant, required: true, description: "SRQ-054."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-054."}
+      reason: {range: CodeValue, required: true, description: "SRQ-054."}
+      dutyRule: {range: CodeValue, description: "The referral rule of a profile that applied. SRQ-054."}
+
+  VisitAttempt:
+    description: "One visit or inspection of a condition, with its result. SRQ-044, SRQ-045."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      issueId: {range: Issue, required: true, description: "SRQ-045."}
+      at: {range: Instant, required: true, description: "SRQ-045."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-045."}
+      result: {range: AttemptResult, required: true, description: "found, not-found or no-access. SRQ-044, SRQ-045."}
+      measurement: {range: Any, description: "A measure that a standard needs, such as the depth of a pothole. SRQ-045."}
+
+  ClosureContest:
+    description: "A contest of a completed closure by a reporter, and its result. SRQ-048."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      issueId: {range: Issue, required: true, description: "SRQ-048."}
+      closureAt: {range: Instant, required: true, description: "The closure contested. SRQ-048."}
+      requestId: {range: ServiceRequest, required: true, description: "The request of the reporter who contests. SRQ-048."}
+      contestedAt: {range: Instant, required: true, description: "SRQ-048."}
+      result: {range: ContestResult, required: true, description: "reopened or linked-issue. SRQ-048."}
+      linkedIssueId: {range: Issue, description: "Required for linked-issue. SRQ-048."}
+
+  Follower:
+    description: "A person who follows an issue, with consent and a contact for notices. SRQ-036."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      issueId: {range: Issue, required: true, description: "SRQ-036."}
+      reporterId: {range: ReporterRecord, required: true, description: "The restricted record that holds the contact. SRQ-036, SRQ-070."}
+      basis: {range: FollowBasis, required: true, description: "chose-to-follow, reporter or merged-reporter. SRQ-036, SRQ-037."}
+      consentAt: {range: Instant, required: true, description: "SRQ-036."}
+      since: {range: Instant, required: true, description: "SRQ-036."}
+      endedAt: {range: Instant, description: "SRQ-092."}
+
+  # Reporter privacy (SRQ-070 to SRQ-076)
+
+  ReporterRecord:
+    description: >-
+      The identity and contact of a reporter or a follower, kept apart from the request facts in a
+      restricted store. It never reaches the facade, public pages, open data, events or a third
+      party. SRQ-070.
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      partyId: {range: Person, description: "The party, when the person signed in. DMO-040."}
+      name: {range: NameText, description: "As the person gave it. SRQ-070."}
+      email: {range: EmailAddressValue, description: "DMO-034."}
+      telephone: {range: TelephoneNumberValue, description: "DMO-034."}
+      preferredChannel: {range: NotificationChannel, description: "SRQ-092."}
+      language: {range: LanguageTag, required: true, description: "SRQ-093."}
+      languageBasis: {range: CodeValue, description: "The language rule of a profile that allows a language other than the first. SRQ-093."}
+      confidentialSource: {range: boolean, required: true, description: "SRQ-073."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  DisclosureDecision:
+    description: "A decision on a request to disclose who a confidential source is, with its basis and reasons. SRQ-073."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      reporterId: {range: ReporterRecord, required: true, description: "SRQ-073."}
+      requestedAt: {range: Instant, required: true, description: "SRQ-073."}
+      decidedAt: {range: Instant, required: true, description: "SRQ-073."}
+      decidedBy: {range: SrqActor, inlined: true, required: true, description: "SRQ-073."}
+      outcome: {range: DisclosureOutcome, required: true, description: "refused, disclosed or partly-disclosed. SRQ-073."}
+      legalBasis: {range: CodeValue, required: true, description: "The code of a confidential-source basis of a profile. SRQ-073."}
+      reasons: {range: FreeText, required: true, description: "SRQ-073."}
+
+  # Public view, media and open data (SRQ-080 to SRQ-084)
+
+  MediaItem:
+    description: "A photo or a file that a reporter or staff gave, with its original and its public renditions. SRQ-083."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      requestId: {range: ServiceRequest, description: "SRQ-083."}
+      issueId: {range: Issue, description: "For a photo of staff. SRQ-044."}
+      mediaType: {range: MediaType, required: true, description: "APP-060, APP-061."}
+      originalDigest: {range: Digest, inlined: true, required: true, description: "The digest of the original, kept byte for byte in a restricted store. SRQ-083, APP-062, APP-064."}
+      scanState: {range: ScanState, required: true, description: "APP-063."}
+      gpsUse: {range: GpsUse, required: true, description: "not-read, read-with-consent. SRQ-074."}
+      moderation: {range: ModerationState, required: true, description: "SRQ-082."}
+      moderationHistory: {range: ModerationAction, multivalued: true, inlined_as_list: true, description: "SRQ-082."}
+      renditions: {range: MediaRendition, multivalued: true, inlined_as_list: true, description: "SRQ-083."}
+      createdAt: {range: Instant, required: true, description: "DMO-050."}
+      updatedAt: {range: Instant, required: true, description: "DMO-050."}
+
+  MediaRendition:
+    description: "A public rendition of a media item, with its own digest and its metadata stripped. SRQ-083."
+    attributes:
+      id: {range: Uuid, required: true, description: "SRQ-083."}
+      digest: {range: Digest, inlined: true, required: true, description: "APP-062, APP-064."}
+      metadataStripped: {range: boolean, required: true, description: "SRQ-083."}
+      facesAndPlatesBlurred: {range: boolean, required: true, description: "SRQ-083."}
+      url: {range: uri, required: true, description: "SRQ-083."}
+
+  ModerationAction:
+    description: "One act of moderation on a text or a media item, with its reason. SRQ-082."
+    attributes:
+      state: {range: ModerationState, required: true, description: "SRQ-082."}
+      at: {range: Instant, required: true, description: "SRQ-082."}
+      actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-082."}
+      reason: {range: CodeValue, required: true, description: "SRQ-082."}
+
+  OpenDataRecord:
+    description: >-
+      One row of the open-data export: only the fields of the whitelist of SRQ-080, with the
+      location generalized. It holds no free text, no media and no reporter data. SRQ-080, SRQ-084.
+    attributes:
+      publicId: {range: Uuid, required: true, description: "The public id of the request. SRQ-080."}
+      issuePublicId: {range: Uuid, required: true, description: "SRQ-080, SRQ-084."}
+      categoryCode: {range: CodeValue, required: true, description: "SRQ-080."}
+      categoryLabel: {range: MultilingualText, inlined: true, required: true, description: "SRQ-080."}
+      location: {range: Point, inlined: true, description: "Absent for the level none. SRQ-081."}
+      publicationLevel: {range: PublicationLevel, required: true, description: "SRQ-081."}
+      generalizationMethod: {range: CodeValue, description: "Required unless the level is exact or none. SRQ-081."}
+      receivedDate: {range: CalendarDate, required: true, description: "SRQ-080."}
+      state: {range: IssueState, required: true, description: "SRQ-080."}
+      stateDate: {range: CalendarDate, required: true, description: "SRQ-080."}
+      closureReason: {range: RequestClosureReason, description: "SRQ-080."}
+      channel: {range: Channel, required: true, description: "SRQ-080."}
+
+  WithheldCount:
+    description: "How many requests of a category that is not public the open-data export withholds. SRQ-084."
+    attributes:
+      categoryCode: {range: CodeValue, required: true, description: "SRQ-084."}
+      requests: {range: integer, minimum_value: 0, required: true, description: "SRQ-084."}
+
+  StatisticsRecord:
+    description: "Published figures for one category, area and period, with their measurement rules. SRQ-064, SRQ-065."
+    attributes:
+      categoryCode: {range: CodeValue, required: true, description: "SRQ-064."}
+      areaCode: {range: CodeValue, required: true, description: "SRQ-064."}
+      period: {range: DateInterval, inlined: true, required: true, description: "SRQ-064."}
+      requestsReceived: {range: integer, minimum_value: 0, required: true, description: "SRQ-064."}
+      issuesOpened: {range: integer, minimum_value: 0, required: true, description: "SRQ-064."}
+      closuresByReason: {range: Any, required: true, description: "A count per closure reason. SRQ-064."}
+      openAtEnd: {range: integer, minimum_value: 0, required: true, description: "Every issue still open at the end of the period. SRQ-065."}
+      oldestOpenDays: {range: integer, minimum_value: 0, description: "SRQ-064."}
+      shareWithinTarget: {range: Any, description: "A whole percentage per target code. SRQ-064."}
+      reopened: {range: integer, minimum_value: 0, description: "SRQ-064."}
+      measurementRules: {range: uri, required: true, description: "The published rules: population, start and stop events, exclusions. SRQ-065."}
+      excludesOpen: {range: boolean, required: true, description: "Always false. SRQ-065."}
+
+  RequestStatusProjection:
+    description: "What a reporter or a follower sees of a request: a label of a closed list. SRQ-049."
+    attributes:
+      requestId: {range: ServiceRequest, required: true, description: "SRQ-049."}
+      label: {range: RequestStatusLabel, required: true, description: "SRQ-049."}
+      since: {range: Instant, required: true, description: "SRQ-049."}
+      closureReason: {range: RequestClosureReason, description: "Required for closed. SRQ-049."}
+      expectedAt: {range: Instant, description: "SRQ-063."}
+      expectedKind: {range: ExpectedKind, description: "SRQ-063."}
+      handlingBodyPartyId: {range: Organization, required: true, description: "SRQ-049."}
+
+  # Notifications (SRQ-090 to SRQ-095)
+
+  RequestNotice:
+    description: "One notice sent to a reporter or a follower. It holds no sensitive content. SRQ-090 to SRQ-092."
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      kind: {range: NoticeKind, required: true, description: "SRQ-090, SRQ-091."}
+      issueId: {range: Issue, required: true, description: "SRQ-091."}
+      requestId: {range: ServiceRequest, description: "The request of the recipient, for a reporter. SRQ-091."}
+      followerId: {range: Follower, description: "The follower, for a follower. SRQ-091."}
+      recipientId: {range: ReporterRecord, required: true, description: "SRQ-092."}
+      channel: {range: NotificationChannel, required: true, description: "APP-087."}
+      language: {range: LanguageTag, required: true, description: "SRQ-093."}
+      template: {range: CodeValue, required: true, description: "APP-085."}
+      closureReason: {range: RequestClosureReason, description: "Required for closure. SRQ-091."}
+      includesClaimsNote: {range: boolean, description: "SRQ-025, SRQ-090."}
+      sentAt: {range: Instant, required: true, description: "APP-087."}
+      deliveryStatus: {range: DeliveryStatus, required: true, description: "APP-087."}
+
+  IntakeRedirect:
+    description: >-
+      An intake that an emergency category or a redirect category stopped. It holds no personal data
+      and creates no request. SRQ-024, SRQ-026.
+    attributes:
+      id: {identifier: true, range: Uuid, description: "DMO-021."}
+      categoryCode: {range: CodeValue, required: true, description: "SRQ-024."}
+      at: {range: Instant, required: true, description: "SRQ-024."}
+      channel: {range: Channel, required: true, description: "SRQ-024."}
+      kind: {range: RedirectKind, required: true, description: "emergency or other-service. SRQ-024, SRQ-026."}
+      shownContact: {required: true, pattern: "\\S", description: "The number or address shown, from the profile. SRQ-024."}
+      warmTransfer: {range: boolean, description: "True when an assisted channel transferred the call. SRQ-024."}
+
+  # Profiles (SRQ-010 to SRQ-014)
+
+  ServiceRequestProfile:
+    description: "A jurisdiction profile of service requests, released apart from the core rules. SRQ-010, SRQ-011."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-010."}
+      version: {range: SemanticVersion, required: true, description: "SRQ-011."}
+      title: {range: MultilingualText, inlined: true, required: true, description: "DAT-005."}
+      jurisdiction: {range: JurisdictionCode, description: "Absent for core. SRQ-010."}
+      comparisonOnly: {range: boolean, description: "True for a profile that serves a comparison fixture only. SRQ-010."}
+      sources: {range: ProfileSource, multivalued: true, inlined_as_list: true, description: "SRQ-010."}
+      calendars: {range: CalendarReference, multivalued: true, inlined_as_list: true, description: "SRQ-012, SRQ-060."}
+      emergencyContacts: {range: EmergencyContact, multivalued: true, inlined_as_list: true, description: "SRQ-024."}
+      shortCodes: {range: ProfileValue, multivalued: true, inlined_as_list: true, description: "Such as 311. SRQ-012."}
+      claimsRoutes: {range: ClaimsRoute, multivalued: true, inlined_as_list: true, description: "SRQ-025."}
+      referralRules: {range: ReferralRule, multivalued: true, inlined_as_list: true, description: "SRQ-054."}
+      languages: {range: ProfileLanguage, multivalued: true, inlined_as_list: true, description: "In order; the first is the default. SRQ-093, SRQ-110."}
+      languageRules: {range: ProfileRule, multivalued: true, inlined_as_list: true, description: "When another language may serve a person. SRQ-093."}
+      confidentialSourceBases: {range: ProfileCode, multivalued: true, inlined_as_list: true, description: "SRQ-073."}
+      retentionRules: {range: PartRetentionRule, multivalued: true, inlined_as_list: true, description: "SRQ-076."}
+      generalizationMethods: {range: GeneralizationMethod, multivalued: true, inlined_as_list: true, description: "SRQ-081."}
+      closureSubReasons: {range: ClosureSubReason, multivalued: true, inlined_as_list: true, description: "The sub-reasons under a closure reason; core may hold them, since they are no value of a law. SRQ-042, SRQ-044."}
+      openDataMappings: {range: OpenDataMapping, multivalued: true, inlined_as_list: true, description: "SRQ-084."}
+      queryLimits: {range: QueryLimits, inlined: true, description: "Lower limits than the defaults of core. SRQ-109."}
+      rules: {range: ProfileRule, multivalued: true, inlined_as_list: true, description: "The other legal rules of the profile, each with its sources. SRQ-011."}
+      defaults: {range: ServiceRequestDefaults, inlined: true, description: "Only in core. SRQ-014."}
+
+  EmergencyContact:
+    description: "The number that intake shows for an emergency, with its source. SRQ-024."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-024."}
+      number: {required: true, pattern: "^[0-9]{2,6}$", description: "SRQ-024."}
+      label: {range: MultilingualText, inlined: true, required: true, description: "SRQ-024."}
+      sourceId: {range: CodeValue, required: true, description: "SRQ-011."}
+
+  ProfileValue:
+    description: "A value that a profile sets, with its sources. SRQ-011."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-011."}
+      value: {required: true, pattern: "\\S", description: "SRQ-011."}
+      summary: {range: MultilingualText, inlined: true, description: "SRQ-011."}
+      sourceIds: {range: CodeValue, multivalued: true, description: "Required outside core. SRQ-011."}
+
+  ClaimsRoute:
+    description: >-
+      The legal frame of a claims route: the note that a request is not a claim, the notice period
+      and the event that starts it. The route itself, which office and which form, is a page of
+      each body, which its category declaration names in claimsRouteUrl. SRQ-025.
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-025."}
+      notice: {range: MultilingualText, inlined: true, required: true, description: "The note that the acknowledgment shows: not a claim, the notice period and what starts it. SRQ-025."}
+      noticePeriod: {range: Duration, required: true, description: "SRQ-025."}
+      trigger: {range: CodeValue, required: true, description: "What starts the notice period, such as event. SRQ-025."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true, description: "SRQ-011."}
+
+  GeneralizationMethod:
+    description: "A method that generalizes a public location, with the least distance that it keeps from a point given. SRQ-081."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-081."}
+      value: {required: true, pattern: "\\S", description: "SRQ-081."}
+      summary: {range: MultilingualText, inlined: true, description: "SRQ-081."}
+      minDistanceMeters: {range: integer, minimum_value: 1, required: true, description: "A published point lies at least this far from each point given. SRQ-081."}
+      sourceIds: {range: CodeValue, multivalued: true, description: "Required outside core. SRQ-011."}
+
+  ClosureSubReason:
+    description: "A sub-reason under one closure reason, with its label. SRQ-042, SRQ-044."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-042."}
+      reason: {range: RequestClosureReason, required: true, description: "SRQ-042."}
+      label: {range: MultilingualText, inlined: true, required: true, description: "SRQ-043."}
+
+  ReferralRule:
+    description: "Whether a body must refer a request for a matter outside its competence. SRQ-054."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-054."}
+      strength: {range: ReferralStrength, required: true, description: "must or should. SRQ-054."}
+      tellReporter: {range: boolean, required: true, description: "SRQ-054."}
+      sourceIds: {range: CodeValue, multivalued: true, description: "Required outside core. SRQ-011."}
+
+  ProfileLanguage:
+    description: "A language of a profile. SRQ-093."
+    attributes:
+      language: {range: LanguageTag, required: true, description: "LOC-001."}
+      designation: {range: boolean, required: true, description: "True for the language whose label is the designation of a category. SRQ-093."}
+      sourceId: {range: CodeValue, description: "Required outside core. SRQ-011."}
+
+  PartRetentionRule:
+    description: "How long one part of the record stays, and what follows, with the rule of the schedule. SRQ-076."
+    attributes:
+      code: {range: CodeValue, required: true, description: "SRQ-076."}
+      part: {range: RecordPart, required: true, description: "SRQ-076."}
+      period: {range: Duration, required: true, description: "SRQ-076."}
+      trigger: {range: CodeValue, required: true, description: "Such as closure or recording. SRQ-076."}
+      disposition: {range: FinalDisposition, required: true, description: "SRQ-076."}
+      scheduleRef: {required: true, pattern: "\\S", description: "The rule of the retention schedule. SRQ-076, OBS-102."}
+      sourceIds: {range: CodeValue, multivalued: true, required: true, description: "SRQ-011."}
+
+  OpenDataMapping:
+    description: "How the open-data export maps to a field of an outside standard. SRQ-084."
+    attributes:
+      standard: {range: CodeValue, required: true, description: "SRQ-084."}
+      field: {required: true, pattern: "\\S", description: "The field name of that standard, as a fact. SRQ-084."}
+      fromField: {required: true, pattern: "\\S", description: "The SRQ field or the fixed value. SRQ-084."}
+      sourceId: {range: CodeValue, required: true, description: "SRQ-011."}
+
+  QueryLimits:
+    description: "The window and the cap of a GET on requests of the facade. SRQ-109."
+    attributes:
+      maxDays: {range: integer, minimum_value: 1, required: true, description: "SRQ-109."}
+      maxResults: {range: integer, minimum_value: 1, required: true, description: "SRQ-109."}
+
+  ServiceRequestDefaults:
+    description: "The defaults of the core profile, which hold no value of a law. SRQ-014."
+    attributes:
+      anonymity: {range: AnonymityRule, required: true, description: "allowed. SRQ-014, SRQ-072."}
+      generalizationMethod: {required: true, pattern: "\\S", description: "segment-midpoint-45m. SRQ-014, SRQ-081."}
+      generalizationMinDistanceMeters: {range: integer, minimum_value: 1, required: true, description: "20, the least distance of the method of core. SRQ-014, SRQ-081."}
+      publishText: {range: boolean, required: true, description: "false. SRQ-014, SRQ-082."}
+      publishMedia: {range: boolean, required: true, description: "false. SRQ-014, SRQ-082."}
+      confidentialSourceWhenEnforcement: {range: boolean, required: true, description: "true. SRQ-014, SRQ-073."}
+      referralStrength: {range: ReferralStrength, required: true, description: "should. SRQ-014, SRQ-054."}
+      duplicateAction: {range: DuplicateAction, required: true, description: "warn. SRQ-014, SRQ-037."}
+      queryLimits: {range: QueryLimits, inlined: true, required: true, description: "90 days and 1000 results. SRQ-014, SRQ-109."}
+
+enums:
+  SrqActorRole:
+    description: SRQ-041.
+    permissible_values: {reporter: {}, staff: {}, service: {}, partner: {}}
+  DeclarationStatus:
+    description: SRQ-021.
+    permissible_values: {draft: {}, active: {}, retired: {}}
+  CategoryVisibility:
+    description: SRQ-021, SRQ-080.
+    permissible_values: {public: {}, private: {}, staff-only: {}}
+  Open311Datatype:
+    description: The six datatypes of an Open311 attribute. SRQ-022.
+    permissible_values: {string: {}, number: {}, datetime: {}, text: {}, singlevaluelist: {}, multivaluelist: {}}
+  AnonymityRule:
+    description: SRQ-072.
+    permissible_values: {allowed: {}, contact-required: {}, account-required: {}}
+  LocationPrecision:
+    description: SRQ-034.
+    permissible_values: {device-gps: {}, map-pin: {}, geocoded-address: {}, asset: {}, staff-placed: {}, described: {}}
+  ClassificationSource:
+    description: SRQ-028.
+    permissible_values: {reporter: {}, staff: {}, automated: {}}
+  IssueState:
+    description: SRQ-040.
+    permissible_values:
+      submitted: {}
+      triaged: {}
+      assigned: {}
+      scheduled: {}
+      in-progress: {}
+      on-hold: {}
+      closed: {}
+  IssueFlagKind:
+    description: SRQ-055.
+    permissible_values: {stale: {}, overdue: {}}
+  VerificationMethod:
+    description: SRQ-044.
+    permissible_values: {inspection: {}, work-order-completion: {}, photo: {}, crew-report: {}, handoff-outcome: {}}
+  AttemptResult:
+    description: SRQ-044, SRQ-045.
+    permissible_values: {found: {}, not-found: {}, no-access: {}}
+  ContestResult:
+    description: SRQ-048.
+    permissible_values: {reopened: {}, linked-issue: {}}
+  ExpectedKind:
+    description: SRQ-063.
+    permissible_values: {target: {}, planned: {}}
+  RequestHandoffKind:
+    description: SRQ-038.
+    permissible_values: {case: {}, application: {}, booking: {}, work-order: {}}
+  RecordPart:
+    description: SRQ-076.
+    permissible_values: {request-facts: {}, reporter-data: {}, media: {}, call-audio: {}}
+  FollowBasis:
+    description: SRQ-036, SRQ-037.
+    permissible_values: {chose-to-follow: {}, reporter: {}, merged-reporter: {}}
+  DisclosureOutcome:
+    description: SRQ-073.
+    permissible_values: {refused: {}, disclosed: {}, partly-disclosed: {}}
+  ModerationState:
+    description: SRQ-082.
+    permissible_values: {pending: {}, published: {}, redacted: {}, hidden: {}}
+  GpsUse:
+    description: SRQ-074.
+    permissible_values: {not-read: {}, read-with-consent: {}}
+  RequestStatusLabel:
+    description: SRQ-049.
+    permissible_values: {received: {}, in-progress: {}, scheduled: {}, on-hold: {}, closed: {}}
+  NoticeKind:
+    description: SRQ-090, SRQ-091, SRQ-062.
+    permissible_values:
+      acknowledgment: {}
+      state-change: {}
+      closure: {}
+      merged: {}
+      suspension: {}
+      contest-result: {}
+  RedirectKind:
+    description: SRQ-024, SRQ-026.
+    permissible_values: {emergency: {}, other-service: {}}
+  ReferralStrength:
+    description: SRQ-054.
+    permissible_values: {must: {}, should: {}}
+  RequestClosureReason:
+    description: >-
+      Why an issue closed. Generated from release 0.1.0 of the concept scheme
+      service-request-closure-reasons. SRQ-042.
+    enum_uri: srq:RequestClosureReason
+    see_also: [https://fpsot.org/vocabularies/service-request-closure-reasons]
+    permissible_values:
+      completed: {meaning: srqclose:completed}
+      duplicate: {meaning: srqclose:duplicate}
+      referred-externally: {meaning: srqclose:referred-externally}
+      not-responsible: {meaning: srqclose:not-responsible}
+      not-actionable: {meaning: srqclose:not-actionable}
+      unable-to-locate: {meaning: srqclose:unable-to-locate}
+      no-further-action: {meaning: srqclose:no-further-action}
+      withdrawn-by-reporter: {meaning: srqclose:withdrawn-by-reporter}
+      entered-in-error: {meaning: srqclose:entered-in-error}
+  RequestSource:
+    description: >-
+      Who started a request. Generated from release 0.1.0 of the concept scheme
+      service-request-sources. SRQ-032.
+    enum_uri: srq:RequestSource
+    see_also: [https://fpsot.org/vocabularies/service-request-sources]
+    permissible_values:
+      public: {meaning: srqsource:public}
+      internal-patrol: {meaning: srqsource:internal-patrol}
+      partner-body: {meaning: srqsource:partner-body}
+      elected-official: {meaning: srqsource:elected-official}
+  PublicationLevel:
+    description: >-
+      How precise a published location may be. Generated from release 0.1.0 of the concept scheme
+      service-request-publication-levels. SRQ-081.
+    enum_uri: srq:PublicationLevel
+    see_also: [https://fpsot.org/vocabularies/service-request-publication-levels]
+    permissible_values:
+      exact: {meaning: srqpub:exact}
+      segment: {meaning: srqpub:segment}
+      area: {meaning: srqpub:area}
+      none: {meaning: srqpub:none}
+  SeedCategory:
+    description: >-
+      The common categories of the FPSOT seed scheme. Generated from release 0.1.0 of the concept
+      scheme service-request-seed-categories. SRQ-027.
+    enum_uri: srq:SeedCategory
+    see_also: [https://fpsot.org/vocabularies/service-request-seed-categories]
+    permissible_values:
+      abandoned-vehicle: {meaning: srqseed:abandoned-vehicle}
+      blocked-drain: {meaning: srqseed:blocked-drain}
+      damaged-sign: {meaning: srqseed:damaged-sign}
+      dog-fouling: {meaning: srqseed:dog-fouling}
+      fallen-tree: {meaning: srqseed:fallen-tree}
+      gas-smell: {meaning: srqseed:gas-smell}
+      graffiti: {meaning: srqseed:graffiti}
+      illegal-dumping: {meaning: srqseed:illegal-dumping}
+      illegal-posting: {meaning: srqseed:illegal-posting}
+      litter: {meaning: srqseed:litter}
+      missed-collection: {meaning: srqseed:missed-collection}
+      noise: {meaning: srqseed:noise}
+      park-maintenance: {meaning: srqseed:park-maintenance}
+      pothole: {meaning: srqseed:pothole}
+      sidewalk-defect: {meaning: srqseed:sidewalk-defect}
+      snow-clearing: {meaning: srqseed:snow-clearing}
+      street-cleaning: {meaning: srqseed:street-cleaning}
+      streetlight-out: {meaning: srqseed:streetlight-out}
+      traffic-signal-fault: {meaning: srqseed:traffic-signal-fault}
+      water-leak: {meaning: srqseed:water-leak}

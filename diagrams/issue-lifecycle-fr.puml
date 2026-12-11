@@ -1,0 +1,36 @@
+@startuml issue-lifecycle-fr
+' SPDX-License-Identifier: Community-Spec-1.0
+' Diagramme d’états d’un problème signalé (spec/fr/states-and-closures.adoc, SRQ-040 à SRQ-048).
+title Diagramme d’états d’un problème signalé
+hide empty description
+skinparam monochrome true
+state "in-progress" as in_progress
+state "on-hold" as on_hold
+[*] --> submitted : première requête reçue
+submitted --> triaged : catégorie et lieu confirmés
+submitted --> assigned : règle d’acheminement
+triaged --> assigned : une unité prend les travaux
+triaged --> on_hold : motif consigné
+assigned --> scheduled : date planifiée
+assigned --> in_progress : les travaux commencent
+scheduled --> in_progress : les travaux commencent
+in_progress --> scheduled : nouvelle date planifiée
+assigned --> on_hold : opération ou autre motif
+scheduled --> on_hold : opération ou autre motif
+in_progress --> on_hold : opération ou autre motif
+on_hold --> assigned : reprise
+submitted --> closed : un motif codé
+triaged --> closed : un motif codé
+assigned --> closed : un motif codé
+scheduled --> closed : un motif codé
+in_progress --> closed : completed, avec sa vérification
+on_hold --> closed : un motif codé
+closed --> triaged : réouverture ou contestation, garde la fermeture
+closed --> [*]
+note right of closed
+  completed exige une vérification
+  unable-to-locate exige une tentative
+  duplicate exige une fusion
+  referred-externally exige un renvoi
+end note
+@enduml

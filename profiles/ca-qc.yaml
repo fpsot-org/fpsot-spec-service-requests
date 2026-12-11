@@ -1,0 +1,167 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Jurisdiction profile of the FPSOT service requests specification (SRQ-010 to SRQ-013), in the
+# form of the class ServiceRequestProfile of model/service-requests.yaml. Released apart from the
+# core rules (SRQ-011). Service requests of municipal bodies of Québec.
+# The research read the French text of each act at LégisQuébec on 2026-12-08, current to
+# 2026-10-15, and the municipal retention schedule of BAnQ in its version of 2025. Where an archived
+# copy is older than the text read, a comment on the source says so: such a copy is not a proof of
+# that text. Not legal advice.
+# A service request is not a claim. A person who claims damages from a city or a town gives a
+# written notice to the clerk within 15 days of the event (Cities and Towns Act, article 585), and
+# from a municipality under the Municipal Code within 15 days too (article 1112.1). The profile
+# holds the period and what starts it; the route itself, which office and which form, is a page of
+# each body, which its category declaration names on a domain of the body (SRQ-025, APP-086). For bodily injury, the
+# three-year prescription of the Civil Code still applies (article 2930). Neither code makes a
+# municipality liable for damage to tires or suspension caused by the state of the road (articles
+# 604.1 and 1127.2). How the acknowledgment should word the note is a question for counsel.
+# Québec sets no general duty for a municipality to refer a misdirected request, so the SHOULD of
+# core applies. A municipality may create an ombudsman by a resolution of two thirds of its council
+# (articles 573.14 to 573.20); whether one exists is a fact of each body, not of this profile.
+# French designates a municipal service (Charter, article 14). Another language follows the
+# directive of the body (article 29.15) or its recognition under article 29.1 (article 26).
+code: ca-qc
+version: 0.1.0
+title: {en: Québec municipal profile, fr: Profil municipal québécois}
+jurisdiction: CA-QC
+sources:
+  - id: cities-towns-act
+    title: "Loi sur les cités et villes, RLRQ, chapitre C-19, articles 573.14 à 573.20, 585 et 604.1, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19"
+    archive: "https://web.archive.org/web/20261204124842/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19"
+    date: "2026-10-15"
+    verification: read
+  # The archived copy dates from 2026-03-14, older than the text read; no later copy exists.
+  - id: municipal-code
+    title: "Code municipal du Québec, RLRQ, chapitre C-27.1, articles 1112.1 et 1127.2, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-27.1"
+    archive: "https://web.archive.org/web/20260314003040/https://www.legisquebec.gouv.qc.ca/fr/document/lc/c-27.1"
+    date: "2026-10-15"
+    verification: read
+  - id: civil-code
+    title: "Code civil du Québec, article 2930, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991"
+    archive: "https://web.archive.org/web/20261028232118/https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991"
+    date: "2026-10-15"
+    verification: read
+  # The archived copy dates from 2026-10-07, older than the text read; no later copy exists.
+  - id: access-act
+    title: "Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, chapitre A-2.1, articles 28, 53, 54, 73 et 88, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"
+    archive: "https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"
+    date: "2026-10-15"
+    verification: read
+  - id: charter-french-language
+    title: "Charte de la langue française, RLRQ, chapitre C-11, articles 14, 22, 24, 26, 29.1, 29.2 et 29.15, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11"
+    archive: "https://web.archive.org/web/20261104193630/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11"
+    date: "2026-10-15"
+    verification: read
+  # The archived copy dates from 2026-04-21, older than the text read; no later copy exists.
+  - id: archives-act
+    title: "Loi sur les archives, RLRQ, chapitre A-21.1, articles 7 à 9 et 13, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-21.1"
+    archive: "https://web.archive.org/web/20260421034248/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-21.1"
+    date: "2026-10-15"
+    verification: read
+  - id: banq-municipal-schedule
+    title: "Recueil des règles de conservation des documents des organismes municipaux, règles 03-340 et 03-350, BAnQ, version 2025"
+    url: "https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx"
+    archive: "https://web.archive.org/web/20260123110205/https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx"
+    date: "2025-10-01"
+    verification: read
+  - id: crtc-2004-71
+    title: "Telecom Decision CRTC 2004-71, Assignment of 311 for non-emergency municipal government services, 2004-11-05"
+    url: "https://crtc.gc.ca/eng/archive/2004/dt2004-71.htm"
+    archive: "https://web.archive.org/web/20240719212403/https://crtc.gc.ca/eng/archive/2004/dt2004-71.htm"
+    date: "2004-11-05"
+    verification: read
+  # A data standard, not a law: the profile names it so that the open-data export can map to it.
+  # The archived copy dates from 2026-06-08, older than the text read; no later copy exists.
+  - id: donnees-quebec-311
+    title: "Requêtes citoyennes 311, standard de données, Données Québec"
+    url: "https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/"
+    archive: "https://web.archive.org/web/20260608121733/https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/"
+    date: "2026-12-08"
+    verification: read
+  # A practice, not a law: the method of the open data of Montréal, which this profile names.
+  - id: montreal-311-open-data
+    title: "Demandes de services citoyennes (Requêtes 311), Ville de Montréal, métadonnées lues le 2026-12-08"
+    url: "https://donnees.montreal.ca/dataset/requete-311"
+    archive: "https://web.archive.org/web/20260315195737/https://donnees.montreal.ca/dataset/requete-311"
+    date: "2026-12-08"
+    verification: read
+emergencyContacts:
+  - {code: emergency-911, number: "911", label: {en: "Emergency: call 911", fr: "Urgence : composez le 911"}, sourceId: crtc-2004-71}
+shortCodes:
+  - code: municipal-311
+    value: "311"
+    summary: {en: "311 reaches the municipal services that are not emergencies, and never the 911 service.", fr: "Le 311 joint les services municipaux non urgents, et jamais le service 911."}
+    sourceIds: [crtc-2004-71]
+claimsRoutes:
+  - code: claim-cities-towns
+    notice:
+      en: "This report is not a claim. To claim damages from the city, send a written notice to the clerk within 15 days of the event."
+      fr: "Ce signalement n’est pas une réclamation. Pour réclamer des dommages à la ville, envoyez un avis écrit au greffier dans les 15 jours qui suivent l’événement."
+    noticePeriod: P15D
+    trigger: event
+    sourceIds: [cities-towns-act, civil-code]
+  - code: claim-municipal-code
+    notice:
+      en: "This report is not a claim. To claim damages from the municipality, send a written notice to the clerk-treasurer within 15 days of the event."
+      fr: "Ce signalement n’est pas une réclamation. Pour réclamer des dommages à la municipalité, envoyez un avis écrit au greffier-trésorier dans les 15 jours qui suivent l’événement."
+    noticePeriod: P15D
+    trigger: event
+    sourceIds: [municipal-code, civil-code]
+languages:
+  - {language: fr, designation: true, sourceId: charter-french-language}
+  - {language: en, designation: false, sourceId: charter-french-language}
+languageRules:
+  - code: french-designation
+    summary: {en: "French is the designation of a municipal service; a label in another language translates it.", fr: "Le français désigne un service municipal; une étiquette dans une autre langue en est une traduction."}
+    sourceIds: [charter-french-language]
+  - code: other-language-by-directive
+    summary: {en: "A municipality uses another language only in the cases that its directive names.", fr: "Une municipalité n’emploie une autre langue que dans les cas que sa directive nomme."}
+    sourceIds: [charter-french-language]
+  - code: recognized-municipality
+    summary: {en: "A municipality recognized under article 29.1 may use French and another language, while its recognition lasts.", fr: "Une municipalité reconnue selon l’article 29.1 peut employer le français et une autre langue, tant que dure sa reconnaissance."}
+    sourceIds: [charter-french-language]
+confidentialSourceBases:
+  - {code: access-act-art-28, sourceId: access-act}
+  - {code: access-act-art-88, sourceId: access-act}
+retentionRules:
+  - {code: banq-03-340-facts, part: request-facts, period: P3Y, trigger: closure, disposition: destroy, scheduleRef: "BAnQ 03-340", sourceIds: [banq-municipal-schedule, archives-act]}
+  - {code: banq-03-340-reporter, part: reporter-data, period: P3Y, trigger: closure, disposition: destroy, scheduleRef: "BAnQ 03-340", sourceIds: [banq-municipal-schedule, archives-act]}
+  - {code: banq-03-340-media, part: media, period: P3Y, trigger: closure, disposition: destroy, scheduleRef: "BAnQ 03-340", sourceIds: [banq-municipal-schedule, archives-act]}
+  - {code: banq-03-350-audio, part: call-audio, period: P3M, trigger: recording, disposition: destroy, scheduleRef: "BAnQ 03-350", sourceIds: [banq-municipal-schedule, archives-act]}
+generalizationMethods:
+  - code: segment-midpoint-45m
+    value: "Middle of the nearest street segment longer than 45 meters"
+    minDistanceMeters: 20
+    summary: {en: "The method of the open data of Montréal.", fr: "La méthode des données ouvertes de Montréal."}
+    sourceIds: [montreal-311-open-data]
+openDataMappings:
+  - {standard: donnees-quebec-requetes-311, field: ID, fromField: publicId, sourceId: donnees-quebec-311}
+  - {standard: donnees-quebec-requetes-311, field: MUNICIPALITE, fromField: "deployingBody.name.fr", sourceId: donnees-quebec-311}
+  - {standard: donnees-quebec-requetes-311, field: NATURE, fromField: "fixed:Requête", sourceId: donnees-quebec-311}
+  - {standard: donnees-quebec-requetes-311, field: SUJET, fromField: categoryLabel.fr, sourceId: donnees-quebec-311}
+  - {standard: donnees-quebec-requetes-311, field: DATE, fromField: receivedDate, sourceId: donnees-quebec-311}
+  - {standard: donnees-quebec-requetes-311, field: GEOM, fromField: location, sourceId: donnees-quebec-311}
+rules:
+  - code: report-is-not-a-claim
+    summary: {en: "A claim for damages needs a written notice to the clerk within 15 days; bodily injury keeps the three-year prescription.", fr: "Une réclamation exige un avis écrit au greffier dans les 15 jours; le préjudice corporel garde la prescription de trois ans."}
+    sourceIds: [cities-towns-act, municipal-code, civil-code]
+  - code: road-surface-exemption
+    summary: {en: "A municipality is not liable for damage to tires or suspension caused by the road surface; the note never hints at compensation for it.", fr: "Une municipalité n’est pas responsable des dommages aux pneus ou à la suspension causés par la chaussée; la note n’évoque jamais d’indemnité pour ceux-ci."}
+    sourceIds: [cities-towns-act, municipal-code]
+  - code: confidential-source
+    summary: {en: "A body refuses to reveal a confidential source of information on an offense, and refuses to give a person information that would seriously harm another.", fr: "Un organisme refuse de révéler une source confidentielle d’information sur une infraction, et refuse de communiquer ce qui nuirait sérieusement à une autre personne."}
+    sourceIds: [access-act]
+  - code: anonymize-or-destroy
+    summary: {en: "When the purposes end, personal information is destroyed or anonymized, subject to the retention schedule.", fr: "Une fois les fins accomplies, les renseignements personnels sont détruits ou anonymisés, sous réserve du calendrier de conservation."}
+    sourceIds: [access-act, archives-act]
+  - code: municipal-ombudsman
+    summary: {en: "A council may appoint an ombudsman by a resolution of two thirds of its members.", fr: "Un conseil peut nommer un ombudsman par une résolution adoptée aux deux tiers de ses membres."}
+    sourceIds: [cities-towns-act]
+  - code: emergency-apart
+    summary: {en: "311 serves municipal services that are not emergencies, and 911 and 311 stay apart.", fr: "Le 311 sert les services municipaux non urgents, et le 911 et le 311 restent séparés."}
+    sourceIds: [crtc-2004-71]

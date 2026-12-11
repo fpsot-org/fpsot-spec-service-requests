@@ -1,0 +1,20 @@
+{
+  "specversion": "1.0",
+  "id": "019e0308-0001-7000-8000-000000000001",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.handoff.created",
+  "time": "2026-11-19T15:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e0302-0001-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.handoff.created.schema.json",
+  "data": {
+    "issueId": "019e0302-0001-7000-8000-000000000001",
+    "kind": "case",
+    "handoffId": "019e0303-0c00-7000-8000-000000000001",
+    "createdAt": "2026-11-19T15:00:00Z",
+    "actor": {
+      "actorId": "inspecteur-0055",
+      "role": "staff"
+    }
+  }
+}

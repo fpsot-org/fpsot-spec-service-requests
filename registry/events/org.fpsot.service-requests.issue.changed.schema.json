@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.issue.changed.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT service requests event data (SRQ-121). The data holds identifiers, codes and instants only, never a reference number, a name, a contact, an address, a point, a description or a staff name. A consumer reads the record by its id, with its own authority. The CloudEvents attributes follow API-101.",
+  "title": "org.fpsot.service-requests.issue.changed",
+  "description": "An issue opened, moved, closed or reopened (SRQ-041 to SRQ-047, SRQ-121).",
+  "type": "object",
+  "required": [
+    "issueId",
+    "state",
+    "reason",
+    "changedAt",
+    "actor"
+  ],
+  "properties": {
+    "issueId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The issue (SRQ-035)."
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "triaged",
+        "assigned",
+        "scheduled",
+        "in-progress",
+        "on-hold",
+        "closed"
+      ],
+      "description": "The new state (SRQ-040)."
+    },
+    "subState": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The sub-state, if any (SRQ-040)."
+    },
+    "closureReason": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "duplicate",
+        "referred-externally",
+        "not-responsible",
+        "not-actionable",
+        "unable-to-locate",
+        "no-further-action",
+        "withdrawn-by-reporter",
+        "entered-in-error"
+      ],
+      "description": "The closure reason, for closed (SRQ-042)."
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The reason code of the move (SRQ-041)."
+    },
+    "changedAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When (SRQ-041)."
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "actorId",
+        "role"
+      ],
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~-]+$",
+          "description": "The account that acted, by an opaque id, never a name (IAM-057, OBS-092)."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "reporter",
+            "staff",
+            "service",
+            "partner"
+          ],
+          "description": "The role of the actor (SRQ-041)."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Who acted: an opaque account id and a role, no personal data (SRQ-121)."
+    }
+  },
+  "additionalProperties": false
+}

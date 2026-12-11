@@ -1,0 +1,157 @@
+= Alignment with other standards
+include::_fpsot-terms.adoc[]
+
+This page is informative, and it sets no rule.
+No neutral and maintained standard covers the service requests of a public body as a whole.
+Open311 GeoReport v2 covers the exchange, and each product covers its own model.
+This specification maps to them, and claims conformance to none of them beyond its facade.
+The products on this page are examples only, and no rule requires one of them.
+
+== Open311 GeoReport v2
+
+Open311 GeoReport v2 is frozen, and its source sits in the repository `open311/open311.github.io`.
+The research read it at commit d65f0b9 of 2021-04-30.
+The repository holds no license for the text of the standard, so this page names its fields as facts only.
+Its wiki at wiki.open311.org failed its secure handshake on 2026-12-08.
+A copy of 2026-11-23 remains in the Wayback Machine.
+
+The page xref:open311-facade.adoc[Open311 facade] gives the mapping of each field.
+This specification departs from Open311 on five points.
+
+* JSON is required and XML optional, where Open311 requires XML.
+* A body should offer `POST` but need not, so it can start with the reads only.
+* `tokens` never appears, since each service is of the type `realtime`.
+* A `locale` parameter chooses the language, where Open311 names none.
+* A profile may lower the limits of 90 days and 1,000 requests, so an Open311 window can get `400`.
+
+A client that reads JSON works with the facade as it is.
+A client that reads XML only, such as FixMyStreet, needs the XML form of the facade.
+The facade also accepts `jurisdiction_id` on each endpoint, as such clients send it on every call.
+
+The extensions page of Open311 lists the history of notes and the paging of Chicago, Boston and San Francisco.
+The facade takes the history of notes as `notes` in `extended_attributes`.
+The proposed bulk format of Open311 names the fields of an open-data export.
+The export of SRQ-084 keeps the subset that the whitelist of SRQ-080 allows.
+
+== FixMyStreet and the adapter of mySociety
+
+FixMyStreet keeps its states in a table that staff can edit, each typed as open, closed or fixed.
+The model of this specification follows the same idea with seven core states and nine closure reasons.
+
+[cols="2,3",options="header"]
+|===
+|FixMyStreet |This specification
+|`confirmed`, `investigating` |`submitted`, `triaged`
+|`action scheduled`, `planned` |`scheduled`
+|`in progress` |`in-progress`
+|`fixed`, `fixed - council` |`closed` with `completed` and its verification
+|`fixed - user` |A contest under SRQ-048, or a closure that staff then verify
+|`duplicate` with `duplicate_of` |`closed` with `duplicate`, and an `IssueMerge`
+|`not responsible` |`closed` with `not-responsible` or `referred-externally`
+|`unable to fix` |`closed` with `no-further-action`
+|`internal referral` |A `Transfer`, which keeps the issue open
+|`hidden`, `non_public` |A category of visibility `private`, or moderation `hidden`
+|===
+
+The adapter of mySociety serves an extended status beside the status of Open311.
+SRQ-107 maps the states of an issue to those values for the extension `servicerequestupdates`.
+
+== Signalen
+
+Signalen is the product of Amsterdam and of other Dutch municipalities.
+It holds an explicit table of allowed moves, and a target per category in working or calendar days.
+It routes by ordered expressions.
+Its target maps to `ServiceTarget`, and its routing expressions to `RoutingRule`.
+Its state for a forward to an outside party maps to a referral when the party is another body.
+It maps to a handoff of the kind `work-order` when the party is a contractor.
+
+== DansMaRue
+
+DansMaRue is the reporting service of Paris.
+Its report holds several reporters, a count of followers and a planned date.
+Its categories carry a message for a matter that the service does not handle.
+The several reporters map to requests under one issue, and the message maps to a category flagged `redirectOnly`.
+
+== SeeClickFix, Mark-a-Spot and DIGIT
+
+SeeClickFix has four statuses, and a status change carries a comment.
+Its reporter may stay anonymous in public, and its questions may keep an answer private.
+Mark-a-Spot maps each of its statuses to `open` or `closed` for Open311, and keeps a status for managers only.
+DIGIT, the product of eGovernments for complaints, moves a complaint to reassignment when its timer expires.
+This specification flags such an issue as `overdue` and leaves the reassignment to a person.
+
+== Service standards of the case specification
+
+A target of SRQ-060 is a service standard of CAS-024, which names its start and stop events freely.
+This specification fixes the start at the receipt of the first request.
+No body can then start the clock at triage.
+No target stops at any closure, since a duplicate or a closure with no action is not work done.
+
+The stop events are the completed closure and the first inspection, as a separate target.
+This specification adds a third one, the handoff to a case, an application or a booking, under SRQ-057.
+The record that takes over then runs its own standards.
+
+== Vocabularies
+
+The Local Government Services List of the United Kingdom holds 1,611 services with stable numeric ids.
+Its license is an open license of the British government.
+The seed scheme of SRQ-027 maps twelve of its categories to it.
+A pothole maps as a narrower concept of road maintenance, number 557.
+Graffiti maps as a close match of graffiti removal, number 584.
+
+The European CPSV-AP 3.2.0 describes public services and classifies them by theme.
+It holds no list of the conditions that people report.
+A category declaration only borrows its idea of a service.
+
+== Open data of cities
+
+[cols="1,3",options="header"]
+|===
+|Source |What it shows for this specification
+|Montréal, "Requêtes 311" |No free text and no requester data. Locations moved to the middle of the nearest segment longer than 45 meters. A count of distinct requesters per channel on one request.
+|Données Québec, "Requêtes citoyennes 311" |A shared standard for Québec: id, municipality, nature, subject, date and point, with no status. The profile `ca-qc` maps to it.
+|Ottawa |Bilingual headers, but values packed as "EN \| FR" or in English only.
+|San Francisco |The field names of Open311, and no description, since staff cannot check it for personal data.
+|Chicago |A duplicate flag and the number of the parent request.
+|===
+
+== Products and data models with no fit
+
+GovStack has no building block for feedback, grievances or cases.
+The vocabulary of schema.org has no type for a service request, and only its government service fits a category.
+The FIWARE data model for issue reporting holds a category, a department and a resolution status, with no closure reason.
+
+== References
+
+=== Informative
+
+* link:https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/index.md[Open311 GeoReport v2], Open311, commit d65f0b9 of 2021-04-30. link:https://web.archive.org/web/20261123022437/https://wiki.open311.org/GeoReport_v2/[Archived copy of the wiki page]
+* link:https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/Extensions.md[Open311 GeoReport v2, extensions], Open311, commit d65f0b9.
+* link:https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/bulk/index.md[Open311 GeoReport Bulk, proposed], Open311, commit d65f0b9.
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/db/schema_0054-add-state-table.sql[FixMyStreet, schema_0054-add-state-table.sql], mySociety, commit 51f43c2.
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/FixMyStreet/DB/Result/Problem.pm[FixMyStreet, Problem.pm], mySociety, commit 51f43c2.
+* link:https://raw.githubusercontent.com/mysociety/open311-adapter/7b3fe4d2f42804fd4814a481c67d90df1deb05fd/perllib/Open311/Endpoint/Service/Role/ExtendedStatus.pm[open311-adapter, ExtendedStatus.pm], mySociety, commit 7b3fe4d.
+* link:https://github.com/mysociety/fixmystreet/wiki/Open311-FMS---Proposed-differences-to-Open311[Open311 FMS, proposed differences to Open311], mySociety, wiki of FixMyStreet. link:https://web.archive.org/web/20220119152306/https://github.com/mysociety/FixMyStreet/wiki/Open311-FMS---Proposed-differences-to-Open311[Archived copy of 2022-01-19]
+* link:https://raw.githubusercontent.com/Amsterdam/signals/c28f849afdf300d1c19240a1569c8911ce563cbd/app/signals/apps/signals/workflow.py[Signalen, workflow.py], City of Amsterdam, commit c28f849.
+* link:https://raw.githubusercontent.com/Amsterdam/signals/c28f849afdf300d1c19240a1569c8911ce563cbd/app/signals/apps/signals/models/slo.py[Signalen, slo.py], City of Amsterdam, commit c28f849.
+* link:https://raw.githubusercontent.com/Amsterdam/signals/c28f849afdf300d1c19240a1569c8911ce563cbd/app/signals/apps/signals/models/routing_expression.py[Signalen, routing_expression.py], City of Amsterdam, commit c28f849.
+* link:https://raw.githubusercontent.com/lutece-secteur-public/espacepublic-plugin-dansmarue/6e4788e7f35a55befacb56d2f246aa8a13e48537/src/java/fr/paris/lutece/plugins/dansmarue/business/entities/Signalement.java[DansMaRue, Signalement.java], Ville de Paris, commit 6e4788e.
+* link:https://raw.githubusercontent.com/SeeClickFix/dev.seeclickfix.com/dc63eb5a66ff49cca1c78bd47b54a20ed1175bd0/content/v2/issues.md[SeeClickFix API v2, issues.md], CivicPlus, commit dc63eb5.
+* link:https://raw.githubusercontent.com/civicpatches/markaspot/855d8c69b47e50def9201e85bde8c07794e1b378/modules/markaspot_open311/src/Service/StatusClassifier.php[Mark-a-Spot, StatusClassifier.php], commit 855d8c6.
+* link:https://raw.githubusercontent.com/egovernments/Citizen-Complaint-Resolution-System/3e26528daeacf6174828d22ec9f43336bf87176c/digit-mcp/docs/guides/pgr-lifecycle.md[DIGIT, pgr-lifecycle.md], eGovernments Foundation, commit 3e26528.
+* link:https://standards.esd.org.uk/?uri=list/services&tab=details[Local Government Services List], Local Government Association standards, modified 2026-06-26. link:https://web.archive.org/web/20230424130605/https://standards.esd.org.uk/?uri=list%2Fservices&tab=details[Archived copy of 2023-04-24, older than the text read]
+* link:https://semiceu.github.io/CPSV-AP/releases/3.2.0/[Core Public Service Vocabulary Application Profile 3.2.0], SEMIC, 2024-10-08. link:https://web.archive.org/web/20261013093808/https://semiceu.github.io/CPSV-AP/releases/3.2.0/[Archived copy]
+* link:https://donnees.montreal.ca/dataset/requete-311[Demandes de services citoyennes (Requêtes 311)], Ville de Montréal, open data, metadata read 2026-12-08. link:https://web.archive.org/web/20260315195737/https://donnees.montreal.ca/dataset/requete-311[Archived copy of 2026-03-15, older than the text read]
+* link:https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Requêtes citoyennes 311, standard de données], Données Québec, read 2026-12-08. link:https://web.archive.org/web/20260608121733/https://www.donneesquebec.ca/normalisation-des-donnees/requetes-citoyennes-311/[Archived copy of 2026-06-08, older than the text read]
+* link:https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[311 Service Requests, item metadata], City of Ottawa, open data. link:https://web.archive.org/web/20261209210440/https://www.arcgis.com/sharing/rest/content/items/65fe42e2502d442b8a774fd3d954cac5?f=json[Archived copy]
+* link:https://sfdigitalservices.gitbook.io/dataset-explainers/311-cases[311 Cases, dataset explainer], DataSF, City and County of San Francisco. link:https://web.archive.org/web/20261008084536/https://sfdigitalservices.gitbook.io/dataset-explainers/311-cases[Archived copy]
+* link:https://data.cityofchicago.org/api/views/v6vf-nfxy.json[311 Service Requests, dataset metadata], City of Chicago. link:https://web.archive.org/web/20240821202424/https://data.cityofchicago.org/api/views/v6vf-nfxy.json[Archived copy of 2024-08-21]
+* link:https://raw.githubusercontent.com/smart-data-models/dataModel.IssueTracking/37cd76540e7a33a93101a8862b58929efe5548da/IssueReporting/schema.json[FIWARE Smart Data Models, IssueReporting schema.json], commit 37cd765.
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-10 |First version.
+|===

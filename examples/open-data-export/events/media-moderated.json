@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019e0608-0002-7000-8000-000000000002",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.media.moderated",
+  "time": "2026-11-06T16:30:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e0602-0001-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.media.moderated.schema.json",
+  "data": {
+    "issueId": "019e0602-0001-7000-8000-000000000001",
+    "mediaId": "019e0610-0001-7000-8000-000000000001",
+    "state": "published",
+    "reason": "no-person-no-plate",
+    "changedAt": "2026-11-06T16:30:00Z",
+    "actor": {
+      "actorId": "moderateur-0004",
+      "role": "staff"
+    }
+  }
+}

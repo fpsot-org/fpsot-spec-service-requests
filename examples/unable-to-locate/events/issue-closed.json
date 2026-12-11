@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019e0808-0002-7000-8000-000000000002",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.issue.changed",
+  "time": "2026-11-23T17:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e0802-0001-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.issue.changed.schema.json",
+  "data": {
+    "issueId": "019e0802-0001-7000-8000-000000000001",
+    "state": "closed",
+    "closureReason": "unable-to-locate",
+    "reason": "two-visits-nothing-found",
+    "changedAt": "2026-11-23T17:00:00Z",
+    "actor": {
+      "actorId": "inspecteur-0107",
+      "role": "staff"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme service-request-publication-levels of the FPSOT service requests specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; service-request-publication-levels.jsonld and service-request-publication-levels.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/service-request-publication-levels/concepts/area> a skos:Concept ;
+    skos:definition "The center of an area, such as a district, that holds the condition."@en,
+        "Le centre d’un secteur, comme un quartier, qui contient la situation."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-publication-levels> ;
+    skos:notation "area" ;
+    skos:prefLabel "Area"@en,
+        "Secteur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-publication-levels> .
+
+<https://fpsot.org/vocabularies/service-request-publication-levels/concepts/exact> a skos:Concept ;
+    skos:definition "The location as recorded, for a condition of public space away from any home."@en,
+        "Le lieu tel que consigné, pour une situation de l’espace public éloignée de toute habitation."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-publication-levels> ;
+    skos:notation "exact" ;
+    skos:prefLabel "Exact"@en,
+        "Exact"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-publication-levels> .
+
+<https://fpsot.org/vocabularies/service-request-publication-levels/concepts/none> a skos:Concept ;
+    skos:definition "No location at all in public output."@en,
+        "Aucun lieu dans les données publiques."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-publication-levels> ;
+    skos:notation "none" ;
+    skos:prefLabel "Not published"@en,
+        "Non publié"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-publication-levels> .
+
+<https://fpsot.org/vocabularies/service-request-publication-levels/concepts/segment> a skos:Concept ;
+    skos:definition "A point that the generalization method of the profile places on a street segment, never at an address."@en,
+        "Un point que la méthode de généralisation du profil place sur un tronçon de rue, jamais à une adresse."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/service-request-publication-levels> ;
+    skos:notation "segment" ;
+    skos:prefLabel "Street segment"@en,
+        "Tronçon de rue"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/service-request-publication-levels> .
+
+<https://fpsot.org/vocabularies/service-request-publication-levels> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-10"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "How precise a published location of a service request may be (SRQ-081)."@en,
+        "Précision permise du lieu publié d’une requête de service (SRQ-081)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/service-request-publication-levels/concepts/area>,
+        <https://fpsot.org/vocabularies/service-request-publication-levels/concepts/exact>,
+        <https://fpsot.org/vocabularies/service-request-publication-levels/concepts/none>,
+        <https://fpsot.org/vocabularies/service-request-publication-levels/concepts/segment> ;
+    skos:prefLabel "Publication levels of a location"@en,
+        "Niveaux de publication d’un lieu"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the service requests specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur les requêtes de service nomment chacun d’eux."@fr .
+

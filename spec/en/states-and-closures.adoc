@@ -1,0 +1,191 @@
+= States and closures
+include::_fpsot-terms.adoc[]
+
+In 2011 the Auditor General of Toronto found that "closed" could mean that the work was done.
+It could also mean that the work was still pending, or that it was not possible.
+In New York, a fifth of the rodent complaints of 2018 showed a resolution date before the complaint.
+San Diego found that nearly one closed request in five had wrong or misleading closure details.
+The New York housing agency closed complaints as soon as an inspector recorded "no access".
+
+This page sets the states of an issue, a closed list of closure reasons, and the proof behind a closure.
+It also sets reopening, contest and what a reporter sees.
+
+image::../../diagrams/issue-lifecycle-en.svg["State diagram of an issue: an issue is submitted, triaged, assigned, scheduled, in progress or on hold, and closes with one coded reason; a completed closure carries its verification; a closed issue can reopen to triaged and keeps its earlier closure. The table of SRQ-041 lists every move."]
+
+== States
+
+[[SRQ-040]]
+*SRQ-040.* The `state` of an issue MUST be one of these seven values.
+A category MAY add sub-states, and each sub-state MUST sit under one core state.
+
+[cols="1,3",options="header"]
+|===
+|State |Meaning
+|`submitted` |The body received the first request, and nobody has looked at it yet.
+|`triaged` |Staff confirmed the category and the place, and the issue waits for a unit.
+|`assigned` |A unit owns the work.
+|`scheduled` |The work has a planned date.
+|`in-progress` |The work started.
+|`on-hold` |The work waits for a reason on record, such as a declared operation.
+|`closed` |The issue ended with one closure reason, under SRQ-042.
+|===
+
+A sub-state never stands for a referral, since a referral closes the issue under SRQ-054.
+
+[[SRQ-041]]
+*SRQ-041.* An issue MUST move only along the moves of this table.
+Each move MUST add an entry to `stateHistory`, with the new state, the instant, the actor and a reason code.
+The actor MUST be an opaque id with a role, never a name.
+
+[cols="1,3",options="header"]
+|===
+|From |To
+|None |`submitted`
+|`submitted` |`triaged`, `assigned`, `closed`
+|`triaged` |`assigned`, `on-hold`, `closed`
+|`assigned` |`scheduled`, `in-progress`, `on-hold`, `closed`
+|`scheduled` |`assigned`, `in-progress`, `on-hold`, `closed`
+|`in-progress` |`assigned`, `scheduled`, `on-hold`, `closed`
+|`on-hold` |`triaged`, `assigned`, `scheduled`, `in-progress`, `closed`
+|`closed` |`triaged`, only by a reopening under SRQ-047
+|===
+
+A change of owner or of category is not a move of state.
+SRQ-052 and SRQ-053 record it on the same issue.
+
+== Closure reasons
+
+[[SRQ-042]]
+*SRQ-042.* A move to `closed` MUST carry exactly one closure reason from the scheme `service-request-closure-reasons`.
+The reasons are `completed`, `duplicate`, `referred-externally`, `not-responsible`, `not-actionable` and `unable-to-locate`.
+The others are `no-further-action`, `withdrawn-by-reporter` and `entered-in-error`.
+A profile MAY refine a reason with a sub-reason, and MUST NOT add a reason.
+A closure MUST NOT come before the received instant of the first request of the issue.
+The issue MUST keep each closure in `closures`.
+
+A closed list with published definitions makes the closures of two bodies comparable.
+Free text alone never does.
+
+[[SRQ-043]]
+*SRQ-043.* The body MUST publish a definition of each state and each closure reason, in each language of its profiles.
+A closure for any reason other than `completed` MUST carry a public note for the reporters.
+The note MUST say what the body found or did, in plain words, with no personal data.
+
+The Inspector General of Chicago found that the public pages did not define the statuses.
+Staff notes that explained a closure, such as road works that delayed a repair, stayed hidden from the public.
+
+== Proof behind a closure
+
+[[SRQ-044]]
+*SRQ-044.* Each closure MUST carry the proof that its reason needs, as the table below sets.
+A closure as `completed` MUST carry a `ClosureVerification`, and these hold for it.
+
+* It MUST give the method: `inspection`, `work-order-completion`, `photo`, `crew-report` or `handoff-outcome`.
+* It MUST give who verified the work and when.
+* The person who verified the work MUST have the role `staff`, under SRQ-028.
+  The actor of the move to `closed` MUST also have the role `staff`.
+* An inspection MUST name its visit attempt, a photo its media item, and a handoff outcome its record.
+* A crew report MUST name the visit attempt or the work order that it reports.
+* A work order MUST carry the outcome code of the outside system.
+  It MUST also say what that code means here: `found`, `not-found` or `no-access`.
+* A visit or a work order whose result is `not-found` or `no-access` MUST NOT support a closure as `completed`.
+* A closure as `completed` MUST NOT follow a latest visit with such a result.
+
+[cols="1,3",options="header"]
+|===
+|Reason |Proof
+|`completed` |A `ClosureVerification`, as this rule sets.
+|`duplicate` |The surviving issue and the merge, under SRQ-046.
+|`referred-externally` |The referral, under SRQ-046.
+|`not-responsible`, `no-further-action` |A sub-reason from a list of a profile, with the public note of SRQ-043.
+|`not-actionable` |A visit attempt with the result `found`, or a photo that staff took, before the closure.
+|`unable-to-locate` |Visit attempts, under SRQ-045.
+|`withdrawn-by-reporter` |Each request of the issue withdrawn by its reporter, with `withdrawnAt` and an actor of the role `reporter`, and no follower left.
+|`entered-in-error` |Every request of the issue keyed by staff, as a patrol finding or on an assisted channel, and no acknowledgment sent to a member of the public.
+|===
+
+A record of who checked what makes a closure auditable by sampling, as San Diego did.
+Chicago closed duplicates as "no cause", and Toronto showed work that was not possible as "closed".
+A reason with no proof behind it hides the same thing.
+
+[[SRQ-045]]
+*SRQ-045.* Each visit or inspection MUST be a `VisitAttempt`, with its instant, its actor and its result.
+The result is `found`, `not-found` or `no-access`.
+A closure with the reason `unable-to-locate` MUST name at least one attempt with the result `not-found` or `no-access`.
+A service SHOULD NOT close an issue after a single attempt with the result `no-access`.
+An attempt MAY record a measure that a standard needs, such as the depth of a pothole.
+
+In New York, inspectors recorded "no access" in 85 of 100 sampled cases.
+The auditor found no sign that they followed the access procedure.
+
+== Duplicates and referrals
+
+[[SRQ-046]]
+*SRQ-046.* A closure with the reason `duplicate` MUST name the surviving issue and the merge, under SRQ-037.
+A closure with the reason `referred-externally` MUST name the referral, under SRQ-054.
+The service MUST send the notice of closure of SRQ-091 to each reporter and each follower of the closed issue.
+
+== Reopening
+
+[[SRQ-047]]
+*SRQ-047.* A reopening MUST be a move from `closed` to `triaged`, with its actor and a reason code.
+It MUST keep the closure that it ends, with the instant and the reason of the reopening.
+It MUST keep the issue, its public id, its received instant and the history of its clocks.
+A service MUST NOT reopen an issue by creating a new issue or a new request.
+
+A new request would hide the first closure, and its clock would start again.
+SRQ-053 forbids the same trick for a transfer.
+
+== Contest
+
+[[SRQ-048]]
+*SRQ-048.* A category SHOULD let a reporter contest a closure as `completed`, within its `contestWindow`.
+A contest MUST be a `ClosureContest`, with the request of the reporter and the instant.
+A contest of the same condition MUST reopen the issue under SRQ-047, and the closure MUST name the contest.
+A linked issue MUST be for another condition, with a request of the reporter who contests.
+The service MUST tell the reporter which of the two it did.
+A closure that a contest reopened MUST count as not met for each target, under SRQ-064.
+
+FixMyStreet lets the person who reported a problem mark it as fixed or not fixed.
+A contest gives the same voice to the reporter of a closure that the body marked as done.
+
+== What a reporter sees
+
+[[SRQ-049]]
+*SRQ-049.* What a reporter or a follower sees MUST be a `RequestStatusProjection`, with a label from this closed list.
+It follows the pattern of APP-080 to APP-083.
+
+[cols="1,1,2",options="header"]
+|===
+|State of the issue |Label |Text in English and French
+|`submitted`, `triaged` |`received` |Received, Reçue
+|`assigned`, `in-progress` |`in-progress` |In progress, En traitement
+|`scheduled` |`scheduled` |Scheduled, Planifiée
+|`on-hold` |`on-hold` |On hold, En suspens
+|`closed` |`closed` |Closed, Fermée
+|===
+
+A `closed` label MUST show the closure reason and its public note.
+A projection MUST NOT show a queue, a sub-state, a flag or a staff name.
+It MUST show the public id, the body that handles the issue and the expected date of SRQ-063.
+A reporter who signed in or who gives the reference with a second factor MAY also see the reference.
+
+== References
+
+=== Informative
+
+* link:https://www.toronto.ca/legdocs/mmis/2011/au/bgrd/backgroundfile-42370.pdf[311 Toronto, Full Potential for Improving Customer Service Has Yet to Be Realized], Auditor General of Toronto, 2011-10-17, section B.2. link:https://web.archive.org/web/20230507062004/https://www.toronto.ca/legdocs/mmis/2011/au/bgrd/backgroundfile-42370.pdf[Archived copy]
+* link:https://council.nyc.gov/data/311-agency/[Are City Agencies Responding to 311?], New York City Council data team, 2018 data. link:https://web.archive.org/web/20261209210455/https://council.nyc.gov/data/311-agency/[Archived copy]
+* link:https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Performance Audit of the City's Get It Done Application and Service Requests Management, OCA-23-004], Office of the City Auditor, San Diego, 2022-10. link:https://web.archive.org/web/20260112210151/https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Archived copy]
+* link:https://comptroller.nyc.gov/wp-content/uploads/documents/ME13_106A.pdf[Audit Report on the Department of Housing Preservation and Development's Handling of Housing Maintenance Complaints, ME13-106A], New York City Comptroller, 2015-06-30. link:https://web.archive.org/web/20260601051421/https://comptroller.nyc.gov/wp-content/uploads/documents/ME13_106A.pdf[Archived copy]
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], Office of Inspector General, City of Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Archived copy]
+* link:https://www.houstontx.gov/311/whywasmyservicerequestclosed[Why was my service request closed?], Houston 311, City of Houston. link:https://web.archive.org/web/20261209210044/https://www.houstontx.gov/311/whywasmyservicerequestclosed[Archived copy]
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/FixMyStreet/DB/Result/Problem.pm[FixMyStreet, Problem.pm], mySociety, commit 51f43c2.
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-10 |First version.
+|===

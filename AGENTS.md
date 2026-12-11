@@ -1,11 +1,17 @@
 # Instructions for agents
 
-This repository holds an FPSOT specification.
-Replace this line with what the specification covers.
+This repository holds the FPSOT service requests specification: what software must record and prove while a public body takes in and handles service requests, from the report of a condition to the closure of the issue. It covers categories as concept schemes with versioned declarations; requests with a private reference and a public id, each under one issue; seven issue states, one owner, a stale flag, closures from a closed list with their verification, reopening and contest; routing rules, transfers that keep the clock and referrals that close the issue here; targets, suspensions for declared operations and honest statistics; a restricted reporter record and confidential sources; a whitelist of public output with generalized locations; notices and languages; an Open311 GeoReport v2 facade in JSON. Applications belong to the applications specification, case work to the case specification and bookings to the appointments specification.
 
-- The normative text is in `spec/en/` and `spec/fr/`. Every rule has an ID such as `XYZ-001`.
-- Follow `skill/SKILL.md` when you work on this specification. The spec text wins on any difference.
+- The normative text is in `spec/en/` and `spec/fr/`. Every rule has an ID such as `SRQ-001`.
+- Follow `skill/SKILL.md` when you write or review code that takes in, classifies, routes, merges, transfers, refers, closes or reopens service requests or issues, runs their targets, keeps reporter data, publishes open data, serves the Open311 facade or emits service request events. The spec text wins on any difference.
 - Every page exists in English and in French, with the same file name and the same IDs.
-- Terms and abbreviations come from the term base of `fpsot-spec-writing`. Add a missing term there first.
-- Do not copy text from outside standards. Summarize them in your own words and cite the exact version.
+- Terms and abbreviations come from the term base of `fpsot-spec-writing`. Add a missing term there first; `TERMS-NEEDED.md` lists the ones this spec waits for.
+- This is a layer 2 specification. It may cite every published layer 0, layer 1 and layer 2 specification by rule ID.
+- Other specifications own dates, durations, identifiers and geometry (data types), parties and contact data (data models), receipt records, reference numbers, clocks, calendars, attachments, status projections and notifications (applications), owners, stalled flags, suspensions and links (case), bookings (appointments), concept schemes (vocabularies), idempotency, errors, languages and events (api-restful), authorization (identity), access and business events and legal holds (observability), seals (log) and scenarios (testing). Cite their rules; never redefine them.
+- MD5 and SHA-1 appear nowhere. The only digest is SHA-256, recorded as an algorithm and a value.
+- `model/service-requests.yaml` is the source of the record forms. `model/imports/` holds unchanged copies of the data types, party, applications (v0.1.1, the copy that the case model imports) and case models at their released versions, and `model/imports/imports/` holds their own imports. Never add a second, different copy of a model: the check refuses a class defined twice. `vocabularies/` holds the concept schemes, whose codes the enumerations of the model repeat. Each scheme's Turtle file is its source; generate the JSON-LD and CSV files from it with `vocabularies/check-scheme.py --jsonld` and `--csv`, an unchanged copy of the checker of the vocabularies specification, and never edit them by hand. `openapi/open311-facade.yaml` describes the facade, and the check validates the Open311 fixtures against it. When you change the model, a scheme, a profile, the OpenAPI file or a fixture, run `bash examples/test-examples.sh`.
+- Jurisdiction values live in `profiles/` and in category declarations, never in the model, the OpenAPI file or the check script.
+- Examples hold synthetic data only: fictional people, bodies, addresses, references and accounts, domains reserved for documentation, and telephone numbers in 555-01xx.
+- Do not copy text from statutes, regulations or standards. Open311 states no license: name its fields as facts and describe them in your own words. Cite the exact version, with an archived copy.
+- Do not state a legal point as a rule. Points that need a lawyer go in an informative note or in `questions-for-counsel.adoc`, and a text that nobody read at the source is marked "to be verified". Ontario and France have comparison data only, no profile.
 - Commits follow Conventional Commits and are signed. Pull requests are squash-merged.

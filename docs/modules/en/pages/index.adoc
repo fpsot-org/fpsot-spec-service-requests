@@ -1,15 +1,78 @@
-= Guide
-:page-type: explanation
+= Handle service requests under the service requests specification
+:page-type: how-to
 include::_fpsot-terms.adoc[]
 
-This page explains the specification for the people who adopt it.
-Each guide page has one type.
-It is a tutorial, a how-to guide, a reference or an explanation.
+This guide takes a public body from a list of categories to conforming service requests.
+Each step cites the rule that it meets.
+It is not legal advice, and the page of questions for counsel lists the points that a lawyer must settle.
+The files in `examples/` follow eight synthetic requests through every step.
+
+== Name the law
+
+Find the profile whose law applies to your categories, such as `ca-qc` or `ca-federal`, under SRQ-010.
+Cite a source for each value, under SRQ-011.
+Keep the emergency number, the claim notice period, the languages and the retention in the profile, under SRQ-012.
+Never put them in code.
+Publish your own claims page on your domain, and name it in each category that needs it, under SRQ-025.
+
+== Publish your categories
+
+Publish your categories as a concept scheme, with a label in each language of your profiles, under SRQ-020.
+Write a declaration for each category, with its flags, its publication level and its targets, under SRQ-021.
+Map each category to the seed scheme, under SRQ-027.
+Flag a gas smell or a fallen wire as `emergencyRedirect`, under SRQ-024.
+Intake then shows the emergency number and stops.
+The file `examples/streetlight-open311/service-requests.json` declares a category for a streetlight out.
+
+== Take in each request
+
+Record each report as a request, with its receipt, its source and its channel, under SRQ-030 to SRQ-032.
+Record the location of the condition, under SRQ-034.
+Give it a private reference and a separate public id, under SRQ-033.
+Attach it to an issue, and show nearby issues before a person submits, under SRQ-035 and SRQ-036.
+Let a person merge two issues, and tell each reporter, under SRQ-037.
+
+== Route and own
+
+Publish your routing rules as data, under SRQ-050.
+Send a request with no match to a triage queue, under SRQ-051.
+Give each open issue one owner, under SRQ-052.
+Transfer an issue inside the body without a new issue and without a new clock, under SRQ-053.
+Refer an issue to another body, close it as `referred-externally` and tell the reporter, under SRQ-054.
+Flag an issue that nothing moves, under SRQ-055.
+
+== Close with proof
+
+Close each issue with one reason of the closed list, under SRQ-042.
+Record the proof behind each closure, under SRQ-044.
+For a completed repair, record how you verified it and who verified it.
+Record each visit that found nothing, before you close as `unable-to-locate`, under SRQ-045.
+Let a reporter contest a closure, under SRQ-048.
+
+== Keep reporters safe
+
+Keep the identity and contact of each reporter apart from the request, under SRQ-070.
+Treat the reporter in a category that can lead to a fine as a confidential source, under SRQ-073.
+Hand such a complaint to a case without its reporter, under SRQ-077.
+Publish only the whitelist of SRQ-080, with locations generalized under SRQ-081.
+
+== Serve Open311
+
+Serve the facade under `/open311/v2/`, in JSON, under SRQ-100 and SRQ-101.
+Map each state to `open` or `closed`, and put the closure reason in `status_notes`, under SRQ-107.
+Use the public id as `service_request_id`, never the reference, under SRQ-105 and SRQ-106.
+Publish the OpenAPI description of `openapi/open311-facade.yaml`, under SRQ-112.
+
+== Prove it
+
+Send the events of SRQ-121, and publish the figures of SRQ-064 and SRQ-065.
+Run `bash examples/test-examples.sh` on your own fixtures, under SRQ-123.
+A supplier that replaces another passes the same suite, under SRQ-125.
 
 == Document history
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |2026-11-03 |First version.
+|0.1.0 |2026-12-10 |First version.
 |===

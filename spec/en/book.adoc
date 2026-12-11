@@ -4,4 +4,30 @@
 
 include::index.adoc[leveloffset=+1]
 
+include::profiles.adoc[leveloffset=+1]
+
+include::categories.adoc[leveloffset=+1]
+
+include::requests-and-issues.adoc[leveloffset=+1]
+
+include::states-and-closures.adoc[leveloffset=+1]
+
+include::routing-and-ownership.adoc[leveloffset=+1]
+
+include::service-levels.adoc[leveloffset=+1]
+
+include::reporter-privacy.adoc[leveloffset=+1]
+
+include::public-view.adoc[leveloffset=+1]
+
+include::notifications-and-language.adoc[leveloffset=+1]
+
+include::open311-facade.adoc[leveloffset=+1]
+
+include::conformance.adoc[leveloffset=+1]
+
+include::alignment.adoc[leveloffset=+1]
+
+include::questions-for-counsel.adoc[leveloffset=+1]
+
 include::glossary.adoc[leveloffset=+1]

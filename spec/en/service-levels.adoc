@@ -1,0 +1,121 @@
+= Service levels and statistics
+include::_fpsot-terms.adoc[]
+
+Toronto measures some categories by the first contact, and states that an inspection may meet a standard before the repair.
+Chicago showed a sewer repair with a target of 20 days, while its chained work orders took 110 days.
+In 2014, the figures of the Chicago transport department left out more than half of its completed requests.
+Ottawa counted calls abandoned within two minutes as answered.
+
+This page sets targets with explicit start and stop events, and a clock that a transfer never restarts.
+It sets suspensions on record.
+It also sets the expected date that a reporter sees, and figures that keep every open request.
+
+== Targets
+
+[[SRQ-060]]
+*SRQ-060.* A category SHOULD declare its service targets, each as a `ServiceTarget` that follows CAS-024.
+Each target MUST name its start and stop events, its period and the share of issues that should meet it.
+The start event MUST be `first-request-received`, the receipt of the first request of the issue.
+The stop event MUST be `closed-completed`, the default, `first-inspection` or `handed-off` under SRQ-057.
+A target that counts in working days MUST name a calendar of a profile, by reference under APP-055.
+An acknowledgment MUST NOT stop a target of the work.
+
+A category MAY declare a target for the first inspection beside a target for the repair.
+It then says so, and publishes both.
+A start at triage would let a body leave an issue in `submitted`, and start the clock later.
+A stop at any closure would count a duplicate or a closure with no action as work done.
+Buckinghamshire attends an emergency defect of a road within two hours, and repairs others within five or 28 working days.
+
+== The clock of an issue
+
+[[SRQ-061]]
+*SRQ-061.* Each target of the category of an issue MUST have an `IssueClock` on the issue.
+The clock MUST start at the instant of its start event.
+It MUST record its changes as a clock state under APP-054.
+A transfer, a change of category or a reopening MUST NOT start the clock again or move its start.
+The clock MUST stop at the instant of its stop event, and its `metAt` MUST be that instant.
+
+The clock that matters to a reporter runs from the first report to the closure.
+A unit MAY keep its own clock for its share, under SRQ-053.
+
+== Declared operations and suspensions
+
+[[SRQ-062]]
+*SRQ-062.* A body MAY declare an `Operation`, such as a snowstorm, with its categories, its area and its period.
+A clock MUST NOT stop for an operation except as a `TargetSuspension`, and these hold.
+
+* The suspension MUST give a reason code, the operation and its actor.
+* It MUST lie within the period of its operation.
+* Its issue MUST be of a category of the operation and, when the operation names an area, inside it.
+* It MUST name the notices sent to the reporters and followers of the issue.
+* A clock MUST NOT run during a suspension on record.
+  Its due date MUST move by the suspended time, as CAS-064 sets.
+* A service MUST NOT leave an issue out of a target without a suspension on record.
+
+Toronto excludes declared major snowstorms from its dashboard.
+The research found its exclusions in a published note, and that the dashboard could not yet remove them.
+A suspension on record shows who stopped the clock, for which operation, and when the reporter heard of it.
+
+== Expected date
+
+[[SRQ-063]]
+*SRQ-063.* An issue with a target SHOULD carry an `expectedAt`, the instant by which the body expects to meet it.
+It MUST be the planned date that staff set, or else the due date of the main target.
+The issue MUST record in `expectedKind` whether it is a `planned` date or a `target`.
+The expected date MUST cover the whole issue, never the share of one unit.
+The facade MUST serve it as `expected_datetime`, under SRQ-106.
+
+San Diego did not tell reporters any target or estimated date.
+Chicago mixed goals and past medians under one label.
+
+== Statistics
+
+[[SRQ-064]]
+*SRQ-064.* A {term-deploying-body} SHOULD publish, for each category and area, at least each quarter, these figures.
+
+* The requests received and the issues opened, counted apart.
+* The closures, by closure reason.
+* The count of open issues at the end of the period, and the age of the oldest.
+* The time from the first request to the first act of staff.
+* The share of issues within each target, where a closure that a contest reopened counts as not met.
+* The count of reopened issues.
+
+[[SRQ-065]]
+*SRQ-065.* Published figures MUST count every issue that is still open, and MUST state their measurement rules.
+For a category that is not `public`, they MUST hold counts only, never a row per request, under SRQ-080.
+The rules name the population, the start and stop events and each exclusion.
+A figure on a contact center, such as the time to answer, MUST NOT stand for the work done.
+
+The business events of OBS-070 to OBS-079 carry the data, and a service stores nothing new for them.
+The body states its rules in a `StatisticsRecord`, whose `excludesOpen` is always `false`.
+
+[[SRQ-066]]
+*SRQ-066.* A body MUST NOT rank areas by their raw count of reports.
+The notes of published figures MUST say that the count of reports reflects who reports, not only what needs work.
+A body SHOULD show work found by patrol apart from work that reports started, by the source of SRQ-032.
+
+mySociety refuses to rank areas by their count of reports on FixMyStreet.
+In Chicago and New York, research found that some areas report the same incident three times as fast as others.
+The Inspector General of Chicago warned that a service led by complaints can deepen inequities.
+
+== References
+
+=== Informative
+
+* link:https://www.toronto.ca/home/311-toronto-at-your-service/311-frequently-asked-questions/311-service-standard-dashboard/dashboard-summary/[311 Service Standard Dashboard, summary], City of Toronto, modified 2026-07-07. link:https://web.archive.org/web/20260817142245/https://www.toronto.ca/home/311-toronto-at-your-service/311-frequently-asked-questions/311-service-standard-dashboard/dashboard-summary/[Archived copy]
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], Office of Inspector General, City of Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Archived copy]
+* link:https://igchicago.org/wp-content/uploads/2023/08/CDOT-Serv-Reqs-Performance-Reporting-Audit.pdf[CDOT Service Request Performance Reporting Audit], Office of Inspector General, City of Chicago, 2014-01. link:https://web.archive.org/web/20261209210226/https://igchicago.org/wp-content/uploads/2023/08/CDOT-Serv-Reqs-Performance-Reporting-Audit.pdf[Archived copy]
+* link:https://www.oagottawa.ca/media/30kcpwkz/cntlcntr_fnl_en.pdf[Follow-up to the 2015 Audit of 3-1-1 Contact Centre], Office of the Auditor General of Ottawa, 2018-06-14. link:https://web.archive.org/web/20250804202139/https://www.oagottawa.ca/media/30kcpwkz/cntlcntr_fnl_en.pdf[Archived copy]
+* link:https://www.buckinghamshire.gov.uk/parking-roads-and-transport/transport-policies-strategies-and-plans/highway-policies/highway-safety-inspection-policy/defect-categorisation[Highway safety inspection policy, defect categorisation], Buckinghamshire Council, updated 2024-06-07. link:https://web.archive.org/web/20260109160123/https://www.buckinghamshire.gov.uk/parking-roads-and-transport/transport-policies-strategies-and-plans/highway-policies/highway-safety-inspection-policy/defect-categorisation/[Archived copy]
+* link:https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Performance Audit of the City's Get It Done Application and Service Requests Management, OCA-23-004], Office of the City Auditor, San Diego, 2022-10. link:https://web.archive.org/web/20260112210151/https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Archived copy]
+* link:https://www.mysociety.org/2024/02/06/statement-from-mysociety-regarding-misuse-of-fixmystreet-data/[Statement from mySociety regarding misuse of FixMyStreet data], mySociety, 2024-02-06. link:https://web.archive.org/web/20260418075932/https://www.mysociety.org/2024/02/06/statement-from-mysociety-regarding-misuse-of-fixmystreet-data/[Archived copy]
+* link:https://arxiv.org/abs/2204.08620[Quantifying spatial under-reporting disparities in resident crowdsourcing], Zhi Liu, Uma Bhandaram and Nikhil Garg, arXiv:2204.08620v4, 2023-12-06. link:https://web.archive.org/web/20260202073247/https://arxiv.org/abs/2204.08620[Archived copy]
+* link:https://igchicago.org/wp-content/uploads/2024/03/Advisory-Concerning-the-Citys-Complaint-Based-Approach-to-City-Services.pdf[Advisory Concerning the City's Complaint-Based Approach to City Services], Office of Inspector General, City of Chicago, 2024-03-06. link:https://web.archive.org/web/20260312181010/https://igchicago.org/wp-content/uploads/2024/03/Advisory-Concerning-the-Citys-Complaint-Based-Approach-to-City-Services.pdf[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-10 |First version.
+|===

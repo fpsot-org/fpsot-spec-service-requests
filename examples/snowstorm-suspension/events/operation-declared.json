@@ -1,0 +1,22 @@
+{
+  "specversion": "1.0",
+  "id": "019e0508-0001-7000-8000-000000000001",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.operation.changed",
+  "time": "2026-12-14T10:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e050d-0001-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.operation.changed.schema.json",
+  "data": {
+    "operationId": "019e050d-0001-7000-8000-000000000001",
+    "change": "declared",
+    "categoryCodes": [
+      "snow-clearing"
+    ],
+    "changedAt": "2026-12-14T10:00:00Z",
+    "actor": {
+      "actorId": "chef-deneigement-0001",
+      "role": "staff"
+    }
+  }
+}

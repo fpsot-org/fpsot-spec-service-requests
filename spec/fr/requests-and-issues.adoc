@@ -1,0 +1,153 @@
+= Requêtes et problèmes signalés
+include::_fpsot-terms.adoc[]
+
+Dix personnes peuvent signaler le même nid-de-poule, et l’organisme n’a qu’un nid-de-poule à réparer.
+Chicago a fermé de tels doublons « sans cause » ou « déjà fait », sans en aviser leurs auteurs.
+Le public croyait alors que plus de signalements hausseraient la priorité du nid-de-poule.
+DansMaRue garde plusieurs auteurs sur un même signalement, et Montréal compte les requérants distincts d’une même requête.
+
+Cette page fixe donc deux données.
+La requête de service est un signalement d’une personne, et le problème signalé est la situation en un lieu.
+Chaque requête appartient à un seul problème signalé, qui porte l’état, le titulaire et le décompte.
+
+== La requête
+
+[[SRQ-030]]
+*SRQ-030.* Chaque signalement d’une personne ou d’une patrouille DOIT être une donnée de la classe `ServiceRequest` de `model/service-requests.yaml`.
+Elle DOIT contenir son identifiant selon DMO-021, son identifiant public, son numéro de référence et son problème signalé.
+Elle DOIT contenir sa catégorie avec sa version.
+Elle DOIT aussi contenir son origine, son canal, son instant de réception, sa langue et le lieu de la situation.
+Elle PEUT contenir une description, les réponses aux questions de sa catégorie et des médias.
+
+Une description contient au plus 4 000 caractères, comme dans Open311.
+
+== Réception
+
+[[SRQ-031]]
+*SRQ-031.* Chaque dépôt DOIT créer un enregistrement de réception et un sceau, selon APP-040 à APP-042.
+L’instant de réception DOIT être l’instant où la requête est devenue accessible dans le système de l’organisme, selon APP-041.
+Le serveur DOIT le fixer, et NE DOIT PAS le changer, même après un transfert, un renvoi ou une réouverture.
+Un dépôt répété de la même requête DOIT renvoyer la même requête, selon APP-094.
+
+L’Ontario fait courir le délai de réparation d’un nid-de-poule à partir du moment où la municipalité en a connaissance.
+L’instant de réception est alors la trace de cette connaissance, et personne ne peut le déplacer.
+
+== Origines et canaux
+
+[[SRQ-032]]
+*SRQ-032.* L’origine d’une requête DOIT venir du schéma `service-request-sources`.
+Elle est `public`, `internal-patrol`, `partner-body` ou `elected-official`.
+Le constat d’une patrouille ou d’une inspection DOIT être une requête d’origine `internal-patrol`.
+Le canal DOIT être l’un de ceux d’APP-091.
+Chaque canal DOIT créer le même genre de requête, avec les mêmes vérifications, selon APP-090.
+
+Pour la même situation, les gens signalent plus dans les secteurs riches et denses que dans les secteurs pauvres.
+Un organisme qui consigne ses constats comme requêtes peut comparer le travail issu des signalements à celui qu’il planifie.
+La Commission municipale du Québec a relevé des canaux de réception qui n’alimentaient aucune donnée.
+
+== Deux identifiants
+
+[[SRQ-033]]
+*SRQ-033.* Chaque requête DOIT avoir un numéro de référence privé selon APP-045 et APP-046, que l’auteur cite.
+Une recherche par numéro de référence DOIT exiger un second facteur, selon APP-046.
+Chaque requête et chaque problème signalé DOIVENT aussi avoir un identifiant public : un {abbr-uuid-first} aléatoire de version 4 selon DAT-064.
+L’identifiant public DOIT servir de `service_request_id` Open311 et d’identifiant des pages publiques.
+L’identifiant public NE DOIT PAS être le numéro de référence.
+Ces deux identifiants NE DOIVENT PAS encoder de donnée personnelle, selon DAT-062.
+
+Une interrogation Open311 par identifiant n’exige aucune clé.
+Un numéro de référence à cette place permettrait à quiconque de lire une requête avec le numéro que garde l’auteur.
+
+== Lieu
+
+[[SRQ-034]]
+*SRQ-034.* Une requête DOIT consigner où se trouve la situation, sous au moins une de quatre formes.
+Les formes sont un point selon DAT-080 à DAT-082 et une adresse municipale selon LOC-053 et LOC-055.
+Les deux autres sont un identifiant d’adresse et un identifiant d’actif.
+Un identifiant d’adresse et un identifiant d’actif DOIVENT garder la forme de leur émetteur, selon DAT-066.
+La requête DOIT consigner la précision du lieu.
+Une interface utilisateur DOIT offrir un moyen de donner un lieu sans carte, comme une adresse, selon ACC-001.
+
+Le lieu de la situation n’est pas le lieu de l’auteur.
+SRQ-074 garde le second à part.
+
+== Le problème signalé
+
+[[SRQ-035]]
+*SRQ-035.* Chaque requête DOIT appartenir à exactement un `Issue`, la situation en un lieu.
+La première requête d’une situation DOIT créer son problème signalé, qui NE DOIT PAS exister sans requête.
+Le problème signalé DOIT contenir son identifiant, son identifiant public, sa catégorie, son lieu et son état.
+Il DOIT contenir l’instant de réception de sa première requête, même reçue par un organisme qui l’a renvoyé.
+Il DOIT aussi contenir son historique, son titulaire, ses décomptes et ses fermetures.
+L’état qu’affiche une requête DOIT découler de l’état de son problème signalé.
+
+Une requête n’a jamais d’état propre.
+Deux requêtes d’un même problème signalé ne racontent donc jamais deux histoires différentes.
+
+== Prévention des doublons et abonnement
+
+[[SRQ-036]]
+*SRQ-036.* Avant qu’une personne dépose, une interface utilisateur DEVRAIT afficher les problèmes signalés ouverts de la même catégorie à proximité.
+Elle DEVRAIT offrir de s’abonner à l’un d’eux à la place.
+Une personne abonnée à un problème signalé DOIT être un `Follower`, avec son consentement et des coordonnées pour les avis.
+Le service NE DOIT PAS publier une personne abonnée ni la compter comme un signalement.
+
+FixMyStreet affiche les signalements proches avant qu’une personne dépose, et lui permet de s’abonner à l’un d’eux.
+
+== Doublons et fusions
+
+[[SRQ-037]]
+*SRQ-037.* Une fusion de problèmes signalés ou un déplacement de requête DOIT être l’acte d’une personne.
+Un service PEUT suggérer une fusion, et NE DOIT PAS fusionner de lui-même, comme le fixent APP-095 et CAS-104.
+Une fusion DOIT être un `IssueMerge`, avec les problèmes conservé et absorbé, les requêtes déplacées, l’acteur et un motif.
+Elle DOIT déplacer chaque requête du problème absorbé vers le problème conservé, et consigner le déplacement sur la requête.
+Le problème absorbé DOIT être fermé avec le motif `duplicate` selon SRQ-046.
+Une fusion NE DOIT PAS supprimer de requête ni de problème signalé.
+
+Chaque auteur d’une requête déplacée suit le problème conservé, et reçoit l’avis de SRQ-091.
+Les comptes de requêtes et de problèmes signalés restent distincts, selon SRQ-064.
+
+== Transmissions
+
+[[SRQ-038]]
+*SRQ-038.* Un problème signalé DOIT consigner dans `handoffs` chaque donnée qu’il lance ailleurs, par genre et par identifiant.
+Les genres sont `case`, `application`, `booking` et `work-order`.
+Un `work-order` DOIT nommer la donnée du système externe par son identifiant et son schéma, selon DAT-066.
+Le problème signalé DOIT afficher l’avancement d’une transmission tel que son responsable le donne, et NE DOIT PAS le fixer.
+Chaque transmission DOIT consigner si elle a transmis la fiche de l’auteur, selon SRQ-077.
+SRQ-057 fixe la vie du problème signalé tant qu’une affaire, une demande ou une réservation suit son cours.
+
+Une plainte pour bruit qui peut mener à une amende devient une affaire, selon SRQ-002.
+L’auteur suit encore le problème signalé, dont l’état reflète alors l’affaire.
+
+== Canaux assistés
+
+[[SRQ-039]]
+*SRQ-039.* Un agent qui saisit une requête pour une personne qui appelle DOIT se consigner comme acteur.
+L’agent DOIT consigner le choix de la personne pour les avis.
+Un organisme NE DOIT PAS garder de canal qui n’alimente aucune requête, comme une boîte de courriel délaissée.
+
+Le téléphone porte encore la plupart des requêtes à Toronto et à Montréal.
+Un service conçu seulement pour les applications manquerait la plupart des personnes qui signalent.
+
+== Références
+
+=== Références informatives
+
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], bureau de l’inspecteur général, Ville de Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Copie archivée]
+* link:https://raw.githubusercontent.com/lutece-secteur-public/espacepublic-plugin-dansmarue/6e4788e7f35a55befacb56d2f246aa8a13e48537/src/java/fr/paris/lutece/plugins/dansmarue/business/entities/Signalement.java[DansMaRue, Signalement.java], Ville de Paris, commit 6e4788e.
+* link:https://donnees.montreal.ca/dataset/requete-311[Demandes de services citoyennes (Requêtes 311)], Ville de Montréal, données ouvertes, métadonnées lues le 2026-12-08. link:https://web.archive.org/web/20260315195737/https://donnees.montreal.ca/dataset/requete-311[Copie archivée du 2026-03-15, antérieure au texte lu]
+* link:https://www.ontario.ca/laws/regulation/020239[O. Reg. 239/02, Minimum Maintenance Standards for Municipal Highways], Ontario, version consolidée du 2018-05-03, lue dans l’exportation Word de Lois-en-ligne. link:https://web.archive.org/web/20261209210529/https://www.ontario.ca/laws/docs/020239_e.doc[Copie archivée de l’exportation Word]
+* link:https://arxiv.org/abs/2204.08620[Quantifying spatial under-reporting disparities in resident crowdsourcing], Zhi Liu, Uma Bhandaram et Nikhil Garg, arXiv:2204.08620v4, 2023-12-06. link:https://web.archive.org/web/20260202073247/https://arxiv.org/abs/2204.08620[Copie archivée]
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/rapport-audit-gestion-demandes-retroactions.pdf[Gestion des demandes et des rétroactions, qualité des services], Commission municipale du Québec, 2023-02. link:https://web.archive.org/web/20250826220452/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/rapport-audit-gestion-demandes-retroactions.pdf[Copie archivée]
+* link:https://raw.githubusercontent.com/open311/open311.github.io/d65f0b9a6fb527bcb1836b1f986c5375c39541e1/GeoReport/v2/index.md[Open311 GeoReport v2], Open311, commit d65f0b9. link:https://web.archive.org/web/20261123022437/https://wiki.open311.org/GeoReport_v2/[Copie archivée de la page du wiki]
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/web/js/duplicates.js[FixMyStreet, web/js/duplicates.js], mySociety, commit 51f43c2.
+* link:https://www.toronto.ca/legdocs/mmis/2011/au/bgrd/backgroundfile-42370.pdf[311 Toronto, Full Potential for Improving Customer Service Has Yet to Be Realized], vérificateur général de Toronto, 2011-10-17. link:https://web.archive.org/web/20230507062004/https://www.toronto.ca/legdocs/mmis/2011/au/bgrd/backgroundfile-42370.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-10 |Première version.
+|===

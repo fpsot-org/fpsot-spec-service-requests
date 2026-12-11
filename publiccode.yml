@@ -9,22 +9,53 @@ developmentStatus: concept
 softwareType: "standalone/other"
 description:
   en:
-    shortDescription: Template for FPSOT specification repositories.
+    shortDescription: Rules that record how a public body takes in and handles service requests, from the report to the closure.
     longDescription: >
-      Starting point for an FPSOT specification repository. It holds the
-      layout, the Community Specification License files, and the CI that
-      checks requirement IDs, links, languages and prose.
+      Rules for software that takes in and handles the service requests of a
+      public body, such as a pothole or a streetlight out, in any channel. Each
+      report is a request with a private reference and a public id, under one
+      issue with seven states and one owner. An issue closes with one reason of
+      a closed list, and a completed closure records how the body verified the
+      work. A transfer keeps the clock, a referral closes the issue here and
+      tells the reporter, and a merge of duplicates deletes nothing. Reporter
+      data stays in a restricted record, and public output holds only a
+      whitelist with generalized locations. An Open311 GeoReport v2 facade in
+      JSON maps the states to open and closed and always gives the closure
+      reason.
     features:
-      - Specification repository layout
+      - Categories as concept schemes with versioned declarations
+      - One request per report, one issue per condition
+      - Closures from a closed list, with the proof of the work
+      - Transfers that never restart the clock, referrals that close here
+      - Restricted reporter records and confidential sources
+      - Open data with generalized locations and no free text
+      - Open311 GeoReport v2 facade in JSON
+      - Jurisdiction profiles for Canada and Québec
   fr:
-    shortDescription: Gabarit des dépôts de spécification de FPSOT.
+    shortDescription: Règles qui consignent comment un organisme public reçoit et traite les requêtes de service, du signalement à la fermeture.
     longDescription: >
-      Point de départ d'un dépôt de spécification de FPSOT. Il contient la
-      structure, les fichiers de la Community Specification License, et
-      l'intégration continue qui vérifie les identifiants, les liens, les
-      langues et la rédaction.
+      Règles pour les logiciels qui reçoivent et traitent les requêtes de
+      service d’un organisme public, comme un nid-de-poule ou un réverbère
+      éteint, par tout canal. Chaque signalement est une requête avec un
+      numéro de référence privé et un identifiant public, sous un problème
+      signalé qui a sept états et un seul titulaire. Un problème signalé se
+      ferme avec un motif d’une liste fermée, et une fermeture pour travaux
+      faits consigne comment l’organisme les a vérifiés. Un transfert garde le
+      décompte, un renvoi ferme le problème ici et en avise l’auteur, et la
+      fusion des doublons ne supprime rien. Les données de l’auteur restent
+      dans une fiche à accès restreint, et les données publiques ne contiennent
+      qu’une liste autorisée de champs, avec des lieux généralisés. Une façade
+      Open311 GeoReport v2 en JSON ramène les états à open et closed et donne
+      toujours le motif de fermeture.
     features:
-      - Structure d'un dépôt de spécification
+      - Catégories en schémas de concepts avec des déclarations versionnées
+      - Une requête par signalement, un problème signalé par situation
+      - Fermetures d’une liste fermée, avec la preuve des travaux
+      - Transferts qui ne relancent jamais le décompte, renvois qui ferment ici
+      - Fiches d’auteur à accès restreint et sources confidentielles
+      - Données ouvertes avec lieux généralisés et sans texte libre
+      - Façade Open311 GeoReport v2 en JSON
+      - Profils juridictionnels pour le Canada et le Québec
 legal:
   license: Community-Spec-1.0
 maintenance:

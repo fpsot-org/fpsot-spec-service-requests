@@ -1,0 +1,20 @@
+{
+  "specversion": "1.0",
+  "id": "019e0208-0002-7000-8000-000000000002",
+  "source": "/v1/service-requests",
+  "type": "org.fpsot.service-requests.owner.changed",
+  "time": "2026-11-10T14:05:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019e0202-0001-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/service-requests/events/org.fpsot.service-requests.owner.changed.schema.json",
+  "data": {
+    "issueId": "019e0202-0001-7000-8000-000000000001",
+    "unitPartyId": "019e0000-0000-7000-8000-000000000013",
+    "reason": "assigned",
+    "changedAt": "2026-11-10T14:05:00Z",
+    "actor": {
+      "actorId": "agent-eclairage-0008",
+      "role": "staff"
+    }
+  }
+}

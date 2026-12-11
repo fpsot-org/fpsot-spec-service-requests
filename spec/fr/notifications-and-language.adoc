@@ -1,0 +1,84 @@
+= Avis et langue
+include::_fpsot-terms.adoc[]
+
+À Westmount, la plupart des fermetures n’ont jamais atteint les personnes qui avaient fait les requêtes.
+Plusieurs services n’envoyaient aucun accusé de réception.
+Des résidents de Chicago appellent le 311 un « trou noir ».
+L’un d’eux a dit que le seul message est « completed ».
+Ottawa a établi en 2016 qu’aucun article de sa base de connaissances ne peut paraître sans les deux langues officielles.
+
+Cette page fixe l’accusé de réception, un avis à chaque changement que voit un auteur et la langue des messages.
+Elle fixe aussi l’accessibilité de la réception.
+
+== Accusé de réception
+
+[[SRQ-090]]
+*SRQ-090.* Le service DOIT accuser réception de chaque requête selon APP-043 et APP-044, dans la langue de la requête.
+L’accusé de réception DOIT donner le numéro de référence, l’identifiant public, l’instant de réception et l’organisme.
+Il DOIT donner la date prévue quand elle existe.
+Dans une catégorie marquée `damageClaimRelevant`, il DOIT aussi donner la note de la voie de réclamation, selon SRQ-025.
+Une requête sans coordonnées reçoit son accusé de réception sur la page de confirmation seulement.
+
+== Avis
+
+[[SRQ-091]]
+*SRQ-091.* Le service DOIT aviser chaque auteur et chaque personne abonnée d’un problème signalé quand son étiquette de SRQ-049 change.
+Il DOIT les aviser de chaque fermeture, même un doublon ou un renvoi, avec le motif et la note publique.
+L’avis d’un doublon DOIT nommer le problème signalé conservé que la personne suit désormais.
+L’avis d’un renvoi DOIT nommer l’organisme destinataire et ses coordonnées.
+Une personne abonnée DOIT recevoir les mêmes avis qu’un auteur.
+
+Chicago ne disait pas aux personnes que leur requête était un doublon.
+Un avis à chaque fermeture comble cette lacune.
+
+[[SRQ-092]]
+*SRQ-092.* Chaque avis DOIT suivre APP-084 à APP-087.
+Il ne contient aucun contenu sensible, ne renvoie qu’à un domaine de l’organisme, et sa livraison reste consignée.
+Une personne DOIT pouvoir suivre un problème signalé ou cesser de le suivre en tout temps.
+Un avis NE DOIT PAS nommer un autre auteur ou une autre personne abonnée.
+Il NE DOIT PAS dire combien de personnes ont signalé.
+
+== Langue
+
+[[SRQ-093]]
+*SRQ-093.* Une requête DOIT garder la langue que l’auteur a choisie, sous forme d’étiquette de langue selon LOC-001.
+Chaque avis DOIT employer cette langue quand le profil le permet, et sinon la première langue du profil.
+Une langue autre que la première DOIT reposer sur une règle linguistique d’un profil, consignée sur la fiche de l’auteur.
+Quand un profil nomme une langue de désignation, le libellé dans cette langue DOIT désigner la catégorie.
+
+Au Québec, le nom français désigne un service municipal, et les autres langues suivent la directive de l’organisme.
+Une municipalité reconnue selon l’article 29.1 de la Charte peut employer le français et une autre langue.
+Les organismes fédéraux suivent la Loi sur les langues officielles.
+
+[[SRQ-094]]
+*SRQ-094.* Les libellés des états et des motifs de fermeture, et les modèles d’avis, DOIVENT exister dans chaque langue.
+Chaque langue DOIT être une valeur distincte, selon DAT-004.
+
+== Accessibilité
+
+[[SRQ-095]]
+*SRQ-095.* Chaque surface de réception et chaque page publique DOIVENT respecter ACC-001 et ACC-002.
+Une carte DOIT avoir une alternative textuelle selon ACC-018.
+Elle NE DOIT PAS être le seul moyen de donner un lieu, selon SRQ-034.
+Un organisme qui offre une réception numérique DOIT garder un canal qui n’est pas numérique, selon APP-093.
+
+San Diego a recommandé une option téléphonique pour le 3-1-1, afin que les personnes sans application atteignent le même service.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2024/2023_Rapport_VOR_Westmount_2023_VF.pdf[Audit d’optimisation des ressources, gestion des requêtes et des plaintes, Ville de Westmount], Raymond Chabot Grant Thornton pour la Commission municipale du Québec, 2023-12-20. link:https://web.archive.org/web/20251109005800/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2024/2023_Rapport_VOR_Westmount_2023_VF.pdf[Copie archivée]
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], Office of Inspector General, Ville de Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Copie archivée]
+* link:https://www.oagottawa.ca/media/30kcpwkz/cntlcntr_fnl_en.pdf[Follow-up to the 2015 Audit of 3-1-1 Contact Centre], Bureau du vérificateur général d’Ottawa, 2018-06-14, recommandation 14. link:https://web.archive.org/web/20250804202139/https://www.oagottawa.ca/media/30kcpwkz/cntlcntr_fnl_en.pdf[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Charte de la langue française, RLRQ, chapitre C-11, articles 14, 29.1 et 29.15], Québec, à jour au 2026-10-15. link:https://web.archive.org/web/20261104193630/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html[Loi sur les langues officielles, L.R.C. 1985, ch. 31 (4e suppl.), partie IV], Canada. link:https://web.archive.org/web/20261204033516/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html[Copie archivée]
+* link:https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Performance Audit of the City’s Get It Done Application and Service Requests Management, OCA-23-004], Office of the City Auditor, San Diego, 2022-10. link:https://web.archive.org/web/20260112210151/https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-10 |Première version.
+|===

@@ -1,0 +1,139 @@
+= Routing and ownership
+include::_fpsot-terms.adoc[]
+
+In Dallas, a department that could not handle a request closed it as complete.
+A new request then started with a new target.
+The auditor found no reason recorded for 45 percent of the sampled transfers.
+One request moved four times and took 25 business days, while each department met its own target.
+San Diego showed a request referred to another body as "Referred" and "Closed" at the same time.
+In Westmount, public works had 161 requests open since 2022 or earlier, with an average age of 701 days.
+
+This page sets routing as data and one owner for each open issue.
+It sets transfers that keep the clock, and referrals that close the issue here.
+It also sets the flag that keeps an old issue in view.
+
+== Routing rules
+
+[[SRQ-050]]
+*SRQ-050.* Each {term-deploying-body} MUST publish, as data, which unit takes the issues of each category in each area.
+Each rule MUST be a `RoutingRule` of `model/service-requests.yaml`, with a code, a version, a category and an order.
+An area MUST be a published GeoJSON polygon under DAT-081, which the rule names by its address.
+A rule without an area covers the whole territory.
+Each rule MUST name who keeps it up to date and the date by which they review it.
+Assignment by a rule MUST record the rule in the history of the owner.
+
+FixMyStreet routes by area, body and category, and Signalen by ordered routing expressions.
+A rule that nobody reviews sends requests to a unit that no longer exists.
+
+== Triage
+
+[[SRQ-051]]
+*SRQ-051.* A request that matches no routing rule MUST go to a triage queue of the body.
+A service MUST NOT drop, refuse or close a request because no rule matches it.
+
+== One owner
+
+[[SRQ-052]]
+*SRQ-052.* Every issue that is not closed MUST have, at all times, one owner.
+The owner is a named unit, or a named queue of a named unit, as CAS-037 sets for a case.
+Each change of owner MUST be an entry of `ownerHistory`, with the instant, the actor and a reason code.
+The first entry MUST date from the opening of the issue, so that no time passes without an owner.
+
+The owner answers for the issue, and a body can report its backlog by unit.
+
+== Transfers
+
+[[SRQ-053]]
+*SRQ-053.* A transfer to another unit of the same body MUST be a `Transfer`.
+It MUST name the two units, the instant, the actor and a reason code.
+The issue MUST keep its id, its public id, its history and its clocks.
+A transfer MUST NOT close the issue, create a new issue or start a clock again.
+A change of category MUST also stay on the same issue, as an entry of `categoryHistory` with its reason.
+
+A unit may keep its own clock for its share of the work.
+That clock never replaces the clock of the issue, which runs from the first request to the closure.
+Dallas management said that its product made it hard to change a type or an owner without a new request.
+A product limit must not shape the data.
+
+== Referrals
+
+[[SRQ-054]]
+*SRQ-054.* A body that receives a request for a matter outside its competence SHOULD refer it to the competent body.
+A referral rule of a profile MAY make the referral mandatory.
+A referral MUST be a `Referral` that names the receiving body by an identifier and its scheme, under CAS-102.
+It MUST give the contact of that body, the instant, the actor and a reason code.
+The issue MUST close at once with the reason `referred-externally`, and the service MUST tell each reporter and follower.
+An issue MUST NOT show a referral and stay open, nor show "referred" and "closed" as two states.
+
+The receiving body keeps the received instant of the first request, so its own clock can run from it.
+France obliges an administration to send a misdirected request to the competent one and to tell the person.
+Québec and Ontario set no general duty of this kind, so their profiles keep what core recommends.
+Houston publishes "referred to an outside agency" as one of its five closure reasons.
+
+== Stale issues
+
+[[SRQ-055]]
+*SRQ-055.* An open issue MUST carry the flag `stale` when it had no act for the `staleAfter` of its category.
+It MUST also carry that flag when its clock stays suspended after its operation ended.
+An issue past the due date of one of its targets MUST carry the flag `overdue`.
+Raising and clearing a flag MUST each be an event under SRQ-121.
+The service MUST clear a flag when its condition no longer holds.
+The acts and `lastActAt` follow these rules.
+
+* An act is a move of state, a visit attempt or a handoff.
+  A change of status that the owner of a handed-off record reports is an act too, under SRQ-057.
+* A change of owner or a note alone MUST NOT count as an act.
+* The service MUST derive `lastActAt` from these records, and MUST NOT set it by hand.
+
+CAS-038 sets the same kind of flag for a case, and counts neither a change of owner nor a note.
+An issue passed from owner to owner would otherwise never go stale.
+A stale issue is not an error of the data.
+The flag makes it visible to its owner and to the body.
+
+== Field results
+
+[[SRQ-056]]
+*SRQ-056.* A category SHOULD state in `updateWithin` how soon staff record a field result.
+A body SHOULD record each field result within that time.
+
+The Inspector General of Chicago found no expectation for how fast departments update the system after work.
+A late update makes a done job look open, and an open job look done.
+
+== Handed-off issues
+
+[[SRQ-057]]
+*SRQ-057.* An issue handed off to a case, an application or a booking MUST stay open while the record runs.
+These hold for such an issue.
+
+* It MUST stay `in-progress`, or in a sub-state under it, and its owner MUST stay its owner.
+* Each change of status that the owner of the record reports MUST be an entry of the handoff.
+  Each such change counts as an act under SRQ-055.
+* When the record ends, the service MUST record its end and outcome, and MUST close the issue at once.
+* It then closes as `completed`, with the verification method `handoff-outcome` that names the record.
+  Otherwise it closes as `no-further-action`, with a sub-reason and a public note.
+* A target MAY stop at the handoff with the stop event `handed-off`, and the category then says so.
+
+A noise complaint can stay a case for months, and the case runs its own service standards under CAS-024.
+Without this rule, the issue would go stale a month into the case.
+A body would then close it with a reason that does not fit.
+
+== References
+
+=== Informative
+
+* link:https://dallascityhall.com/departments/auditor/DCH%20Documents/Audit%20of%20Communications%20Customer%20Experience%20311%20Service%20Level%20Agreements.pdf[Audit of Communications and Customer Experience/311 Service Level Agreements], City Auditor of Dallas, 2026-04-08. link:https://web.archive.org/web/20261209210028/https://dallascityhall.com/departments/auditor/DCH%20Documents/Audit%20of%20Communications%20Customer%20Experience%20311%20Service%20Level%20Agreements.pdf[Archived copy]
+* link:https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Performance Audit of the City's Get It Done Application and Service Requests Management, OCA-23-004], Office of the City Auditor, San Diego, 2022-10. link:https://web.archive.org/web/20260112210151/https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Archived copy]
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2024/2023_Rapport_VOR_Westmount_2023_VF.pdf[Audit d'optimisation des ressources, gestion des requêtes et des plaintes, Ville de Westmount], Raymond Chabot Grant Thornton for the Commission municipale du Québec, 2023-12-20. link:https://web.archive.org/web/20251109005800/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2024/2023_Rapport_VOR_Westmount_2023_VF.pdf[Archived copy]
+* link:https://raw.githubusercontent.com/Amsterdam/signals/c28f849afdf300d1c19240a1569c8911ce563cbd/app/signals/apps/signals/models/routing_expression.py[Signalen, routing_expression.py], City of Amsterdam, commit c28f849.
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/db/schema.sql[FixMyStreet, db/schema.sql], mySociety, commit 51f43c2.
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l'administration, article L114-2], France, read in a reproduction of 2025-12-07, to be verified. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Archived copy of the reproduction]
+* link:https://www.houstontx.gov/311/whywasmyservicerequestclosed[Why was my service request closed?], Houston 311, City of Houston. link:https://web.archive.org/web/20261209210044/https://www.houstontx.gov/311/whywasmyservicerequestclosed[Archived copy]
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], Office of Inspector General, City of Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |2026-12-10 |First version.
+|===

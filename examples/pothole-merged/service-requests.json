@@ -1,0 +1,714 @@
+{
+  "exportedAt": "2026-11-06T12:00:00Z",
+  "categories": [
+    {
+      "code": "pothole",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Pothole",
+        "fr": "Nid-de-poule"
+      },
+      "definition": {
+        "en": "A hole in the surface of a street or a lane.",
+        "fr": "Trou dans la chaussée d’une rue ou d’une ruelle."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": true,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "segment",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "claimsRoute": "claim-cities-towns",
+      "claimsRouteUrl": "https://services.saint-exemple.example.org/reclamations",
+      "seedMatch": "pothole",
+      "group": {
+        "en": "Roads and sidewalks",
+        "fr": "Rues et trottoirs"
+      },
+      "keywords": {
+        "en": "hole, road",
+        "fr": "trou, chaussée"
+      },
+      "attributes": [
+        {
+          "code": "depth-estimate",
+          "datatype": "singlevaluelist",
+          "variable": true,
+          "required": false,
+          "order": 1,
+          "description": {
+            "en": "How deep does it look?",
+            "fr": "Quelle profondeur semble-t-il avoir?"
+          },
+          "values": [
+            {
+              "key": "less-than-8-cm",
+              "name": {
+                "en": "Less than 8 cm",
+                "fr": "Moins de 8 cm"
+              }
+            },
+            {
+              "key": "8-cm-or-more",
+              "name": {
+                "en": "8 cm or more",
+                "fr": "8 cm ou plus"
+              }
+            }
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "code": "repair",
+          "startEvent": "first-request-received",
+          "stopEvent": "closed-completed",
+          "target": "P7D",
+          "targetPercent": 90
+        },
+        {
+          "code": "first-inspection",
+          "startEvent": "first-request-received",
+          "stopEvent": "first-inspection",
+          "target": "P2D",
+          "targetPercent": 90
+        }
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "code": "rr-pothole",
+      "version": "1.0.0",
+      "categoryCode": "pothole",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "voirie"
+    }
+  ],
+  "requests": [
+    {
+      "id": "019e0101-0001-7000-8000-000000000001",
+      "publicId": "01000001-5a1e-4001-9001-0000000003e9",
+      "reference": "JQTH-N1FC-C",
+      "categoryCode": "pothole",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-02T13:05:00Z",
+      "receiptId": "019e0109-0001-7000-8000-000000000001",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-02T13:05:00Z",
+      "updatedAt": "2026-11-02T13:05:00Z",
+      "reporterId": "019e0103-0001-7000-8000-000000000001",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.61234,
+            45.51234
+          ]
+        },
+        "address": {
+          "street": "Rue des Érables",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "120"
+        },
+        "precision": "map-pin"
+      },
+      "answers": [
+        {
+          "code": "depth-estimate",
+          "value": "8-cm-or-more"
+        }
+      ]
+    },
+    {
+      "id": "019e0101-0002-7000-8000-000000000002",
+      "publicId": "01000002-5a1e-4002-9001-0000000003ea",
+      "reference": "CEFA-GBV2-5",
+      "categoryCode": "pothole",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "source": "public",
+      "channel": "telephone",
+      "receivedAt": "2026-11-03T14:20:00Z",
+      "receiptId": "019e0109-0002-7000-8000-000000000002",
+      "language": "en",
+      "classification": {
+        "by": "staff",
+        "confirmedBy": {
+          "actorId": "agent-311-0019",
+          "role": "staff"
+        },
+        "confirmedAt": "2026-11-03T14:20:00Z"
+      },
+      "createdAt": "2026-11-03T14:20:00Z",
+      "updatedAt": "2026-11-03T14:20:00Z",
+      "reporterId": "019e0103-0002-7000-8000-000000000002",
+      "location": {
+        "address": {
+          "street": "Rue des Érables",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "118"
+        },
+        "precision": "geocoded-address"
+      },
+      "issueHistory": [
+        {
+          "fromIssueId": "019e0102-0002-7000-8000-000000000002",
+          "toIssueId": "019e0102-0001-7000-8000-000000000001",
+          "at": "2026-11-03T16:00:00Z",
+          "actor": {
+            "actorId": "agent-voirie-0042",
+            "role": "staff"
+          },
+          "reason": "same-pothole",
+          "mergeId": "019e0105-0001-7000-8000-000000000001"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "id": "019e0102-0001-7000-8000-000000000001",
+      "publicId": "010001f5-5a1e-41f5-9001-0000000005dd",
+      "categoryCode": "pothole",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "point": {
+          "type": "Point",
+          "coordinates": [
+            -73.61234,
+            45.51234
+          ]
+        },
+        "address": {
+          "street": "Rue des Érables",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "120"
+        },
+        "precision": "map-pin"
+      },
+      "firstReceivedAt": "2026-11-02T13:05:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-02T13:05:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "triaged",
+          "at": "2026-11-02T15:00:00Z",
+          "actor": {
+            "actorId": "agent-voirie-0042",
+            "role": "staff"
+          },
+          "reason": "category-confirmed"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-11-03T13:00:00Z",
+          "actor": {
+            "actorId": "agent-voirie-0042",
+            "role": "staff"
+          },
+          "reason": "crew-assigned"
+        },
+        {
+          "state": "scheduled",
+          "at": "2026-11-04T14:00:00Z",
+          "actor": {
+            "actorId": "contremaitre-0107",
+            "role": "staff"
+          },
+          "reason": "repair-planned"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-11-05T14:30:00Z",
+          "actor": {
+            "actorId": "contremaitre-0107",
+            "role": "staff"
+          },
+          "reason": "crew-on-site"
+        },
+        {
+          "state": "closed",
+          "at": "2026-11-05T17:00:00Z",
+          "actor": {
+            "actorId": "contremaitre-0107",
+            "role": "staff"
+          },
+          "reason": "repair-verified",
+          "closureReason": "completed"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+            "queueCode": "voirie"
+          },
+          "at": "2026-11-02T13:05:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-pothole"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+            "assigneeActorId": "contremaitre-0107"
+          },
+          "at": "2026-11-03T13:00:00Z",
+          "actor": {
+            "actorId": "agent-voirie-0042",
+            "role": "staff"
+          },
+          "reason": "assigned"
+        }
+      ],
+      "lastActAt": "2026-11-05T17:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-02T13:05:00Z",
+      "updatedAt": "2026-11-05T17:00:00Z",
+      "firstActionAt": "2026-11-02T15:00:00Z",
+      "plannedAt": "2026-11-05T15:00:00Z",
+      "expectedAt": "2026-11-05T15:00:00Z",
+      "expectedKind": "planned",
+      "closures": [
+        {
+          "at": "2026-11-05T17:00:00Z",
+          "reason": "completed",
+          "verification": {
+            "method": "inspection",
+            "verifiedBy": {
+              "actorId": "inspecteur-0107",
+              "role": "staff"
+            },
+            "verifiedAt": "2026-11-05T16:45:00Z",
+            "attemptId": "019e0106-0002-7000-8000-000000000002"
+          }
+        }
+      ],
+      "clocks": [
+        {
+          "targetCode": "repair",
+          "startedAt": "2026-11-02T13:05:00Z",
+          "history": {
+            "code": "repair",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-02T13:05:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-05T17:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-09T13:05:00Z",
+          "metAt": "2026-11-05T17:00:00Z"
+        },
+        {
+          "targetCode": "first-inspection",
+          "startedAt": "2026-11-02T13:05:00Z",
+          "history": {
+            "code": "first-inspection",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-02T13:05:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-03T19:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-04T13:05:00Z",
+          "metAt": "2026-11-03T19:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "019e0102-0002-7000-8000-000000000002",
+      "publicId": "010001f6-5a1e-41f6-9001-0000000005de",
+      "categoryCode": "pothole",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue des Érables",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "118"
+        },
+        "precision": "geocoded-address"
+      },
+      "firstReceivedAt": "2026-11-03T14:20:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-03T14:20:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "closed",
+          "at": "2026-11-03T16:00:00Z",
+          "actor": {
+            "actorId": "agent-voirie-0042",
+            "role": "staff"
+          },
+          "reason": "merged",
+          "closureReason": "duplicate"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000011",
+            "queueCode": "voirie"
+          },
+          "at": "2026-11-03T14:20:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-pothole"
+        }
+      ],
+      "lastActAt": "2026-11-03T16:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-03T14:20:00Z",
+      "updatedAt": "2026-11-03T16:00:00Z",
+      "closures": [
+        {
+          "at": "2026-11-03T16:00:00Z",
+          "reason": "duplicate",
+          "duplicateOfIssueId": "019e0102-0001-7000-8000-000000000001",
+          "mergeId": "019e0105-0001-7000-8000-000000000001",
+          "publicNote": {
+            "en": "Another report already covers this pothole. You now follow that report.",
+            "fr": "Un autre signalement vise déjà ce nid-de-poule. Vous suivez maintenant ce signalement."
+          }
+        }
+      ],
+      "clocks": [
+        {
+          "targetCode": "repair",
+          "startedAt": "2026-11-03T14:20:00Z",
+          "history": {
+            "code": "repair",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-03T14:20:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-03T16:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-10T14:20:00Z"
+        },
+        {
+          "targetCode": "first-inspection",
+          "startedAt": "2026-11-03T14:20:00Z",
+          "history": {
+            "code": "first-inspection",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-03T14:20:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-03T16:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-05T14:20:00Z"
+        }
+      ]
+    }
+  ],
+  "merges": [
+    {
+      "id": "019e0105-0001-7000-8000-000000000001",
+      "survivingIssueId": "019e0102-0001-7000-8000-000000000001",
+      "absorbedIssueId": "019e0102-0002-7000-8000-000000000002",
+      "movedRequestIds": [
+        "019e0101-0002-7000-8000-000000000002"
+      ],
+      "at": "2026-11-03T16:00:00Z",
+      "actor": {
+        "actorId": "agent-voirie-0042",
+        "role": "staff"
+      },
+      "reason": "same-pothole",
+      "suggestedBy": "automated"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "019e0106-0001-7000-8000-000000000001",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "at": "2026-11-03T19:00:00Z",
+      "actor": {
+        "actorId": "inspecteur-0107",
+        "role": "staff"
+      },
+      "result": "found",
+      "measurement": {
+        "depthCm": 9,
+        "areaCm2": 900
+      }
+    },
+    {
+      "id": "019e0106-0002-7000-8000-000000000002",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "at": "2026-11-05T16:45:00Z",
+      "actor": {
+        "actorId": "inspecteur-0107",
+        "role": "staff"
+      },
+      "result": "found"
+    }
+  ],
+  "followers": [
+    {
+      "id": "019e0107-0001-7000-8000-000000000001",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "reporterId": "019e0103-0002-7000-8000-000000000002",
+      "basis": "merged-reporter",
+      "consentAt": "2026-11-03T14:20:00Z",
+      "since": "2026-11-03T16:00:00Z"
+    }
+  ],
+  "reporters": [
+    {
+      "id": "019e0103-0001-7000-8000-000000000001",
+      "language": "fr",
+      "confidentialSource": false,
+      "createdAt": "2026-11-02T13:05:00Z",
+      "updatedAt": "2026-11-02T13:05:00Z",
+      "email": "camille.fictif@courriel.example.org"
+    },
+    {
+      "id": "019e0103-0002-7000-8000-000000000002",
+      "language": "en",
+      "confidentialSource": false,
+      "createdAt": "2026-11-03T14:20:00Z",
+      "updatedAt": "2026-11-03T14:20:00Z",
+      "telephone": "+15145550142",
+      "languageBasis": "other-language-by-directive"
+    }
+  ],
+  "notices": [
+    {
+      "id": "019e0104-0001-7000-8000-000000000001",
+      "kind": "acknowledgment",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "recipientId": "019e0103-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-11-02T13:05:05Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0101-0001-7000-8000-000000000001",
+      "includesClaimsNote": true
+    },
+    {
+      "id": "019e0104-0002-7000-8000-000000000002",
+      "kind": "acknowledgment",
+      "issueId": "019e0102-0002-7000-8000-000000000002",
+      "recipientId": "019e0103-0002-7000-8000-000000000002",
+      "channel": "sms",
+      "language": "en",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-11-03T14:21:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0101-0002-7000-8000-000000000002",
+      "includesClaimsNote": true
+    },
+    {
+      "id": "019e0104-0003-7000-8000-000000000003",
+      "kind": "merged",
+      "issueId": "019e0102-0002-7000-8000-000000000002",
+      "recipientId": "019e0103-0002-7000-8000-000000000002",
+      "channel": "sms",
+      "language": "en",
+      "template": "srq-merged",
+      "sentAt": "2026-11-03T16:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0101-0002-7000-8000-000000000002",
+      "closureReason": "duplicate"
+    },
+    {
+      "id": "019e0104-0004-7000-8000-000000000004",
+      "kind": "state-change",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "recipientId": "019e0103-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-state-change",
+      "sentAt": "2026-11-03T13:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0101-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0104-0005-7000-8000-000000000005",
+      "kind": "state-change",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "recipientId": "019e0103-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-state-change",
+      "sentAt": "2026-11-04T14:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0101-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0104-0006-7000-8000-000000000006",
+      "kind": "state-change",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "recipientId": "019e0103-0002-7000-8000-000000000002",
+      "channel": "sms",
+      "language": "en",
+      "template": "srq-state-change",
+      "sentAt": "2026-11-04T14:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0101-0002-7000-8000-000000000002",
+      "followerId": "019e0107-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0104-0007-7000-8000-000000000007",
+      "kind": "closure",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "recipientId": "019e0103-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-closure",
+      "sentAt": "2026-11-05T17:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0101-0001-7000-8000-000000000001",
+      "closureReason": "completed"
+    },
+    {
+      "id": "019e0104-0008-7000-8000-000000000008",
+      "kind": "closure",
+      "issueId": "019e0102-0001-7000-8000-000000000001",
+      "recipientId": "019e0103-0002-7000-8000-000000000002",
+      "channel": "sms",
+      "language": "en",
+      "template": "srq-closure",
+      "sentAt": "2026-11-05T17:01:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0101-0002-7000-8000-000000000002",
+      "closureReason": "completed",
+      "followerId": "019e0107-0001-7000-8000-000000000001"
+    }
+  ],
+  "statusProjections": [
+    {
+      "requestId": "019e0101-0001-7000-8000-000000000001",
+      "label": "closed",
+      "since": "2026-11-05T17:00:00Z",
+      "closureReason": "completed",
+      "handlingBodyPartyId": "019e0000-0000-7000-8000-000000000001"
+    },
+    {
+      "requestId": "019e0101-0002-7000-8000-000000000002",
+      "label": "closed",
+      "since": "2026-11-05T17:00:00Z",
+      "closureReason": "completed",
+      "handlingBodyPartyId": "019e0000-0000-7000-8000-000000000001"
+    }
+  ]
+}

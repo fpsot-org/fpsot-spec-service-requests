@@ -1,0 +1,142 @@
+= Acheminement et titulaire
+include::_fpsot-terms.adoc[]
+
+À Dallas, un service qui ne pouvait pas traiter une requête la fermait comme faite.
+Une nouvelle requête commençait alors avec une nouvelle cible.
+Le vérificateur n’a trouvé aucun motif consigné pour 45 pour cent des transferts échantillonnés.
+Une requête transférée quatre fois a pris 25 jours ouvrables, alors que chaque service atteignait sa propre cible.
+San Diego affichait une requête renvoyée à un autre organisme comme « Renvoyée » et « Fermée » à la fois.
+À Westmount, les travaux publics avaient 161 requêtes ouvertes depuis 2022 ou avant, d’un âge moyen de 701 jours.
+
+Cette page fixe l’acheminement en données et un seul titulaire pour chaque problème signalé ouvert.
+Elle fixe les transferts internes qui gardent le décompte, et les renvois qui ferment le problème signalé ici.
+Elle fixe aussi l’indicateur qui garde un vieux problème signalé en vue.
+
+== Règles d’acheminement
+
+[[SRQ-050]]
+*SRQ-050.* Chaque {term-deploying-body} DOIT publier, en données, quelle unité reçoit les problèmes de chaque catégorie dans chaque secteur.
+Chaque règle DOIT être une `RoutingRule` de `model/service-requests.yaml`, avec un code, une version, une catégorie et un rang.
+Un secteur DOIT être un polygone GeoJSON publié selon DAT-081, que la règle désigne par son adresse.
+Une règle sans secteur couvre tout le territoire.
+Chaque règle DOIT nommer qui la tient à jour et la date à laquelle cette personne la révise.
+Une attribution par une règle DOIT consigner la règle dans l’historique du titulaire.
+
+FixMyStreet achemine par secteur, organisme et catégorie, et Signalen par des expressions d’acheminement ordonnées.
+Une règle que personne ne révise envoie des requêtes à une unité qui n’existe plus.
+
+== Tri
+
+[[SRQ-051]]
+*SRQ-051.* Une requête qui ne correspond à aucune règle d’acheminement DOIT aller à une file de tri de l’organisme.
+Un service NE DOIT PAS abandonner, refuser ni fermer une requête parce qu’aucune règle n’y correspond.
+
+== Un seul titulaire
+
+[[SRQ-052]]
+*SRQ-052.* Chaque problème signalé qui n’est pas fermé DOIT avoir, en tout temps, un seul titulaire.
+Le titulaire est une unité nommée, ou une file nommée d’une unité nommée, comme CAS-037 le fixe pour une affaire.
+Chaque changement de titulaire DOIT être une entrée de `ownerHistory`, avec l’instant, l’acteur et un code de motif.
+La première entrée DOIT dater de l’ouverture du problème signalé, de sorte qu’aucun moment ne passe sans titulaire.
+
+Le titulaire répond du problème signalé, et un organisme peut rendre compte de son arriéré par unité.
+
+== Transferts internes
+
+[[SRQ-053]]
+*SRQ-053.* Un transfert vers une autre unité du même organisme DOIT être un `Transfer`.
+Il DOIT nommer les deux unités, l’instant, l’acteur et un code de motif.
+Le problème signalé DOIT garder son identifiant, son identifiant public, son historique et ses décomptes.
+Un transfert NE DOIT PAS fermer le problème signalé, créer un nouveau problème signalé ni faire repartir un décompte.
+Un changement de catégorie DOIT aussi rester sur le même problème signalé, comme entrée de `categoryHistory` avec son motif.
+
+Une unité peut tenir son propre décompte pour sa part des travaux.
+Ce décompte ne remplace jamais celui du problème signalé, qui court de la première requête à la fermeture.
+Selon la direction de Dallas, son produit rendait difficile tout changement de type ou de titulaire sans nouvelle requête.
+La limite d’un produit ne doit pas façonner les données.
+
+== Renvois
+
+[[SRQ-054]]
+*SRQ-054.* Un organisme qui reçoit une requête sur une question hors de sa compétence DEVRAIT la renvoyer à l’organisme compétent.
+Une règle de renvoi d’un profil PEUT faire du renvoi une obligation.
+Un renvoi DOIT être un `Referral` qui nomme l’organisme destinataire par un identifiant et son schéma, selon CAS-102.
+Il DOIT donner les coordonnées de cet organisme, l’instant, l’acteur et un code de motif.
+Le problème DOIT être fermé aussitôt pour le motif `referred-externally`, et le service DOIT aviser chaque auteur et personne abonnée.
+Un problème signalé NE DOIT PAS afficher un renvoi et rester ouvert, ni afficher « renvoyé » et « fermé » comme deux états.
+
+L’organisme destinataire garde l’instant de réception de la première requête, de sorte que son propre décompte peut en partir.
+La France oblige une administration à transmettre une demande mal adressée à l’administration compétente et à en aviser la personne.
+Le Québec et l’Ontario n’imposent aucune obligation générale de ce genre.
+Leurs profils gardent donc la recommandation du profil de base.
+Houston publie « renvoyé à un organisme extérieur » comme un de ses cinq motifs de fermeture.
+
+== Problèmes signalés en souffrance
+
+[[SRQ-055]]
+*SRQ-055.* Un problème signalé ouvert DOIT porter l’indicateur `stale` s’il n’a eu aucun acte pendant le `staleAfter` de sa catégorie.
+Il DOIT aussi le porter quand son décompte reste suspendu après la fin de son opération.
+Un problème signalé qui a dépassé l’échéance d’une de ses cibles DOIT porter l’indicateur `overdue`.
+Lever et retirer un indicateur DOIVENT chacun être un événement selon SRQ-121.
+Le service DOIT retirer un indicateur quand sa condition ne tient plus.
+Les actes et `lastActAt` suivent ces règles.
+
+* Un acte est une transition d’état, une tentative de visite ou une transmission.
+  Un changement d’état que signale le titulaire d’un dossier transmis est aussi un acte, selon SRQ-057.
+* Un changement de titulaire ou une note seule NE DOIT PAS compter comme un acte.
+* Le service DOIT tirer `lastActAt` de ces données, et NE DOIT PAS la fixer à la main.
+
+CAS-038 fixe le même genre d’indicateur pour une affaire, et ne compte ni un changement de titulaire ni une note.
+Un problème signalé passé de titulaire en titulaire ne serait sinon jamais en souffrance.
+Un problème signalé en souffrance n’est pas une erreur de données.
+L’indicateur le rend visible à son titulaire et à l’organisme.
+
+== Résultats de terrain
+
+[[SRQ-056]]
+*SRQ-056.* Une catégorie DEVRAIT indiquer dans `updateWithin` dans quel délai le personnel consigne un résultat de terrain.
+Un organisme DEVRAIT consigner chaque résultat de terrain dans ce délai.
+
+L’inspecteur général de Chicago n’a trouvé aucune attente sur la rapidité de mise à jour du système après les travaux.
+Une mise à jour tardive fait paraître ouvert un travail fait, et fait paraître fait un travail ouvert.
+
+== Problèmes signalés transmis
+
+[[SRQ-057]]
+*SRQ-057.* Un problème transmis à une affaire, une demande ou une réservation DOIT rester ouvert tant que le dossier court.
+Ces règles s’appliquent à un tel problème signalé.
+
+* Il DOIT rester à l’état `in-progress`, ou à un sous-état de celui-ci, et son titulaire DOIT rester le même.
+* Chaque changement d’état que signale le titulaire du dossier DOIT être une entrée de la transmission.
+  Chacun de ces changements compte comme un acte selon SRQ-055.
+* Quand le dossier prend fin, le service DOIT consigner sa fin et son résultat.
+  Il DOIT alors fermer aussitôt le problème signalé.
+* Celui-ci est fermé comme `completed`, avec la méthode de vérification `handoff-outcome` qui nomme le dossier.
+  Sinon, il est fermé comme `no-further-action`, avec un sous-motif et une note publique.
+* Une cible PEUT prendre fin à la transmission par l’événement de fin `handed-off`, et la catégorie l’indique alors.
+
+Une plainte pour bruit peut rester une affaire pendant des mois.
+L’affaire suit alors ses propres normes de service selon CAS-024.
+Sans cette règle, le problème signalé serait en souffrance un mois après le début de l’affaire.
+Un organisme le fermerait alors pour un motif qui ne convient pas.
+
+== Références
+
+=== Références informatives
+
+* link:https://dallascityhall.com/departments/auditor/DCH%20Documents/Audit%20of%20Communications%20Customer%20Experience%20311%20Service%20Level%20Agreements.pdf[Audit of Communications and Customer Experience/311 Service Level Agreements], vérificateur de la Ville de Dallas, 2026-04-08. link:https://web.archive.org/web/20261209210028/https://dallascityhall.com/departments/auditor/DCH%20Documents/Audit%20of%20Communications%20Customer%20Experience%20311%20Service%20Level%20Agreements.pdf[Copie archivée]
+* link:https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Performance Audit of the City's Get It Done Application and Service Requests Management, OCA-23-004], bureau du vérificateur de la Ville, San Diego, 2022-10. link:https://web.archive.org/web/20260112210151/https://www.sandiego.gov/sites/default/files/23-004_get_it_done_application_and_service_requests_management.pdf[Copie archivée]
+* link:https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2024/2023_Rapport_VOR_Westmount_2023_VF.pdf[Audit d'optimisation des ressources, gestion des requêtes et des plaintes, Ville de Westmount], Raymond Chabot Grant Thornton pour la Commission municipale du Québec, 2023-12-20. link:https://web.archive.org/web/20251109005800/https://www.cmq.gouv.qc.ca/contentFiles/files/Verif/Externe/2024/2023_Rapport_VOR_Westmount_2023_VF.pdf[Copie archivée]
+* link:https://raw.githubusercontent.com/Amsterdam/signals/c28f849afdf300d1c19240a1569c8911ce563cbd/app/signals/apps/signals/models/routing_expression.py[Signalen, routing_expression.py], Ville d’Amsterdam, commit c28f849.
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/db/schema.sql[FixMyStreet, db/schema.sql], mySociety, commit 51f43c2.
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l'administration, article L114-2], France, lu dans une reproduction du 2025-12-07, à vérifier. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Copie archivée de la reproduction]
+* link:https://www.houstontx.gov/311/whywasmyservicerequestclosed[Why was my service request closed?], Houston 311, Ville de Houston. link:https://web.archive.org/web/20261209210044/https://www.houstontx.gov/311/whywasmyservicerequestclosed[Copie archivée]
+* link:https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Audit of the 311 Service Request Process], bureau de l’inspecteur général, Ville de Chicago, 2026-02. link:https://web.archive.org/web/20260625100130/https://igchicago.org/wp-content/uploads/2026/02/OIG-Audit-of-311-Service-Request-Process.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-10 |Première version.
+|===

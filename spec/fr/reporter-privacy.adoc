@@ -1,0 +1,115 @@
+= Protection des auteurs de signalements
+include::_fpsot-terms.adoc[]
+
+La recherche a relevé un préjudice : les représailles, après que l’identité d’un auteur a atteint la personne visée.
+À New York, des policiers pouvaient voir le numéro de téléphone des personnes qui signalaient un stationnement illégal.
+En 2023, le service d’enquête de la ville a constaté que des policiers avaient harcelé deux d’entre elles.
+Le commissaire ontarien à la vie privée confirme le refus de nommer qui se plaint d’une infraction à un règlement.
+Le Québec, la loi fédérale sur l’accès et la France protègent une telle source dans leurs propres termes.
+
+Cette page garde l’identité et les coordonnées d’un auteur à part des faits de la requête.
+Elle fixe la source confidentielle, les signalements anonymes et la conservation par partie de la donnée.
+
+== Fiche de l’auteur
+
+[[SRQ-070]]
+*SRQ-070.* L’identité et les coordonnées d’un auteur ou d’une personne abonnée DOIVENT se trouver dans une `ReporterRecord`.
+Cette fiche DOIT être dans un magasin restreint, distinct des faits de la requête.
+La fiche NE DOIT PAS atteindre la façade Open311, une page publique, les données ouvertes ni un événement.
+Elle NE DOIT PAS atteindre un tiers, dont la personne visée.
+Le personnel DOIT la lire seulement à une fin consignée, et chaque lecture DOIT être un événement d’accès selon OBS-042.
+Le service DOIT consulter le moteur d’autorisation avant chaque lecture, selon IAM-050 et IAM-051.
+
+[[SRQ-071]]
+*SRQ-071.* Un service DOIT utiliser les coordonnées d’un auteur seulement pour les avis et les questions sur la requête.
+Un organisme NE DOIT PAS ajouter un auteur à une liste à une autre fin.
+
+== Signalements anonymes
+
+[[SRQ-072]]
+*SRQ-072.* Une catégorie de l’espace public DOIT accepter un signalement sans nom ni coordonnées, sauf mention contraire de sa déclaration.
+Une catégorie PEUT exiger des coordonnées ou un compte, et DOIT alors en indiquer la raison dans `anonymityReason`.
+Un service DOIT indiquer le niveau d’assurance de chaque catégorie, selon IAM-001, à partir d’une évaluation documentée.
+Une interface DOIT dire à une personne qui ne donne aucune coordonnée qu’aucun avis ne suivra.
+
+Paris exige un compte depuis mars 2023, et affirme que les signalements anonymes causaient de nombreux déplacements inutiles.
+Aucune loi que la recherche a lue n’exige ni n’interdit les signalements anonymes.
+Cette spécification les permet par défaut pour l’espace public, et la déclaration indique chaque exception.
+
+== Source confidentielle
+
+[[SRQ-073]]
+*SRQ-073.* Dans une catégorie marquée `enforcementCapable`, un auteur DOIT être une source confidentielle par défaut.
+Chaque décision sur une demande de communiquer la source DOIT être une `DisclosureDecision`.
+Elle DOIT nommer qui a décidé et quand, le fondement tiré d’un profil, les motifs et le résultat.
+Un service NE DOIT PAS révéler une source confidentielle à la personne visée, sauf par une telle décision.
+
+En Ontario, la simple mention d’un article ne suffit pas.
+Le commissaire a demandé à une municipalité d’exercer de nouveau son pouvoir discrétionnaire avant de confirmer le refus.
+La page xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques] demande quel fondement vise une plainte entre voisins au Québec.
+
+== Lieu et photos de l’auteur
+
+[[SRQ-074]]
+*SRQ-074.* Un service NE DOIT PAS garder le lieu d’un auteur à part du lieu de la situation.
+L’exception est un lieu que l’auteur donne comme le sien.
+Une interface NE DOIT PAS lire le lieu dans les métadonnées d’une photo sans le consentement de l’auteur.
+Elle DOIT montrer ce lieu à l’auteur comme une suggestion avant de l’utiliser.
+
+FixMyStreet lit le lieu d’une photo pour aider à placer le signalement.
+Il retire ensuite les métadonnées de la copie qu’il affiche.
+
+== Plaintes ciblées
+
+[[SRQ-075]]
+*SRQ-075.* Un organisme DEVRAIT surveiller les signalements répétés contre une même personne ou propriété dans une catégorie marquée `enforcementCapable`.
+Il DEVRAIT examiner une telle tendance avant d’agir sur le signalement suivant.
+
+En 2025, le contrôleur de New York a constaté que les sanctions sur plaintes en bâtiment frappaient surtout certains quartiers.
+Il a recommandé des garde-fous contre les plaintes ciblées.
+
+== Conservation par partie
+
+[[SRQ-076]]
+*SRQ-076.* Un problème signalé DOIT consigner la règle de conservation de chaque partie de sa donnée, tirée d’un profil.
+Les parties sont les faits de la requête, les données de l’auteur, les médias et l’enregistrement des appels.
+Un service DOIT pouvoir détruire les données de l’auteur d’une requête et en garder les faits.
+Une réclamation ou une poursuite DOIT placer une préservation de la preuve, qui DOIT bloquer l’élimination, selon OBS-103.
+
+Le Québec garde les requêtes trois ans après leur fermeture, et les enregistrements d’appels trois mois.
+Les faits d’une requête sans son auteur peuvent alors servir plus longtemps aux statistiques, quand la loi le permet.
+
+== Transmissions d’une source confidentielle
+
+[[SRQ-077]]
+*SRQ-077.* Une transmission depuis une catégorie marquée `enforcementCapable` DOIT transmettre les faits sans la fiche de l’auteur.
+Elle DOIT consigner qu’elle l’a fait.
+La fiche de l’auteur NE DOIT PAS parvenir à une affaire sans une ordonnance de confidentialité de CAS-094.
+La portée de cette ordonnance DOIT couvrir l’identité de l’auteur.
+La seule autre voie est une `DisclosureDecision` selon SRQ-073 qui a permis la communication avant la transmission.
+La transmission DOIT nommer cette ordonnance ou cette décision.
+
+Dans une affaire sur un règlement municipal, la personne visée est une partie.
+Selon CAS-075, une pièce parvient à chaque partie touchée, sauf si une ordonnance de confidentialité la couvre.
+Une plainte entrée dans l’affaire avec le nom de son auteur parviendrait alors à la personne visée.
+La page xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques] demande ce qui arrive quand la personne plaignante doit témoigner.
+
+== Références
+
+=== Références informatives
+
+* link:https://comptroller.nyc.gov/newsroom/press-releases/nyc-comptroller-landers-audit-exposes-racial-gaps-in-building-code-enforcement-based-on-311-complaints[Audit exposes racial gaps in building code enforcement based on 311 complaints], contrôleur de la Ville de New York, 2025-04-21. link:https://web.archive.org/web/20260601012157/https://comptroller.nyc.gov/newsroom/press-releases/nyc-comptroller-landers-audit-exposes-racial-gaps-in-building-code-enforcement-based-on-311-complaints/[Copie archivée]
+* link:https://nyc.streetsblog.org/2023/03/30/dept-of-investigation-says-cops-did-harass-311-callers-confirming-streetsblog-account[Department of Investigation says cops did harass 311 callers], Streetsblog NYC, 2023-03-30. link:https://web.archive.org/web/20260807194329/https://nyc.streetsblog.org/2023/03/30/dept-of-investigation-says-cops-did-harass-311-callers-confirming-streetsblog-account[Copie archivée]
+* link:https://decisions.ipc.on.ca/ipc-cipvp/orders/en/132566/1/document.do[Ordonnance MO-2043, comté de Norfolk], commissaire à l’information et à la protection de la vie privée de l’Ontario, 2006-04-24. link:https://web.archive.org/web/20261209210109/https://decisions.ipc.on.ca/ipc-cipvp/orders/en/132566/1/document.do[Copie archivée]
+* link:https://decisions.ipc.on.ca/ipc-cipvp/orders/en/144754/1/document.do[Ordonnance MO-3309-F], commissaire à l’information et à la protection de la vie privée de l’Ontario, 2016-04-29. link:https://web.archive.org/web/20261209210120/https://decisions.ipc.on.ca/ipc-cipvp/orders/en/144754/1/document.do[Copie archivée]
+* link:https://www.paris.fr/pages/dansmarue-pourquoi-la-connexion-a-monparis-est-devenue-obligatoire-24148[DansMaRue : pourquoi la connexion à MonParis est devenue obligatoire], Ville de Paris. link:https://web.archive.org/web/20260624003442/https://www.paris.fr/pages/dansmarue-pourquoi-la-connexion-a-monparis-est-devenue-obligatoire-24148[Copie archivée]
+* link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/FixMyStreet/ImageMagick.pm[FixMyStreet, ImageMagick.pm], mySociety, commit 51f43c2.
+* link:https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx[Recueil des règles de conservation des documents des organismes municipaux, règles 03-340 et 03-350], Bibliothèque et Archives nationales du Québec, version 2025. link:https://web.archive.org/web/20260123110205/https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |2026-12-10 |Première version.
+|===

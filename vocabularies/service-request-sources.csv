@@ -1,0 +1,5 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/service-request-sources/concepts/elected-official,elected-official,Elected official,Élu,An elected official or their office reported the condition for residents.,Un élu ou son bureau a signalé la situation pour des résidents.,,false,
+https://fpsot.org/vocabularies/service-request-sources/concepts/internal-patrol,internal-patrol,Internal patrol,Patrouille interne,Staff of the body found the condition during a patrol or an inspection.,Le personnel de l’organisme a constaté la situation pendant une patrouille ou une inspection.,,false,
+https://fpsot.org/vocabularies/service-request-sources/concepts/partner-body,partner-body,Partner body,Organisme partenaire,Another public body or a utility sent the request.,Un autre organisme public ou un service public a transmis la requête.,,false,
+https://fpsot.org/vocabularies/service-request-sources/concepts/public,public,Public,Public,"A member of the public reported the condition, through any channel.","Une personne du public a signalé la situation, par tout canal.",,false,

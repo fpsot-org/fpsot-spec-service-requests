@@ -1,8 +1,195 @@
 = FPSOT service requests specification
 include::_fpsot-terms.adoc[]
 
-Replace this page with the normative text of the specification.
-Start with the scope, then the conformance classes, then the requirements.
+This specification sets what software must record and prove while a public body handles its service requests.
+A service request reports a condition of public space, such as a pothole or a streetlight out.
+It may also ask for a routine public service, such as a missed collection.
+Many people may report the same condition, a report may be anonymous, and it leads to work.
+It never leads to a decision about the person who reports.
+
+Auditors in Toronto, Ottawa, New York, Chicago, San Diego, Dallas and Québec found the same failures.
+A "closed" status hides whether the work was done.
+A transfer closes a request and opens a new one, so its clock starts again.
+Duplicates close as "no cause", and nobody tells the person who reported them.
+Requests stay open for years with nobody accountable for them.
+
+The rules therefore rest on a few records that work under any law.
+
+* The category: a concept of the scheme of a body, whose settings a versioned declaration states.
+* The service request: one report of one person, with a private reference and a separate public id.
+* The issue: the condition in one place, with its states, its one owner, its clock and its closures.
+* The reporter record: identity and contact apart from the request, in a restricted store.
+* The Open311 facade: a JSON interface that maps the richer states down to `open` and `closed`.
+
+Intake of applications belongs to the applications specification, and case work to the case specification.
+Scheduling belongs to the appointments specification.
+The rules reuse the other specifications of the {abbr-fpsot-first} and redefine none of their parts.
+
+== Scope
+
+[[SRQ-001]]
+*SRQ-001.* These rules apply to software that takes in and handles service requests for a public body, in any channel.
+A system MUST apply them to each category, request and issue that it keeps.
+It MUST also apply them to the routing rules, the closures, the notices and the open data of each one.
+
+Information calls and complaints about the quality of a service are out of scope.
+Damage claims, work orders, crews and asset management are out of scope too.
+So are the telephony of a contact center and chatbots.
+Emergency dispatch and any vote or ranking of reports are out of scope too.
+
+The specification starts when a person or a patrol reports a condition.
+It stops when the issue closes, and keeps what the retention rules ask for after that.
+
+== Boundary with other specifications
+
+[[SRQ-002]]
+*SRQ-002.* A request that asks the body to decide about one party MUST go to the applications specification, under APP-001.
+Examples are a permit, a paid pickup with a fee order, or a damage claim.
+A matter that needs an investigation and a decision MUST go to a case, under CAS-030.
+Examples are a noise complaint that may lead to a fine and a breach of a by-law.
+The issue then records a handoff of the kind `case` under SRQ-038, and shows the progress of the case.
+
+Field work is a handoff of the kind `work-order` to an outside system, named by its identifier under DAT-066.
+A visit with the person present MAY be a booking under APT-035.
+
+== Roles and conformance classes
+
+[[SRQ-003]]
+*SRQ-003.* Each party that claims conformance MUST state which of these five {term-conformance-class} names it claims.
+A party can claim more than one.
+
+[cols="1,2,3",options="header"]
+|===
+|Class |Who claims it |Rules
+|`request-service` |A service that keeps categories, requests, issues, routing rules, closures and notices |The rules of every page, except those that bind only a front end, the facade, a profile or an operator
+|`front-end` |A web form, a mobile app, a staff screen or a kiosk |SRQ-024, SRQ-034, SRQ-036, SRQ-049, SRQ-072, SRQ-074 and SRQ-095
+|`open311-facade` |An interface that serves the Open311 GeoReport v2 form of the requests |SRQ-100 to SRQ-112
+|`profile` |The author of a jurisdiction profile or of a category declaration |SRQ-010 to SRQ-014 and SRQ-020 to SRQ-027
+|`operator` |A {term-deploying-body} that handles requests for its territory |SRQ-004, SRQ-050, SRQ-064 to SRQ-066, SRQ-084 and SRQ-125
+|===
+
+A rule listed for another class still binds the `request-service` class for its sentences on the service.
+
+A buyer can then ask each supplier for the class it delivers.
+A vendor of a mobile app can claim its class without the rest of the service.
+
+== Legal status
+
+[[SRQ-004]]
+*SRQ-004.* A conformance claim MUST NOT state or suggest that a request, a closure or a target meets a law.
+Conformance shows that the software keeps the records that several laws ask for.
+Only the body, with its counsel, can say what its law asks.
+
+This specification states the practice of {abbr-fpsot}, and it is not legal advice.
+Jurisdiction facts sit in the profile files and the comparison data, never in a rule.
+Legal questions sit on the page xref:questions-for-counsel.adoc[Questions for counsel].
+A legal text that the research did not read at its source carries the mark _to be verified_.
+The research read the French codes only in reproductions, so each French article is _to be verified_.
+
+== Owners of the parts
+
+[[SRQ-005]]
+*SRQ-005.* An implementation MUST take each part of this table from the specification that owns it.
+It MUST NOT define its own.
+
+[cols="2,3",options="header"]
+|===
+|Part |Owner and rules
+|Instants, dates, durations, identifiers, multilingual text and geometry |Data types: DAT-004, DAT-005, DAT-010, DAT-014, DAT-015, DAT-020 to DAT-024, DAT-060 to DAT-067, DAT-080 to DAT-082
+|Parties, codes, contact data and history |Data models: DMO-021 to DMO-023, DMO-030, DMO-031, DMO-034, DMO-040 to DMO-047, DMO-050 to DMO-056
+|Receipt records, reference numbers, clocks and calendars, attachments, status projection, notifications and channels |Applications: APP-040 to APP-046, APP-054 to APP-056, APP-060 to APP-065, APP-080 to APP-088, APP-090 to APP-096
+|Case types, owners, stalled flags, suspensions, links, events and statistics |Case: CAS-024, CAS-031 to CAS-041, CAS-062, CAS-064, CAS-100 to CAS-104, CAS-121 to CAS-123
+|Bookings |Appointments: APT-035
+|Concept schemes, mappings and their files |Vocabularies: VOC-001 to VOC-005, VOC-008, VOC-010, VOC-015, VOC-030 to VOC-037, VOC-040 to VOC-044, VOC-050 to VOC-054, VOC-060 to VOC-063
+|Interfaces, idempotency, errors, languages, security and events |RESTful API: API-008, API-009, API-020, API-021, API-049, API-060 to API-063, API-072 to API-074, API-083, API-085, API-095, API-100 to API-104
+|Assurance levels and authorization |Identity: IAM-001 to IAM-004, IAM-050, IAM-051, IAM-057
+|Access events, business events, privacy, retention and legal holds |Observability: OBS-042, OBS-070 to OBS-079, OBS-090 to OBS-096, OBS-100 to OBS-104
+|Seals |Signed records: LOG-010
+|Accessibility and languages |Accessibility: ACC-001, ACC-002, ACC-018. Internationalization: LOC-001, LOC-053 to LOC-055
+|Scenarios, conformance suites and synthetic data |Testing: TST-020 to TST-036, TST-043 to TST-045, TST-050
+|===
+
+The model in `model/service-requests.yaml` imports unchanged copies of four models.
+They are the models of the data types, the party, the applications and the case.
+It adds only what no other specification defines, such as the issue, the routing rule and the facade mapping.
+
+== Versions and conformance testing
+
+[[SRQ-006]]
+*SRQ-006.* An implementation MUST follow the versions of the other specifications and outside standards that this page lists.
+It MAY follow a later version of the same standard when the parts that it uses keep their meaning.
+
+[[SRQ-007]]
+*SRQ-007.* A conformance suite of this specification MUST check the output of an implementation, under TST-044.
+The output is the categories, the requests, the issues and the routing rules.
+It also holds the closures, the notices, the open data, the facade answers, the events and the profiles.
+The suite MUST NOT need the source code of the implementation.
+
+The folders `model/`, `profiles/`, `vocabularies/`, `registry/`, `openapi/` and `examples/` hold the first fixtures.
+The script `examples/check-examples.py` checks them.
+
+== Parts
+
+The rules come in twelve parts, and two informative pages follow them.
+The Open311 facade needs thirteen rules, so it runs from SRQ-100 to SRQ-112, and conformance starts at SRQ-120.
+
+* xref:profiles.adoc[Jurisdiction profiles] sets the profile files with their sources and the defaults of `core`.
+* xref:categories.adoc[Categories] sets the concept scheme of a body, the category declaration, emergencies and the seed scheme.
+* xref:requests-and-issues.adoc[Requests and issues] sets the request, its identifiers, its location, the issue, duplicates and handoffs.
+* xref:states-and-closures.adoc[States and closures] sets the states of an issue, its closures, their verification, reopening and contest.
+* xref:routing-and-ownership.adoc[Routing and ownership] sets routing, triage, the owner, transfers, referrals and the stale flag.
+* xref:service-levels.adoc[Service levels and statistics] sets the targets, the clock, the suspensions, the expected date and the figures.
+* xref:reporter-privacy.adoc[Reporter privacy] sets the reporter record, the confidential source, anonymity and retention.
+* xref:public-view.adoc[Public view and open data] sets the whitelist, generalization, moderation, media and the export.
+* xref:notifications-and-language.adoc[Notifications and language] sets the acknowledgment, the notices, the languages and accessibility.
+* xref:open311-facade.adoc[Open311 facade] sets the endpoints, the mappings, the status, the query limits and the exemptions.
+* xref:conformance.adoc[Interfaces, events and conformance] sets the interfaces, the events, the handoffs and the fixtures.
+* xref:alignment.adoc[Alignment with other standards] is informative, and maps the model to Open311 and to other systems.
+* xref:questions-for-counsel.adoc[Questions for counsel] is informative, and lists the legal points that a lawyer must settle.
+
+== Related specifications
+
+This specification builds on other {abbr-fpsot} specifications, and cites their rules by number.
+
+* The applications specification sets the receipt record under APP-040 to APP-042, and the reference number under APP-045 and APP-046.
+It sets the clocks and calendars under APP-054 and APP-055, and attachments under APP-060 to APP-065.
+It also sets the status projection and the notifications under APP-080 to APP-088.
+* The case specification sets the service standard under CAS-024, the owner under CAS-037 and the stalled flag under CAS-038.
+It sets the suspension under CAS-062 and CAS-064, and the links under CAS-100 to CAS-104.
+* The appointments specification sets the booking under APT-035.
+* The vocabularies specification sets the concept schemes under VOC-001 to VOC-005, and their mappings under VOC-041 to VOC-044.
+* The RESTful API specification sets idempotency under API-060 to API-063, and events under API-100 to API-104.
+* The observability specification sets the access event under OBS-042, and the business events under OBS-070 to OBS-079.
+It sets the legal hold under OBS-103.
+* The naming specification sets the names of fields, events and codes, under NAM-010, NAM-050 and NAM-060.
+
+This release cites these versions of the other specifications.
+
+* Applications v0.2.0, case v0.1.0, appointments v0.1.0, data types v0.1.2 and data models v0.1.1.
+The model imports the case model, which imports applications v0.1.1, so the model imports that copy too.
+* Vocabularies v0.1.0, RESTful API v0.2.0, identity v0.1.0, observability v0.1.1 and signed records v0.1.1.
+* Accessibility v0.1.1, internationalization v0.1.3 and testing v0.1.1.
+* Writing v0.2.14, naming v0.5.2 and documentation v0.3.1.
+It follows their rules.
+
+== Examples
+
+The folder `examples/` holds eight synthetic examples under the profiles `core`, `ca-federal` and `ca-qc`.
+Every person, number, body and address in it is fictional, except the texts of law that the profiles cite.
+
+* `pothole-merged/` holds a pothole that two people reported, merged into one issue, closed as `completed` after an inspection.
+* `streetlight-open311/` holds a streetlight out reported through the Open311 facade, with the answers of the facade.
+* `noise-confidential-source/` holds a noise complaint of a confidential source, handed off to a case without its reporter.
+It also holds the progress of the case and a refused disclosure.
+* `transfer-and-referral/` holds an internal transfer that keeps the clock, and a referral to another body.
+* `snowstorm-suspension/` holds a declared snow operation that suspends targets, with the notices, and a contest that reopens a closed issue.
+* `open-data-export/` holds an open-data export with generalized locations, its Données Québec mapping and its statistics.
+* `emergency-redirect/` holds a report of a gas smell that the emergency redirect stops.
+* `unable-to-locate/` holds a closure as `unable-to-locate` with its recorded attempts.
+The check refuses the same closure without its attempts.
+* `features/` holds the scenarios in English and in French.
+
+The script `examples/test-examples.sh` checks that `examples/check-examples.py` rejects broken copies of these files.
 
 == Conformance
 
@@ -11,35 +198,31 @@ ____
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (link:https://www.rfc-editor.org/info/rfc2119[RFC 2119], link:https://www.rfc-editor.org/info/rfc8174[RFC 8174]) when, and only when, they appear in all capitals, as shown here.
 ____
 
-The keywords follow requirement WRT-010 of the {abbr-fpsot-first} writing specification.
+The keywords follow requirement WRT-010 of the {abbr-fpsot} writing specification.
 The French version uses the French keywords of WRT-011.
 
-== Requirements
+== Standards
 
-Give each requirement an anchor line with its ID, directly above its paragraph.
-The anchor looks like `+[[XYZ-001]]+`.
-The example below shows the form. Replace it with the first requirement.
-
-[[TPL-001]]
-*TPL-001.* A normative statement MUST use one of the {abbr-bcp-first} 14 keywords in capitals.
-The keyword gives the rule its strength.
+The rules summarize outside standards in their own words and take no text from them.
+Open311 GeoReport v2 states no license.
+This specification therefore names its fields as facts and describes them in its own words.
+The model follows link:https://linkml.io/linkml/[LinkML], and the events follow the versions that the RESTful API specification pins.
 
 == References
-
-List here each outside source that this page cites, with the same address as its link in the text.
-Each entry gives the title, publisher, version, date and an archived copy.
 
 === Normative
 
 * link:https://www.rfc-editor.org/info/rfc2119[RFC 2119, Key words for use in RFCs to Indicate Requirement Levels], IETF, BCP 14, 1997-03. link:https://web.archive.org/web/20261103005705/https://www.rfc-editor.org/info/rfc2119/[Archived copy]
 * link:https://www.rfc-editor.org/info/rfc8174[RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words], IETF, BCP 14, 2017-05. link:https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/[Archived copy]
 
-== Document history
+=== Informative
 
-Add one row for each version that changes this page.
+* link:https://linkml.io/linkml/[LinkML documentation], Linked Data Modeling Language. link:https://web.archive.org/web/20261107221213/https://linkml.io/linkml/[Archived copy]
+
+== Document history
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |2026-11-03 |First version.
+|0.1.0 |2026-12-10 |First version.
 |===

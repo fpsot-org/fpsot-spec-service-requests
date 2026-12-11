@@ -1,0 +1,36 @@
+@startuml issue-lifecycle-en
+' SPDX-License-Identifier: Community-Spec-1.0
+' State diagram of an issue (spec/en/states-and-closures.adoc, SRQ-040 to SRQ-048).
+title State diagram of an issue
+hide empty description
+skinparam monochrome true
+state "in-progress" as in_progress
+state "on-hold" as on_hold
+[*] --> submitted : first request received
+submitted --> triaged : category and place confirmed
+submitted --> assigned : routing rule
+triaged --> assigned : unit owns the work
+triaged --> on_hold : reason on record
+assigned --> scheduled : planned date
+assigned --> in_progress : work starts
+scheduled --> in_progress : work starts
+in_progress --> scheduled : new planned date
+assigned --> on_hold : operation or other reason
+scheduled --> on_hold : operation or other reason
+in_progress --> on_hold : operation or other reason
+on_hold --> assigned : resume
+submitted --> closed : one coded reason
+triaged --> closed : one coded reason
+assigned --> closed : one coded reason
+scheduled --> closed : one coded reason
+in_progress --> closed : completed, with its verification
+on_hold --> closed : one coded reason
+closed --> triaged : reopening or contest, keeps the closure
+closed --> [*]
+note right of closed
+  completed needs a verification
+  unable-to-locate needs an attempt
+  duplicate needs a merge
+  referred-externally needs a referral
+end note
+@enduml

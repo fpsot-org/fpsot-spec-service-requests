@@ -1,0 +1,37 @@
+# FPSOT service requests specification
+
+> What software must record and prove while a public body takes in and handles service requests, from the report of a condition of public space to the closure of the issue: categories as concept schemes with versioned declarations; each report a request with a private reference and a separate public id, under one issue; seven issue states with one owner at all times and a stale flag; closures from a closed list of nine reasons, with the verification of completed work and the attempts behind unable-to-locate; merges of duplicates that delete nothing and tell every reporter; transfers that never restart the clock; referrals that close the issue here and name the competent body; targets with explicit start and stop events, suspensions for declared operations and figures that count every open issue; a restricted reporter record and confidential sources; a whitelist of public output with generalized locations; and an Open311 GeoReport v2 facade in JSON that maps the states to open and closed and always gives the closure reason.
+
+## Specification
+
+- [Overview](spec/en/index.adoc): scope, boundary, conformance classes, legal status, owners of the parts and conformance; SRQ-001 to SRQ-007.
+- [Jurisdiction profiles](spec/en/profiles.adoc): SRQ-010 to SRQ-014.
+- [Categories](spec/en/categories.adoc): SRQ-020 to SRQ-028.
+- [Requests and issues](spec/en/requests-and-issues.adoc): SRQ-030 to SRQ-039.
+- [States and closures](spec/en/states-and-closures.adoc): SRQ-040 to SRQ-049.
+- [Routing and ownership](spec/en/routing-and-ownership.adoc): SRQ-050 to SRQ-057.
+- [Service levels and statistics](spec/en/service-levels.adoc): SRQ-060 to SRQ-066.
+- [Reporter privacy](spec/en/reporter-privacy.adoc): SRQ-070 to SRQ-077.
+- [Public view and open data](spec/en/public-view.adoc): SRQ-080 to SRQ-084.
+- [Notifications and language](spec/en/notifications-and-language.adoc): SRQ-090 to SRQ-095.
+- [Open311 facade](spec/en/open311-facade.adoc): SRQ-100 to SRQ-112.
+- [Interfaces, events and conformance](spec/en/conformance.adoc): SRQ-120 to SRQ-126.
+- [Alignment with other standards](spec/en/alignment.adoc): informative.
+- [Questions for counsel](spec/en/questions-for-counsel.adoc): informative, not legal advice.
+
+## Model, profiles and examples
+
+- [LinkML model](model/service-requests.yaml)
+- [Concept schemes](vocabularies/)
+- [Profiles](profiles/)
+- [OpenAPI description of the Open311 facade](openapi/open311-facade.yaml)
+- [Event schemas](registry/events/)
+- Examples: [pothole merged](examples/pothole-merged/service-requests.json), [streetlight through Open311](examples/streetlight-open311/service-requests.json), [noise of a confidential source](examples/noise-confidential-source/service-requests.json), [transfer and referral](examples/transfer-and-referral/service-requests.json), [snowstorm suspension](examples/snowstorm-suspension/service-requests.json), [open-data export](examples/open-data-export/service-requests.json), [emergency redirect](examples/emergency-redirect/service-requests.json), [unable to locate](examples/unable-to-locate/service-requests.json)
+- [Scenario](examples/features/en/service-requests.feature)
+- [Issue lifecycle diagram](diagrams/issue-lifecycle-en.puml)
+- [How-to guide: handle service requests under the specification](docs/modules/en/pages/index.adoc)
+
+## Optional
+
+- [Agent skill](skill/SKILL.md)
+- [Français](spec/fr/index.adoc)

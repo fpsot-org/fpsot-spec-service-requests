@@ -1,0 +1,330 @@
+{
+  "exportedAt": "2026-11-25T12:00:00Z",
+  "categories": [
+    {
+      "code": "noise",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Noise",
+        "fr": "Bruit"
+      },
+      "definition": {
+        "en": "Noise that may break a by-law.",
+        "fr": "Bruit qui peut enfreindre un règlement."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "private",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": true,
+      "redirectOnly": false,
+      "publicationLevel": "none",
+      "tiedToDwelling": true,
+      "anonymity": "contact-required",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "anonymityReason": {
+        "en": "A by-law officer may need to reach you to confirm the facts.",
+        "fr": "Un inspecteur peut devoir vous joindre pour confirmer les faits."
+      },
+      "seedMatch": "noise",
+      "targets": [
+        {
+          "code": "first-contact",
+          "startEvent": "first-request-received",
+          "stopEvent": "first-inspection",
+          "target": "P5D",
+          "targetPercent": 90
+        }
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "code": "rr-noise",
+      "version": "1.0.0",
+      "categoryCode": "noise",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000014",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "nuisances"
+    }
+  ],
+  "requests": [
+    {
+      "id": "019e0301-0001-7000-8000-000000000001",
+      "publicId": "03000001-5a1e-4001-9003-000000000bb9",
+      "reference": "9W76-DRK2-*",
+      "categoryCode": "noise",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0302-0001-7000-8000-000000000001",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-18T03:40:00Z",
+      "receiptId": "019e0309-0001-7000-8000-000000000001",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-18T03:40:00Z",
+      "updatedAt": "2026-11-18T03:40:00Z",
+      "reporterId": "019e0303-0001-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Avenue du Moulin",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "45"
+        },
+        "precision": "geocoded-address"
+      }
+    }
+  ],
+  "issues": [
+    {
+      "id": "019e0302-0001-7000-8000-000000000001",
+      "publicId": "030001f5-5a1e-41f5-9003-000000000dad",
+      "categoryCode": "noise",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Avenue du Moulin",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "45"
+        },
+        "precision": "geocoded-address"
+      },
+      "firstReceivedAt": "2026-11-18T03:40:00Z",
+      "state": "in-progress",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-18T03:40:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "triaged",
+          "at": "2026-11-18T13:30:00Z",
+          "actor": {
+            "actorId": "agent-nuisances-0012",
+            "role": "staff"
+          },
+          "reason": "category-confirmed"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-11-18T13:35:00Z",
+          "actor": {
+            "actorId": "agent-nuisances-0012",
+            "role": "staff"
+          },
+          "reason": "inspector-assigned"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-11-19T02:10:00Z",
+          "actor": {
+            "actorId": "inspecteur-0055",
+            "role": "staff"
+          },
+          "reason": "inspection-done"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000014",
+            "queueCode": "nuisances"
+          },
+          "at": "2026-11-18T03:40:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-noise"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000014",
+            "assigneeActorId": "inspecteur-0055"
+          },
+          "at": "2026-11-18T13:35:00Z",
+          "actor": {
+            "actorId": "agent-nuisances-0012",
+            "role": "staff"
+          },
+          "reason": "assigned"
+        }
+      ],
+      "lastActAt": "2026-11-23T10:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-18T03:40:00Z",
+      "updatedAt": "2026-11-24T15:00:00Z",
+      "owner": {
+        "unitPartyId": "019e0000-0000-7000-8000-000000000014",
+        "assigneeActorId": "inspecteur-0055"
+      },
+      "firstActionAt": "2026-11-18T13:30:00Z",
+      "handoffs": [
+        {
+          "kind": "case",
+          "id": "019e0303-0c00-7000-8000-000000000001",
+          "at": "2026-11-19T15:00:00Z",
+          "actor": {
+            "actorId": "inspecteur-0055",
+            "role": "staff"
+          },
+          "progressLabel": "in-progress",
+          "reporterPassed": false,
+          "progressHistory": [
+            {
+              "label": "opened",
+              "at": "2026-11-19T15:05:00Z"
+            },
+            {
+              "label": "in-progress",
+              "at": "2026-11-23T10:00:00Z"
+            }
+          ]
+        }
+      ],
+      "clocks": [
+        {
+          "targetCode": "first-contact",
+          "startedAt": "2026-11-18T03:40:00Z",
+          "history": {
+            "code": "first-contact",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-18T03:40:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-19T02:10:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-23T03:40:00Z",
+          "metAt": "2026-11-19T02:10:00Z"
+        }
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "id": "019e0306-0001-7000-8000-000000000001",
+      "issueId": "019e0302-0001-7000-8000-000000000001",
+      "at": "2026-11-19T02:10:00Z",
+      "actor": {
+        "actorId": "inspecteur-0055",
+        "role": "staff"
+      },
+      "result": "found"
+    }
+  ],
+  "reporters": [
+    {
+      "id": "019e0303-0001-7000-8000-000000000001",
+      "language": "fr",
+      "confidentialSource": true,
+      "createdAt": "2026-11-18T03:40:00Z",
+      "updatedAt": "2026-11-18T03:40:00Z",
+      "email": "voisin.exemple@courriel.example.org"
+    }
+  ],
+  "disclosureDecisions": [
+    {
+      "id": "019e030a-0001-7000-8000-000000000001",
+      "reporterId": "019e0303-0001-7000-8000-000000000001",
+      "requestedAt": "2026-11-24T14:00:00Z",
+      "decidedAt": "2026-11-24T15:00:00Z",
+      "decidedBy": {
+        "actorId": "responsable-acces-0002",
+        "role": "staff"
+      },
+      "outcome": "refused",
+      "legalBasis": "access-act-art-28",
+      "reasons": "The person who complained gave information about a possible breach of a by-law, and naming them would reveal a confidential source."
+    }
+  ],
+  "notices": [
+    {
+      "id": "019e0304-0001-7000-8000-000000000001",
+      "kind": "acknowledgment",
+      "issueId": "019e0302-0001-7000-8000-000000000001",
+      "recipientId": "019e0303-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-11-18T03:40:04Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0301-0001-7000-8000-000000000001"
+    },
+    {
+      "id": "019e0304-0002-7000-8000-000000000002",
+      "kind": "state-change",
+      "issueId": "019e0302-0001-7000-8000-000000000001",
+      "recipientId": "019e0303-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-state-change",
+      "sentAt": "2026-11-18T13:36:00Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0301-0001-7000-8000-000000000001"
+    }
+  ],
+  "statusProjections": [
+    {
+      "requestId": "019e0301-0001-7000-8000-000000000001",
+      "label": "in-progress",
+      "since": "2026-11-18T13:35:00Z",
+      "handlingBodyPartyId": "019e0000-0000-7000-8000-000000000001"
+    }
+  ]
+}
