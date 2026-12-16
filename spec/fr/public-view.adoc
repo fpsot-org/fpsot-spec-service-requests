@@ -122,6 +122,6 @@ Cette page est informative ici et n’ajoute aucune obligation à cette règle.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |SRQ-084 déclare l’exportation dans `OpenDataExport`, accepte une fréquence sans période, et renvoie à la page sur les données ouvertes de la spécification sur les intégrations.
+|0.2.0 |2026-12-16 |SRQ-084 déclare l’exportation dans `OpenDataExport`, accepte une fréquence sans période, et renvoie à la page sur les données ouvertes de la spécification sur les intégrations.
 |0.1.0 |2026-12-10 |Première version.
 |===

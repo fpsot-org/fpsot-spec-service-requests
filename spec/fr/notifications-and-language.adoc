@@ -81,6 +81,6 @@ San Diego a recommandé une option téléphonique pour le 3-1-1, afin que les pe
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |SRQ-095 permet une voie numérique seulement là où le profil cite une loi, comme APP-093.
+|0.2.0 |2026-12-16 |SRQ-095 permet une voie numérique seulement là où le profil cite une loi, comme APP-093.
 |0.1.0 |2026-12-10 |Première version.
 |===

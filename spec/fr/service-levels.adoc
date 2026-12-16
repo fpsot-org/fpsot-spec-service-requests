@@ -123,6 +123,6 @@ L’inspecteur général de Chicago a averti qu’un service mené par les plain
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |SRQ-063 définit la cible principale, et retient l’échéance la plus proche quand plusieurs cibles prennent fin à la fermeture.
+|0.2.0 |2026-12-16 |SRQ-063 définit la cible principale, et retient l’échéance la plus proche quand plusieurs cibles prennent fin à la fermeture.
 |0.1.0 |2026-12-10 |Première version.
 |===

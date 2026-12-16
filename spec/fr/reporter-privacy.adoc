@@ -113,6 +113,6 @@ La page xref:questions-for-counsel.adoc[Questions pour les conseillers juridique
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |SRQ-076 marque une durée que la loi fixe seulement comme minimum.
+|0.2.0 |2026-12-16 |SRQ-076 marque une durée que la loi fixe seulement comme minimum.
 |0.1.0 |2026-12-10 |Première version.
 |===

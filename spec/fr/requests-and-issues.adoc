@@ -154,6 +154,6 @@ Un service conçu seulement pour les applications manquerait la plupart des pers
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Ajoute le genre de transmission `inspection` à SRQ-038.
+|0.2.0 |2026-12-16 |Ajoute le genre de transmission `inspection` à SRQ-038.
 |0.1.0 |2026-12-10 |Première version.
 |===

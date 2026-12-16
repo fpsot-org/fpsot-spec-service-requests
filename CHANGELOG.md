@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Changed (breaking)
 
 - SRQ-084: an open-data export declares its license, its refresh and the generalization method of its locations in the new class `OpenDataExport`, in the slot `openDataExport` of the container, and `examples/check-examples.py` refuses rows of open data with no declaration. A container with rows and no declaration, which the check accepted, is now refused. The example `open-data-export/` now declares its export.
@@ -64,5 +66,6 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The check computes no street segment, so it shows only that a generalized point keeps the least distance of its method from each point given, that the method is one of a profile, and that one issue has one location.
 - The `examples` job installs neither LinkML nor rdflib, so the continuous integration runs neither `linkml-validate` nor the checks of the concept schemes; `examples/test-examples.sh` runs both where they are installed.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-service-requests/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-service-requests/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-service-requests/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-service-requests/releases/tag/v0.1.0

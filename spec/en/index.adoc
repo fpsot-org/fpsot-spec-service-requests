@@ -229,6 +229,6 @@ The model follows link:https://linkml.io/linkml/[LinkML], and the events follow 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Adds the handoff kind `inspection` and the declaration of the open-data export, takes the shared definitions of the models from the data types specification, and cites the new versions of the imported models.
+|0.2.0 |2026-12-16 |Adds the handoff kind `inspection` and the declaration of the open-data export, takes the shared definitions of the models from the data types specification, and cites the new versions of the imported models.
 |0.1.0 |2026-12-10 |First version.
 |===

@@ -108,6 +108,6 @@ Un tel adaptateur DOIT relier chaque exigence qu’il revendique à une règle d
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |SRQ-122 envoie les travaux visés par un permis à une inspection.
+|0.2.0 |2026-12-16 |SRQ-122 envoie les travaux visés par un permis à une inspection.
 |0.1.0 |2026-12-10 |Première version.
 |===

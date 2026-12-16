@@ -282,6 +282,6 @@ A facade that disappears without notice breaks every app that relies on it.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |SRQ-102 lists API-073 among the exemptions, and SRQ-110 lets `locale` win over `Accept-Language`.
+|0.2.0 |2026-12-16 |SRQ-102 lists API-073 among the exemptions, and SRQ-110 lets `locale` win over `Accept-Language`.
 |0.1.0 |2026-12-10 |First version.
 |===

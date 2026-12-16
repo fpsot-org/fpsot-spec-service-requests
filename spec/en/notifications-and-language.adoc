@@ -78,6 +78,6 @@ San Diego recommended a phone option for 3-1-1, so that people without an app re
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |SRQ-095 allows a digital route only where the profile cites a law, as APP-093 does.
+|0.2.0 |2026-12-16 |SRQ-095 allows a digital route only where the profile cites a law, as APP-093 does.
 |0.1.0 |2026-12-10 |First version.
 |===

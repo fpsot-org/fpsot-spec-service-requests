@@ -136,6 +136,6 @@ A body would then close it with a reason that does not fit.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |SRQ-052 follows CAS-037, and SRQ-057 covers a handoff to an inspection.
+|0.2.0 |2026-12-16 |SRQ-052 follows CAS-037, and SRQ-057 covers a handoff to an inspection.
 |0.1.0 |2026-12-10 |First version.
 |===

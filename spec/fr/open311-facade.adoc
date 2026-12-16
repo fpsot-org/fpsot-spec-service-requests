@@ -287,6 +287,6 @@ Une façade qui disparaît sans préavis brise chaque application qui en dépend
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |SRQ-102 compte API-073 parmi les exemptions, et SRQ-110 fait passer `locale` avant `Accept-Language`.
+|0.2.0 |2026-12-16 |SRQ-102 compte API-073 parmi les exemptions, et SRQ-110 fait passer `locale` avant `Accept-Language`.
 |0.1.0 |2026-12-10 |Première version.
 |===

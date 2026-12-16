@@ -139,6 +139,6 @@ Un organisme le fermerait alors pour un motif qui ne convient pas.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |SRQ-052 s’inspire de CAS-037, et SRQ-057 couvre une transmission à une inspection.
+|0.2.0 |2026-12-16 |SRQ-052 s’inspire de CAS-037, et SRQ-057 couvre une transmission à une inspection.
 |0.1.0 |2026-12-10 |Première version.
 |===

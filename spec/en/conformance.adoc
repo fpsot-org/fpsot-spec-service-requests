@@ -104,6 +104,6 @@ Such an adapter MUST map each requirement that it claims to a rule of this speci
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |SRQ-122 sends works under a permit to an inspection.
+|0.2.0 |2026-12-16 |SRQ-122 sends works under a permit to an inspection.
 |0.1.0 |2026-12-10 |First version.
 |===

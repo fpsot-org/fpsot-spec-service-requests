@@ -238,6 +238,6 @@ Le modèle suit link:https://linkml.io/linkml/[LinkML], et les événements suiv
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Ajoute le genre de transmission `inspection` et la déclaration de l’exportation en données ouvertes, tire les définitions communes des modèles de la spécification sur les types de données, et cite les nouvelles versions des modèles importés.
+|0.2.0 |2026-12-16 |Ajoute le genre de transmission `inspection` et la déclaration de l’exportation en données ouvertes, tire les définitions communes des modèles de la spécification sur les types de données, et cite les nouvelles versions des modèles importés.
 |0.1.0 |2026-12-10 |Première version.
 |===

@@ -122,6 +122,6 @@ That page is informative here, and adds no duty to this rule.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |SRQ-084 declares the export in `OpenDataExport`, accepts a refresh with no period, and points at the open data page of the integrations specification.
+|0.2.0 |2026-12-16 |SRQ-084 declares the export in `OpenDataExport`, accepts a refresh with no period, and points at the open data page of the integrations specification.
 |0.1.0 |2026-12-10 |First version.
 |===

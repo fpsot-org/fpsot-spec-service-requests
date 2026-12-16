@@ -79,6 +79,6 @@ Un fournisseur qui en remplace un autre réussit la même suite, selon SRQ-125.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Transmet des travaux visés par un permis à une inspection, et déclare l’exportation en données ouvertes.
+|0.2.0 |2026-12-16 |Transmet des travaux visés par un permis à une inspection, et déclare l’exportation en données ouvertes.
 |0.1.0 |2026-12-10 |Première version.
 |===

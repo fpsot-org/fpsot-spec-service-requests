@@ -113,6 +113,6 @@ The page xref:questions-for-counsel.adoc[Questions for counsel] asks what happen
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |SRQ-076 marks a period that a law sets only as a minimum.
+|0.2.0 |2026-12-16 |SRQ-076 marks a period that a law sets only as a minimum.
 |0.1.0 |2026-12-10 |First version.
 |===

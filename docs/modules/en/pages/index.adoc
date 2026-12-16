@@ -78,6 +78,6 @@ A supplier that replaces another passes the same suite, under SRQ-125.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Hands works under a permit to an inspection, and declares the open-data export.
+|0.2.0 |2026-12-16 |Hands works under a permit to an inspection, and declares the open-data export.
 |0.1.0 |2026-12-10 |First version.
 |===
