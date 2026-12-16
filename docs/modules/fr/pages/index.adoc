@@ -59,7 +59,7 @@ Gardez l’identité et les coordonnées de chaque auteur à part de la requête
 Traitez l’auteur dans une catégorie qui peut mener à une amende comme une source confidentielle, selon SRQ-073.
 Transmettez une telle plainte à une affaire sans son auteur, selon SRQ-077.
 Ne publiez que la liste d’autorisation de SRQ-080, avec des lieux généralisés selon SRQ-081.
-Pour l’exportation en données ouvertes, déclarez la licence, la fréquence et la méthode de généralisation, selon SRQ-084.
+Pour l’exportation en données ouvertes, déclarez la licence, la fréquence de rafraîchissement et la méthode de généralisation, selon SRQ-084.
 
 == Servir Open311
 

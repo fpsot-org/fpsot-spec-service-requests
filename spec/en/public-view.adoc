@@ -90,7 +90,7 @@ A public rendition carries no trace of the device or of the place of the reporte
 *SRQ-084.* A body that publishes its requests as open data MUST use the fields of `OpenDataRecord` of `model/service-requests.yaml`.
 These hold for its export.
 
-* It MUST declare its license, its refresh and the generalization method of its locations, in an `OpenDataExport`.
+* It MUST declare its license, its refresh frequency and the generalization method of its locations, in an `OpenDataExport`.
 * Its refresh MUST be a duration under DAT-020, or `as-needed`, `irregular` or `not-planned` when it has no period.
 * It MUST state how it shows a duplicate: one row per request, with the public id of its issue.
 * It MUST hold every request of a public category of the period, open ones included.

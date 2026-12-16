@@ -90,7 +90,7 @@ Une version dérivée publique ne porte aucune trace de l’appareil ni du lieu 
 *SRQ-084.* Un organisme qui publie ses requêtes en données ouvertes DOIT employer les champs de `OpenDataRecord` de `model/service-requests.yaml`.
 Ces règles s’appliquent à son exportation.
 
-* Elle DOIT déclarer dans un `OpenDataExport` sa licence, sa fréquence et la méthode de généralisation de ses lieux.
+* Elle DOIT déclarer dans un `OpenDataExport` sa licence, sa fréquence de rafraîchissement et la méthode de généralisation de ses lieux.
 * Sa fréquence DOIT être une durée selon DAT-020, ou `as-needed`, `irregular` ou `not-planned` quand elle n’a pas de période.
 * Elle DOIT indiquer comment elle montre un doublon : une ligne par requête, avec l’identifiant public de son problème signalé.
 * Elle DOIT contenir chaque requête d’une catégorie publique de la période, y compris les requêtes ouvertes.
