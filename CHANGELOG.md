@@ -36,6 +36,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 ### Fixed
 
 - The archived copy of the Act respecting access to documents held by public bodies (A-2.1) is the capture of 2026-09-18: the later capture replays as a refused page.
+- The two orders of the Information and Privacy Commissioner of Ontario link to their archived copies, since the decisions site now refuses automated readers.
+- The archived copy of the Municipal Powers Act (C-47.1) is the capture of 2026-02-27: the later capture replays as a refused page.
 
 ## [0.1.0] - 2026-12-10
 

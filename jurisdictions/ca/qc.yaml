@@ -1,7 +1,7 @@
 # Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
 # The research read the French text of each act at LégisQuébec, current to 2026-10-15, and the
 # municipal retention schedule of BAnQ in its version of 2025. The archived copies of A-2.1
-# (2026-09-18), C-27.1 (2026-03-14) and C-47.1 (2026-04-21) are older than the text read, and no
+# (2026-09-18), C-27.1 (2026-03-14) and C-47.1 (2026-02-27) are older than the text read, and no
 # later copy exists, so they are not a proof of that text. This file is informational and not legal advice.
 code: CA-QC
 name: {en: Québec, fr: Québec}
@@ -19,7 +19,7 @@ rows:
   - id: SRQ-054
     text: {en: "No general rule obliges a municipality to refer a misdirected request.", fr: "Aucune règle générale n’oblige une municipalité à renvoyer une requête mal adressée."}
     status: same
-    source: {title: "Loi sur les compétences municipales, RLRQ, c. C-47.1, article 66, which splits roads by owner", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-47.1", archive: "https://web.archive.org/web/20260421044554/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-47.1"}
+    source: {title: "Loi sur les compétences municipales, RLRQ, c. C-47.1, article 66, which splits roads by owner", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-47.1", archive: "https://web.archive.org/web/20260227070257/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-47.1"}
     last_checked: "2026-12-08"
   - id: SRQ-076
     text: {en: "A municipality keeps requests and complaints until closure, then three years, then destroys them; call recordings three months.", fr: "Une municipalité garde les requêtes et les plaintes jusqu’à leur fermeture, puis trois ans, puis les détruit; les enregistrements d’appel trois mois."}
