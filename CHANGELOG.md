@@ -31,6 +31,10 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - The example `site-inspection-handoff/`: mud from a work site, handed off to an inspection of its permit while the issue stays in progress, with its event.
 - Checks of the inspection handoff, the export declaration and its refresh, the language basis and the main target, with 9 broken copies and 2 accepted copies in `examples/test-examples.sh`; one of them gives the later of two targets that stop at `closed-completed`.
 
+### Fixed
+
+- The archived copy of the Act respecting access to documents held by public bodies (A-2.1) is the capture of 2026-09-18: the later capture replays as a refused page.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
