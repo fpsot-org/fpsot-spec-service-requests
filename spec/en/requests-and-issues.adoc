@@ -111,7 +111,7 @@ The counts of requests and issues stay separate, under SRQ-064.
 *SRQ-038.* An issue MUST record in `handoffs` each record that it starts elsewhere, by kind and id.
 The kinds are `case`, `application`, `booking`, `inspection` and `work-order`.
 A `work-order` MUST name the record of the outside system by its identifier and scheme, under DAT-066.
-An `inspection` MUST name, by its id, an inspection record of a permit that exists, under PRM-060.
+An `inspection` MUST name, by its id, an inspection record of a permit that exists, under PRM-060 and PRM-063.
 The issue MUST show the progress of a handoff as its owner gives it, and MUST NOT set it.
 Each handoff MUST record whether it passed the reporter record, under SRQ-077.
 

@@ -66,7 +66,9 @@ The issue MUST record in `expectedKind` whether it is a `planned` date or a `tar
 The expected date MUST cover the whole issue, never the share of one unit.
 The facade MUST serve it as `expected_datetime`, under SRQ-106.
 
-The main target is the one whose stop event is `closed-completed`, or the only target of its category.
+The main target MUST be the target whose stop event is `closed-completed`, or the only target of its category.
+Where several targets stop at `closed-completed`, the main target MUST be the one whose due date comes first.
+
 San Diego did not tell reporters any target or estimated date.
 Chicago mixed goals and past medians under one label.
 
@@ -119,6 +121,6 @@ The Inspector General of Chicago warned that a service led by complaints can dee
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |SRQ-063 defines the main target.
+|0.2.0 |Unreleased |SRQ-063 defines the main target, and picks the earliest due date when several targets end at closure.
 |0.1.0 |2026-12-10 |First version.
 |===

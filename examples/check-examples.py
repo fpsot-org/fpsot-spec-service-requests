@@ -674,12 +674,14 @@ def check_issue(c, i):
         if kind == "planned" and i.get("plannedAt") != i["expectedAt"]:
             fail(w, "says that its expected date is planned, and it is not the planned date", "SRQ-063")
         if kind == "target":
-            # The main target stops at closed-completed, or is the only target of its category (SRQ-063).
+            # The main target stops at closed-completed, or is the only target of its category; of several
+            # that stop at closed-completed, the one whose due date comes first (SRQ-063).
             targets = cat.get("targets") or []
             main = [t.get("code") for t in targets if t.get("stopEvent") == "closed-completed"]
             if not main and len(targets) == 1:
                 main = [targets[0].get("code")]
-            if i["expectedAt"] not in [k.get("dueAt") for k in i.get("clocks") or [] if k.get("targetCode") in main]:
+            due = sorted(k.get("dueAt") for k in i.get("clocks") or [] if k.get("targetCode") in main and k.get("dueAt"))
+            if not due or i["expectedAt"] != due[0]:
                 fail(w, "says that its expected date is a target, and it is not the due date of its main target", "SRQ-063")
         if not kind:
             fail(w, "gives an expected date and does not say whether it is a target or a planned date", "SRQ-063")

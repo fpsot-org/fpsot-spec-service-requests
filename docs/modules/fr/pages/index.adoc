@@ -41,7 +41,9 @@ Donnez à chaque problème signalé ouvert un seul titulaire, selon SRQ-052.
 Transférez un problème signalé au sein de l’organisme sans nouveau problème ni nouveau décompte, selon SRQ-053.
 Renvoyez un problème signalé à un autre organisme, fermez-le comme `referred-externally` et avisez l’auteur, selon SRQ-054.
 Signalez un problème que rien ne fait avancer, selon SRQ-055.
-Transmettez un signalement sur des travaux visés par un permis à une inspection de ce permis, et gardez le problème signalé en cours jusqu’à la fin de l’inspection, selon SRQ-038 et SRQ-057.
+
+Transmettez un signalement sur des travaux visés par un permis à une inspection, selon SRQ-038.
+Gardez le problème signalé en cours jusqu’à la fin de l’inspection, selon SRQ-057.
 
 == Fermer avec une preuve
 
@@ -57,7 +59,7 @@ Gardez l’identité et les coordonnées de chaque auteur à part de la requête
 Traitez l’auteur dans une catégorie qui peut mener à une amende comme une source confidentielle, selon SRQ-073.
 Transmettez une telle plainte à une affaire sans son auteur, selon SRQ-077.
 Ne publiez que la liste d’autorisation de SRQ-080, avec des lieux généralisés selon SRQ-081.
-Déclarez la licence, la fréquence de mise à jour et la méthode de généralisation de l’exportation en données ouvertes, selon SRQ-084.
+Pour l’exportation en données ouvertes, déclarez la licence, la fréquence et la méthode de généralisation, selon SRQ-084.
 
 == Servir Open311
 

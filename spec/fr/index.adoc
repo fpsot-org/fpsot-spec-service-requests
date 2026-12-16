@@ -178,7 +178,7 @@ Cette version cite ces versions des autres spécifications.
 * Demandes v0.3.0, traitement des affaires v0.2.0 et rendez-vous v0.2.0.
 Types de données v0.2.0 et modèles de données v0.1.2.
 Le modèle en importe les modèles des types de données, de la partie, des demandes et du traitement des affaires.
-* Permis v0.1.0 et intégrations v0.1.0.
+* Permis v0.2.0 et intégrations v0.2.0.
 * Vocabulaires v0.1.0, API REST v0.2.0, identité v0.1.0, observabilité v0.1.1 et enregistrements scellés v0.1.1.
 * Accessibilité v0.1.1, internationalisation v0.1.3 et essais v0.1.1.
 * Rédaction v0.2.14, nommage v0.5.2 et documentation v0.3.1.

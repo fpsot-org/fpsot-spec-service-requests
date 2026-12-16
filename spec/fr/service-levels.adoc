@@ -68,7 +68,9 @@ Le problème signalé DOIT consigner dans `expectedKind` s’il s’agit d’une
 La date prévue DOIT couvrir tout le problème signalé, jamais la part d’une seule unité.
 La façade DOIT la servir comme `expected_datetime`, selon SRQ-106.
 
-La cible principale est celle dont l’événement d’arrêt est `closed-completed`, ou la seule cible de sa catégorie.
+La cible principale DOIT être celle dont l’événement d’arrêt est `closed-completed`, ou la seule cible de sa catégorie.
+Si plusieurs cibles s’arrêtent à `closed-completed`, la cible principale DOIT être celle dont l’échéance arrive la première.
+
 San Diego ne communiquait aux auteurs aucune cible ni date estimée.
 Chicago mêlait les objectifs et les médianes passées sous une seule étiquette.
 
@@ -121,6 +123,6 @@ L’inspecteur général de Chicago a averti qu’un service mené par les plain
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |SRQ-063 définit la cible principale.
+|0.2.0 |Non publiée |SRQ-063 définit la cible principale, et retient l’échéance la plus proche quand plusieurs cibles prennent fin à la fermeture.
 |0.1.0 |2026-12-10 |Première version.
 |===

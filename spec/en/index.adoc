@@ -170,7 +170,7 @@ This release cites these versions of the other specifications.
 
 * Applications v0.3.0, case v0.2.0, appointments v0.2.0, data types v0.2.0 and data models v0.1.2.
 The model imports the models of the data types, the party, the applications and the case at these versions.
-* Permits v0.1.0 and integrations v0.1.0.
+* Permits v0.2.0 and integrations v0.2.0.
 * Vocabularies v0.1.0, RESTful API v0.2.0, identity v0.1.0, observability v0.1.1 and signed records v0.1.1.
 * Accessibility v0.1.1, internationalization v0.1.3 and testing v0.1.1.
 * Writing v0.2.14, naming v0.5.2 and documentation v0.3.1.

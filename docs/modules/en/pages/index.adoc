@@ -40,7 +40,9 @@ Give each open issue one owner, under SRQ-052.
 Transfer an issue inside the body without a new issue and without a new clock, under SRQ-053.
 Refer an issue to another body, close it as `referred-externally` and tell the reporter, under SRQ-054.
 Flag an issue that nothing moves, under SRQ-055.
-Hand a report on works under a permit to an inspection of that permit, and keep the issue in progress until the inspection ends, under SRQ-038 and SRQ-057.
+
+Hand a report on works under a permit to an inspection, under SRQ-038.
+Keep the issue in progress until the inspection ends, under SRQ-057.
 
 == Close with proof
 

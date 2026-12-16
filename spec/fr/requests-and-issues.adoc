@@ -113,7 +113,7 @@ Les comptes de requêtes et de problèmes signalés restent distincts, selon SRQ
 *SRQ-038.* Un problème signalé DOIT consigner dans `handoffs` chaque donnée qu’il lance ailleurs, par genre et par identifiant.
 Les genres sont `case`, `application`, `booking`, `inspection` et `work-order`.
 Un `work-order` DOIT nommer la donnée du système externe par son identifiant et son schéma, selon DAT-066.
-Une `inspection` DOIT nommer, par son identifiant, une donnée d’inspection d’un permis qui existe, selon PRM-060.
+Une `inspection` DOIT nommer, par son identifiant, une donnée d’inspection d’un permis qui existe, selon PRM-060 et PRM-063.
 Le problème signalé DOIT afficher l’avancement d’une transmission tel que son responsable le donne, et NE DOIT PAS le fixer.
 Chaque transmission DOIT consigner si elle a transmis la fiche de l’auteur, selon SRQ-077.
 

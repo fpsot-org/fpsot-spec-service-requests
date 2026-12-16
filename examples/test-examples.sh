@@ -447,6 +447,10 @@ case_fails language-basis-unknown 'its reporter is served in en, not the first l
 case_fails expected-date-not-main-target 'says that its expected date is a target, and it is not the due date of its main target \(SRQ-063\)' \
   'd = rj(PM + D); i = next(x for x in d["issues"] if x.get("expectedAt")); i["expectedKind"] = "target"; i["expectedAt"] = next(k["dueAt"] for k in i["clocks"] if k["targetCode"] == "first-inspection"); wj(PM + D, d)'
 
+case_fails expected-date-later-of-two-main-targets 'says that its expected date is a target, and it is not the due date of its main target \(SRQ-063\)' \
+  'd = rj(PM + D); next(t for t in d["categories"][0]["targets"] if t["code"] == "first-inspection")["stopEvent"] = "closed-completed"
+i = next(x for x in d["issues"] if x.get("expectedAt")); i["expectedKind"] = "target"; i["expectedAt"] = next(k["dueAt"] for k in i["clocks"] if k["targetCode"] == "repair"); wj(PM + D, d)'
+
 # Changes that the rules allow.
 case_passes open-data-refresh-irregular \
   'd = rj(OD + D); d["openDataExport"]["refresh"] = "irregular"; wj(OD + D, d)'
