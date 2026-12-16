@@ -75,6 +75,7 @@ Toute autre règle de cette spécification DOIT encore s’y appliquer, dont API
 |API-041, API-044 |Une liste se pagine par une fenêtre de dates et un numéro de page facultatif, selon SRQ-109.
 |API-070 |Un `POST` reçoit un corps dans l’encodage de formulaire HTML, `application/x-www-form-urlencoded`.
 |API-072 |Une réponse ne contient qu’une langue, selon SRQ-110.
+|API-073 |Le paramètre `locale` d’une consultation passe avant `Accept-Language`, selon SRQ-110.
 |API-090 |Une application cliente se nomme par l’`api_key` d’Open311, dans le corps d’un `POST`.
 |===
 
@@ -241,6 +242,7 @@ Une limite plus basse d’un profil s’écarte d’Open311, comme l’indique l
 [[SRQ-110]]
 *SRQ-110.* La façade DOIT accepter un paramètre `locale` avec une étiquette de langue selon LOC-001.
 Elle DOIT aussi lire `Accept-Language`.
+Quand une consultation porte les deux, la façade DOIT répondre dans la langue de `locale`.
 Sans l’un ni l’autre, elle DOIT répondre dans la première langue du profil de l’organisme.
 Chaque réponse DOIT porter `Content-Language`, selon API-074.
 
@@ -285,5 +287,6 @@ Une façade qui disparaît sans préavis brise chaque application qui en dépend
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |SRQ-102 compte API-073 parmi les exemptions, et SRQ-110 fait passer `locale` avant `Accept-Language`.
 |0.1.0 |2026-12-10 |Première version.
 |===

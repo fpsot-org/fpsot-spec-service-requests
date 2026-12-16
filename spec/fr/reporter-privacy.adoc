@@ -75,6 +75,8 @@ Il a recommandé des garde-fous contre les plaintes ciblées.
 Les parties sont les faits de la requête, les données de l’auteur, les médias et l’enregistrement des appels.
 Un service DOIT pouvoir détruire les données de l’auteur d’une requête et en garder les faits.
 Une réclamation ou une poursuite DOIT placer une préservation de la preuve, qui DOIT bloquer l’élimination, selon OBS-103.
+Une règle dont la loi ne fixe que la durée minimale de conservation d’une partie DOIT porter `periodKind: minimum`.
+Son sort final suit alors quand le calendrier de l’organisme le dit, jamais à la fin de cette durée minimale.
 
 Le Québec garde les requêtes trois ans après leur fermeture, et les enregistrements d’appels trois mois.
 Les faits d’une requête sans son auteur peuvent alors servir plus longtemps aux statistiques, quand la loi le permet.
@@ -111,5 +113,6 @@ La page xref:questions-for-counsel.adoc[Questions pour les conseillers juridique
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |SRQ-076 marque une durée que la loi fixe seulement comme minimum.
 |0.1.0 |2026-12-10 |Première version.
 |===

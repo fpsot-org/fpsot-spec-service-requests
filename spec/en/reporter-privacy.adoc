@@ -75,6 +75,8 @@ It recommended safeguards against targeted complaints.
 The parts are the request facts, the reporter data, the media and the call audio.
 A service MUST be able to destroy the reporter data of a request and keep its facts.
 A claim or a lawsuit MUST place a legal hold, and a hold MUST block disposal, under OBS-103.
+A rule whose law sets only the least time a part stays MUST carry `periodKind: minimum`.
+Its disposition then follows when the schedule of the body says, never at the end of that least time.
 
 Québec keeps requests for three years after they close, and call recordings for three months.
 The facts of a request without its reporter can then serve statistics for longer, when the law allows it.
@@ -111,5 +113,6 @@ The page xref:questions-for-counsel.adoc[Questions for counsel] asks what happen
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |SRQ-076 marks a period that a law sets only as a minimum.
 |0.1.0 |2026-12-10 |First version.
 |===

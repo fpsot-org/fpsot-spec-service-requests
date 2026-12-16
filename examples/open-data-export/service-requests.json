@@ -876,6 +876,11 @@
       "generalizationMethod": "segment-midpoint-45m"
     }
   ],
+  "openDataExport": {
+    "licenseUri": "https://services.saint-exemple.example.org/open-data/license",
+    "refresh": "P1D",
+    "generalizationMethod": "segment-midpoint-45m"
+  },
   "statistics": [
     {
       "categoryCode": "missed-collection",

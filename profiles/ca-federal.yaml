@@ -58,7 +58,7 @@ confidentialSourceBases:
   - {code: atia-16-1-c, sourceId: access-to-information-act}
   - {code: privacy-act-22-1-b, sourceId: privacy-act}
 retentionRules:
-  - {code: privacy-floor-reporter, part: reporter-data, period: P2Y, trigger: last-use, disposition: destroy, scheduleRef: "Disposition authority of the institution, with the floor of SOR/83-508 s. 4", sourceIds: [privacy-regulations]}
+  - {code: privacy-floor-reporter, part: reporter-data, period: P2Y, periodKind: minimum, trigger: last-use, disposition: destroy, scheduleRef: "Disposition authority of the institution, with the floor of SOR/83-508 s. 4", sourceIds: [privacy-regulations]}
 rules:
   - code: no-311
     summary: {en: "311 is assigned to municipal services, so a federal body publishes its own channels.", fr: "Le 311 est attribué aux services municipaux, de sorte qu’un organisme fédéral publie ses propres canaux."}

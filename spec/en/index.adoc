@@ -95,11 +95,12 @@ It MUST NOT define its own.
 [cols="2,3",options="header"]
 |===
 |Part |Owner and rules
-|Instants, dates, durations, identifiers, multilingual text and geometry |Data types: DAT-004, DAT-005, DAT-010, DAT-014, DAT-015, DAT-020 to DAT-024, DAT-060 to DAT-067, DAT-080 to DAT-082
+|Instants, dates, durations, identifiers, multilingual text, geometry and the shared definitions of the models |Data types: DAT-004, DAT-005, DAT-010, DAT-014, DAT-015, DAT-020 to DAT-024, DAT-060 to DAT-067, DAT-080 to DAT-082, DAT-090 to DAT-098
 |Parties, codes, contact data and history |Data models: DMO-021 to DMO-023, DMO-030, DMO-031, DMO-034, DMO-040 to DMO-047, DMO-050 to DMO-056
 |Receipt records, reference numbers, clocks and calendars, attachments, status projection, notifications and channels |Applications: APP-040 to APP-046, APP-054 to APP-056, APP-060 to APP-065, APP-080 to APP-088, APP-090 to APP-096
 |Case types, owners, stalled flags, suspensions, links, events and statistics |Case: CAS-024, CAS-031 to CAS-041, CAS-062, CAS-064, CAS-100 to CAS-104, CAS-121 to CAS-123
 |Bookings |Appointments: APT-035
+|Inspection records |Permits: PRM-060
 |Concept schemes, mappings and their files |Vocabularies: VOC-001 to VOC-005, VOC-008, VOC-010, VOC-015, VOC-030 to VOC-037, VOC-040 to VOC-044, VOC-050 to VOC-054, VOC-060 to VOC-063
 |Interfaces, idempotency, errors, languages, security and events |RESTful API: API-008, API-009, API-020, API-021, API-049, API-060 to API-063, API-072 to API-074, API-083, API-085, API-095, API-100 to API-104
 |Assurance levels and authorization |Identity: IAM-001 to IAM-004, IAM-050, IAM-051, IAM-057
@@ -157,6 +158,8 @@ It also sets the status projection and the notifications under APP-080 to APP-08
 * The case specification sets the service standard under CAS-024, the owner under CAS-037 and the stalled flag under CAS-038.
 It sets the suspension under CAS-062 and CAS-064, and the links under CAS-100 to CAS-104.
 * The appointments specification sets the booking under APT-035.
+* The permits specification sets the inspection record under PRM-060, which a handoff of the kind `inspection` names.
+* The integrations specification shows how to publish the open-data export, under INT-092.
 * The vocabularies specification sets the concept schemes under VOC-001 to VOC-005, and their mappings under VOC-041 to VOC-044.
 * The RESTful API specification sets idempotency under API-060 to API-063, and events under API-100 to API-104.
 * The observability specification sets the access event under OBS-042, and the business events under OBS-070 to OBS-079.
@@ -165,8 +168,9 @@ It sets the legal hold under OBS-103.
 
 This release cites these versions of the other specifications.
 
-* Applications v0.2.0, case v0.1.0, appointments v0.1.0, data types v0.1.2 and data models v0.1.1.
-The model imports the case model, which imports applications v0.1.1, so the model imports that copy too.
+* Applications v0.3.0, case v0.2.0, appointments v0.2.0, data types v0.2.0 and data models v0.1.2.
+The model imports the models of the data types, the party, the applications and the case at these versions.
+* Permits v0.1.0 and integrations v0.1.0.
 * Vocabularies v0.1.0, RESTful API v0.2.0, identity v0.1.0, observability v0.1.1 and signed records v0.1.1.
 * Accessibility v0.1.1, internationalization v0.1.3 and testing v0.1.1.
 * Writing v0.2.14, naming v0.5.2 and documentation v0.3.1.
@@ -174,7 +178,7 @@ It follows their rules.
 
 == Examples
 
-The folder `examples/` holds eight synthetic examples under the profiles `core`, `ca-federal` and `ca-qc`.
+The folder `examples/` holds nine synthetic examples under the profiles `core`, `ca-federal` and `ca-qc`.
 Every person, number, body and address in it is fictional, except the texts of law that the profiles cite.
 
 * `pothole-merged/` holds a pothole that two people reported, merged into one issue, closed as `completed` after an inspection.
@@ -187,6 +191,7 @@ It also holds the progress of the case and a refused disclosure.
 * `emergency-redirect/` holds a report of a gas smell that the emergency redirect stops.
 * `unable-to-locate/` holds a closure as `unable-to-locate` with its recorded attempts.
 The check refuses the same closure without its attempts.
+* `site-inspection-handoff/` holds mud left by a permitted work site, which the issue hands off as an inspection.
 * `features/` holds the scenarios in English and in French.
 
 The script `examples/test-examples.sh` checks that `examples/check-examples.py` rejects broken copies of these files.
@@ -224,5 +229,6 @@ The model follows link:https://linkml.io/linkml/[LinkML], and the events follow 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Adds the handoff kind `inspection` and the declaration of the open-data export, takes the shared definitions of the models from the data types specification, and cites the new versions of the imported models.
 |0.1.0 |2026-12-10 |First version.
 |===

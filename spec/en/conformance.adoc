@@ -58,8 +58,8 @@ A consumer reads the issue by its id, with its own authority.
 [[SRQ-122]]
 *SRQ-122.* A request service MUST hand each record to the specification or system that owns it, under SRQ-002 and SRQ-038.
 A decision on a party goes to an application, and an investigation to a case.
-A visit goes to a booking, and field work to a work order.
-The request service MUST NOT set the state of a case, an application, a booking or a work order.
+A visit goes to a booking, field work to a work order, and works under a permit to an inspection.
+The request service MUST NOT set the state of a record that it hands off.
 It reads each one from its owner.
 
 == Fixtures
@@ -104,5 +104,6 @@ Such an adapter MUST map each requirement that it claims to a rule of this speci
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |SRQ-122 sends works under a permit to an inspection.
 |0.1.0 |2026-12-10 |First version.
 |===

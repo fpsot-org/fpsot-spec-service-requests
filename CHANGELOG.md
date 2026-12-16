@@ -6,6 +6,31 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- SRQ-084: an open-data export declares its license, its refresh and the generalization method of its locations in the new class `OpenDataExport`, in the slot `openDataExport` of the container, and `examples/check-examples.py` refuses rows of open data with no declaration. A container with rows and no declaration, which the check accepted, is now refused. The example `open-data-export/` now declares its export.
+- SRQ-063: the main target is the target of the category whose stop event is `closed-completed`, or the only target of a category that has one, and a category with neither gives no target as the expected date. The check refuses an expected date of the kind `target` that is not the due date of the main target, where it accepted the due date of any target.
+- SRQ-093: the check refuses a reporter served in a language other than the first language of the profiles of its category when its `languageBasis` names no language rule of those profiles. The rule is unchanged; a record that broke it and that the check accepted is now refused.
+
+### Changed
+
+- SRQ-038 and SRQ-057: the new handoff kind `inspection` names an inspection record of the permits specification on a permit that exists, under PRM-060, and the issue stays `in-progress` while the inspection runs, as it does for a case, an application or a booking. The enumeration `RequestHandoffKind` and the event `org.fpsot.service-requests.handoff.created` carry the new value. A report of works with no permit still hands off as a `case`, under PRM-094. SRQ-122 sends works under a permit to an inspection, and the request service sets the state of no record that it hands off.
+- SRQ-084: the refresh of the export is a duration under DAT-020, or `as-needed`, `irregular` or `not-planned` when the export has no period, the codes of the scheme `refresh-frequencies` of the integrations specification that carry no duration. An informative paragraph points at the open data page of the integrations specification, where INT-092 maps the export onto DCAT.
+- SRQ-052: the owner of an issue follows CAS-037, which names a person or a queue of a unit for a case, instead of being set by it.
+- SRQ-076: a retention rule whose law sets only the least time that a part stays carries `periodKind: minimum`, in the new optional slot of `PartRetentionRule`, and its disposition follows the schedule of the body, never the end of that least time. The rule `privacy-floor-reporter` of `profiles/ca-federal.yaml`, the floor of two years of SOR/83-508 s. 4, is now a minimum, so it no longer reads as destroy at two years.
+- SRQ-095: a body that runs a digital intake keeps a channel that is not digital, unless its profile cites a law that allows a digital route only, as APP-093 allows.
+- SRQ-102 and SRQ-110: the facade lists API-073 among its exemptions, since the `locale` parameter of a request comes before `Accept-Language`, and SRQ-110 says that `locale` wins when a request carries both.
+- Row SRQ-025 of `jurisdictions/ca/qc.yaml` cites articles 585 and 586 of the Cities and Towns Act for the suit within six months, as the research read them.
+- The model imports release v0.2.0 of the data types model, release v0.1.2 of the party model, release v0.3.0 of the applications model and release v0.2.0 of the case model; their copies replace the files in `model/imports/` unchanged. The opaque id, the semantic version, the language tag, the jurisdiction code, the profile source and `Any` now come from the shared definitions of the data types model (DAT-090 to DAT-098), with the same codes and patterns or wider ones, so every record that was valid stays valid. A notice may now record the delivery status `sent` of applications v0.3.0. No fixture needed a change for the new rules of the imported models: none holds a closed application file, a contact attempt, a letter by post, an acting party with an authority check or a deemed decision link.
+- The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the examples and the profiles against the LinkML model and checks the concept schemes with rdflib. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step. This closes the known gap of release 0.1.0 on the continuous integration, and the gap on the copy of applications v0.1.1.
+- The pages cite applications v0.3.0, case v0.2.0, appointments v0.2.0, data types v0.2.0, data models v0.1.2, permits v0.1.0 and integrations v0.1.0.
+- The model is version 0.2.0.
+
+### Added
+
+- The example `site-inspection-handoff/`: mud from a work site, handed off to an inspection of its permit while the issue stays in progress, with its event.
+- Checks of the inspection handoff, the export declaration and its refresh, the language basis and the main target, with 8 broken copies and 2 accepted copies in `examples/test-examples.sh`.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

@@ -88,15 +88,22 @@ Une version dérivée publique ne porte aucune trace de l’appareil ni du lieu 
 
 [[SRQ-084]]
 *SRQ-084.* Un organisme qui publie ses requêtes en données ouvertes DOIT employer les champs de `OpenDataRecord` de `model/service-requests.yaml`.
-L’exportation DOIT déclarer sa licence, sa fréquence de mise à jour et la méthode de généralisation de ses lieux.
-Elle DOIT indiquer comment elle montre un doublon : une ligne par requête, avec l’identifiant public de son problème signalé.
-Elle DOIT contenir chaque requête d’une catégorie publique de la période, y compris les requêtes ouvertes.
-Pour chaque catégorie qui n’est pas publique, elle DOIT publier seulement le nombre des requêtes qu’elle retient.
-Un profil PEUT faire correspondre l’exportation à une norme externe, champ par champ.
+Ces règles s’appliquent à son exportation.
+
+* Elle DOIT déclarer dans un `OpenDataExport` sa licence, sa fréquence et la méthode de généralisation de ses lieux.
+* Sa fréquence DOIT être une durée selon DAT-020, ou `as-needed`, `irregular` ou `not-planned` quand elle n’a pas de période.
+* Elle DOIT indiquer comment elle montre un doublon : une ligne par requête, avec l’identifiant public de son problème signalé.
+* Elle DOIT contenir chaque requête d’une catégorie publique de la période, y compris les requêtes ouvertes.
+* Pour chaque catégorie qui n’est pas publique, elle DOIT publier seulement le nombre des requêtes qu’elle retient.
+* Un profil PEUT la faire correspondre à une norme externe, champ par champ.
 
 Le profil `ca-qc` fait correspondre l’exportation au standard « Requêtes citoyennes 311 » de Données Québec.
 Ce standard demande un identifiant, la municipalité, la nature, le sujet, la date et un point.
 L’exemple `examples/open-data-export/` contient une telle correspondance.
+
+La spécification de {abbr-fpsot-first} sur les intégrations montre comment publier cette exportation comme jeu de données ouvertes.
+INT-092 fixe cette correspondance sur sa link:https://fpsot.org/fr/integrations/open-data/[page sur les données ouvertes], avec les valeurs de fréquence de son schéma `refresh-frequencies`.
+Cette page est informative ici et n’ajoute aucune obligation à cette règle.
 
 == Références
 
@@ -115,5 +122,6 @@ L’exemple `examples/open-data-export/` contient une telle correspondance.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |SRQ-084 déclare l’exportation dans `OpenDataExport`, accepte une fréquence sans période, et renvoie à la page sur les données ouvertes de la spécification sur les intégrations.
 |0.1.0 |2026-12-10 |Première version.
 |===

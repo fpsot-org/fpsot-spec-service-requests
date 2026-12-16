@@ -84,7 +84,12 @@ NOTE_FREE = {"completed"}
 # Channels where an agent keys in the request for a caller (SRQ-039).
 ASSISTED = {"assisted-digital", "counter", "telephone", "paper"}
 # Handoffs whose record continues the work of the issue (SRQ-057).
-CONTINUING = {"case", "application", "booking"}
+CONTINUING = {"case", "application", "booking", "inspection"}
+# The refresh values of an open-data export that has no period (SRQ-084, INT-092).
+APERIODIC_REFRESH = {"as-needed", "irregular", "not-planned"}
+# An ISO 8601 duration under DAT-020, as the data types model writes it.
+ISO_DURATION = re.compile(r"P(?:[0-9]+W|(?=[0-9]|T[0-9])(?:[0-9]+Y)?(?:[0-9]+M)?(?:[0-9]+D)?"
+                          r"(?:T(?=[0-9])(?:[0-9]+H)?(?:[0-9]+M)?(?:[0-9]+S)?)?)")
 # The fields that never appear in a public output (SRQ-080, SRQ-105, SRQ-106).
 FORBIDDEN_OPEN311 = {"email", "phone", "first_name", "last_name", "device_id", "account_id", "address_id", "zipcode",
                      "token"}
@@ -506,6 +511,13 @@ def check_requests(c):
         langs = {x.get("language") for x in c.items(cat, "languages")}
         if langs and r.get("language") not in langs:
             fail(w, f"its language {r.get('language')} is not a language of its profiles", "SRQ-093")
+        # A reporter served in a language other than the first rests on a language rule (SRQ-093).
+        rep = c.reporters.get(r.get("reporterId")) or {}
+        if langs and rep and rep.get("language") != c.language(cat):
+            rules = {x.get("code") for x in c.items(cat, "languageRules")}
+            if rep.get("languageBasis") not in rules:
+                fail(w, f"its reporter is served in {rep.get('language')}, not the first language {c.language(cat)} of its profiles, "
+                        "and names no language rule of those profiles as its basis", "SRQ-093")
         for m in r.get("issueHistory") or []:
             if (m.get("actor") or {}).get("role") != "staff":
                 fail(w, "moved to another issue by an actor who is not a person of the staff", "SRQ-037")
@@ -661,8 +673,14 @@ def check_issue(c, i):
         kind = i.get("expectedKind")
         if kind == "planned" and i.get("plannedAt") != i["expectedAt"]:
             fail(w, "says that its expected date is planned, and it is not the planned date", "SRQ-063")
-        if kind == "target" and i["expectedAt"] not in [k.get("dueAt") for k in i.get("clocks") or []]:
-            fail(w, "says that its expected date is a target, and it is not the due date of a target", "SRQ-063")
+        if kind == "target":
+            # The main target stops at closed-completed, or is the only target of its category (SRQ-063).
+            targets = cat.get("targets") or []
+            main = [t.get("code") for t in targets if t.get("stopEvent") == "closed-completed"]
+            if not main and len(targets) == 1:
+                main = [targets[0].get("code")]
+            if i["expectedAt"] not in [k.get("dueAt") for k in i.get("clocks") or [] if k.get("targetCode") in main]:
+                fail(w, "says that its expected date is a target, and it is not the due date of its main target", "SRQ-063")
         if not kind:
             fail(w, "gives an expected date and does not say whether it is a target or a planned date", "SRQ-063")
     decisions = {d["id"]: d for d in c.doc.get("disclosureDecisions") or []}
@@ -966,6 +984,14 @@ def check_open_data(c, root):
     rows = c.doc.get("openData") or []
     if not rows:
         return
+    # The export declares its license, its refresh and its generalization method (SRQ-084).
+    decl = c.doc.get("openDataExport")
+    if not decl:
+        fail(f"{c.where}: open data", "publishes rows with no declaration of its license, its refresh and its generalization method", "SRQ-084")
+    else:
+        refresh = decl.get("refresh") or ""
+        if refresh not in APERIODIC_REFRESH and not ISO_DURATION.fullmatch(refresh):
+            fail(f"{c.where}: open data", f"declares the refresh {refresh!r}, neither a duration nor as-needed, irregular or not-planned", "SRQ-084")
     by_public = {r.get("publicId"): r for r in c.reqs.values()}
     points = {}
     for o in rows:

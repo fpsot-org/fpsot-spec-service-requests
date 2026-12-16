@@ -7,9 +7,9 @@ code: CA-QC
 name: {en: Québec, fr: Québec}
 rows:
   - id: SRQ-025
-    text: {en: "A claim for damages against a city needs a written notice to the clerk within 15 days, and a suit within six months; bodily injury keeps three years.", fr: "Une réclamation contre une ville exige un avis écrit au greffier dans les 15 jours, et une poursuite dans les six mois; le préjudice corporel garde trois ans."}
+    text: {en: "A claim for damages against a city needs a written notice to the clerk within 15 days, and a suit within six months of the accident (art. 585); damage from faults or illegalities has a six-month prescription (art. 586); bodily injury keeps three years.", fr: "Une réclamation contre une ville exige un avis écrit au greffier dans les 15 jours, et une poursuite dans les six mois de l’accident (art. 585); le dommage causé par une faute ou une illégalité se prescrit par six mois (art. 586); le préjudice corporel garde trois ans."}
     status: stricter
-    source: {title: "Loi sur les cités et villes, RLRQ, c. C-19, article 585", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19", archive: "https://web.archive.org/web/20261204124842/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19"}
+    source: {title: "Loi sur les cités et villes, RLRQ, c. C-19, articles 585 et 586", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19", archive: "https://web.archive.org/web/20261204124842/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-19"}
     last_checked: "2026-12-08"
   - id: SRQ-073
     text: {en: "A body must refuse to reveal a confidential source of information on an offense, and to give a person information that would seriously harm another.", fr: "Un organisme doit refuser de révéler une source confidentielle d’information sur une infraction, et de communiquer ce qui nuirait sérieusement à une autre personne."}

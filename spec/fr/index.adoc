@@ -98,11 +98,12 @@ Elle NE DOIT PAS définir le sien.
 [cols="2,3",options="header"]
 |===
 |Élément |Responsable et règles
-|Instants, dates, durées, identifiants, texte multilingue et géométrie |Types de données : DAT-004, DAT-005, DAT-010, DAT-014, DAT-015, DAT-020 à DAT-024, DAT-060 à DAT-067, DAT-080 à DAT-082
+|Instants, dates, durées, identifiants, texte multilingue, géométrie et définitions communes des modèles |Types de données : DAT-004, DAT-005, DAT-010, DAT-014, DAT-015, DAT-020 à DAT-024, DAT-060 à DAT-067, DAT-080 à DAT-082, DAT-090 à DAT-098
 |Parties, codes, coordonnées et historique |Modèles de données : DMO-021 à DMO-023, DMO-030, DMO-031, DMO-034, DMO-040 à DMO-047, DMO-050 à DMO-056
 |Enregistrements de réception, numéros de référence, décomptes et calendriers, pièces jointes, projection d’état, notifications et canaux |Demandes : APP-040 à APP-046, APP-054 à APP-056, APP-060 à APP-065, APP-080 à APP-088, APP-090 à APP-096
 |Types d’affaires, titulaires, signalements d’affaires en souffrance, suspensions, liens, événements et statistiques |Traitement des affaires : CAS-024, CAS-031 à CAS-041, CAS-062, CAS-064, CAS-100 à CAS-104, CAS-121 à CAS-123
 |Rendez-vous |Rendez-vous : APT-035
+|Données d’inspection |Permis : PRM-060
 |Schémas de concepts, correspondances et leurs fichiers |Vocabulaires : VOC-001 à VOC-005, VOC-008, VOC-010, VOC-015, VOC-030 à VOC-037, VOC-040 à VOC-044, VOC-050 à VOC-054, VOC-060 à VOC-063
 |Interfaces, idempotence, erreurs, langues, sécurité et événements |API REST : API-008, API-009, API-020, API-021, API-049, API-060 à API-063, API-072 à API-074, API-083, API-085, API-095, API-100 à API-104
 |Niveaux d’assurance et autorisation |Identité : IAM-001 à IAM-004, IAM-050, IAM-051, IAM-057
@@ -163,6 +164,8 @@ Elle fixe aussi la projection d’état et les notifications selon APP-080 à AP
 Elle fixe l’état en souffrance selon CAS-038.
 Elle fixe la suspension selon CAS-062 et CAS-064, et les liens selon CAS-100 à CAS-104.
 * La spécification sur les rendez-vous fixe le rendez-vous selon APT-035.
+* La spécification sur les permis fixe la donnée d’inspection selon PRM-060, que nomme une transmission du genre `inspection`.
+* La spécification sur les intégrations montre comment publier l’exportation en données ouvertes, selon INT-092.
 * La spécification sur les vocabulaires fixe les schémas de concepts selon VOC-001 à VOC-005.
 Elle fixe leurs correspondances selon VOC-041 à VOC-044.
 * La spécification sur les API REST fixe l’idempotence selon API-060 à API-063, et les événements selon API-100 à API-104.
@@ -172,10 +175,10 @@ Elle fixe la préservation de la preuve selon OBS-103.
 
 Cette version cite ces versions des autres spécifications.
 
-* Demandes v0.2.0, traitement des affaires v0.1.0 et rendez-vous v0.1.0.
-Types de données v0.1.2 et modèles de données v0.1.1.
-Le modèle importe celui du traitement des affaires, qui importe les demandes v0.1.1.
-Le modèle importe donc aussi cette copie.
+* Demandes v0.3.0, traitement des affaires v0.2.0 et rendez-vous v0.2.0.
+Types de données v0.2.0 et modèles de données v0.1.2.
+Le modèle en importe les modèles des types de données, de la partie, des demandes et du traitement des affaires.
+* Permis v0.1.0 et intégrations v0.1.0.
 * Vocabulaires v0.1.0, API REST v0.2.0, identité v0.1.0, observabilité v0.1.1 et enregistrements scellés v0.1.1.
 * Accessibilité v0.1.1, internationalisation v0.1.3 et essais v0.1.1.
 * Rédaction v0.2.14, nommage v0.5.2 et documentation v0.3.1.
@@ -183,7 +186,7 @@ Elle suit leurs règles.
 
 == Exemples
 
-Le dossier `examples/` contient huit exemples synthétiques sous les profils `core`, `ca-federal` et `ca-qc`.
+Le dossier `examples/` contient neuf exemples synthétiques sous les profils `core`, `ca-federal` et `ca-qc`.
 Chaque personne, numéro, organisme et adresse qu’il contient est fictif, sauf les textes de loi que les profils citent.
 
 * `pothole-merged/` contient un nid-de-poule signalé par deux personnes, fusionné en un seul problème signalé, fermé comme `completed` après une inspection.
@@ -197,6 +200,7 @@ Il contient aussi une contestation qui rouvre un problème signalé fermé.
 * `emergency-redirect/` contient un signalement d’odeur de gaz que la redirection d’urgence arrête.
 * `unable-to-locate/` contient une fermeture comme `unable-to-locate` avec ses tentatives consignées.
 La vérification refuse la même fermeture sans ses tentatives.
+* `site-inspection-handoff/` contient de la boue laissée par un chantier autorisé, que le problème signalé transmet comme inspection.
 * `features/` contient les scénarios en anglais et en français.
 
 Le script `examples/test-examples.sh` vérifie que `examples/check-examples.py` rejette des copies altérées de ces fichiers.
@@ -234,5 +238,6 @@ Le modèle suit link:https://linkml.io/linkml/[LinkML], et les événements suiv
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Ajoute le genre de transmission `inspection` et la déclaration de l’exportation en données ouvertes, tire les définitions communes des modèles de la spécification sur les types de données, et cite les nouvelles versions des modèles importés.
 |0.1.0 |2026-12-10 |Première version.
 |===

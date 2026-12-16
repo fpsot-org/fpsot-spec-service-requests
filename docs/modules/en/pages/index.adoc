@@ -5,7 +5,7 @@ include::_fpsot-terms.adoc[]
 This guide takes a public body from a list of categories to conforming service requests.
 Each step cites the rule that it meets.
 It is not legal advice, and the page of questions for counsel lists the points that a lawyer must settle.
-The files in `examples/` follow eight synthetic requests through every step.
+The files in `examples/` follow nine synthetic examples through every step.
 
 == Name the law
 
@@ -40,6 +40,7 @@ Give each open issue one owner, under SRQ-052.
 Transfer an issue inside the body without a new issue and without a new clock, under SRQ-053.
 Refer an issue to another body, close it as `referred-externally` and tell the reporter, under SRQ-054.
 Flag an issue that nothing moves, under SRQ-055.
+Hand a report on works under a permit to an inspection of that permit, and keep the issue in progress until the inspection ends, under SRQ-038 and SRQ-057.
 
 == Close with proof
 
@@ -55,6 +56,7 @@ Keep the identity and contact of each reporter apart from the request, under SRQ
 Treat the reporter in a category that can lead to a fine as a confidential source, under SRQ-073.
 Hand such a complaint to a case without its reporter, under SRQ-077.
 Publish only the whitelist of SRQ-080, with locations generalized under SRQ-081.
+Declare the license, the refresh and the generalization method of the open-data export, under SRQ-084.
 
 == Serve Open311
 
@@ -74,5 +76,6 @@ A supplier that replaces another passes the same suite, under SRQ-125.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Hands works under a permit to an inspection, and declares the open-data export.
 |0.1.0 |2026-12-10 |First version.
 |===

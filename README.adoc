@@ -31,7 +31,7 @@ Each requirement has an ID from `SRQ-001` to `SRQ-126`.
 == Adopt this spec
 
 Read the guide in `docs/modules/en/pages/index.adoc` or `docs/modules/fr/pages/index.adoc`.
-It takes a body through every step, with eight synthetic examples.
+It takes a body through every step, with nine synthetic examples.
 A request for proposals can require a request service, a front end, an Open311 facade, a profile or an operator to meet the conformance classes of SRQ-003.
 The comparison data in `jurisdictions/` shows how Canada, Québec, Ontario and France handle the same topics.
 The pages `alignment.adoc` and `questions-for-counsel.adoc` are informative, and the latter lists the legal questions that a lawyer must settle.

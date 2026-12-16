@@ -35,7 +35,7 @@ A service MUST NOT drop, refuse or close a request because no rule matches it.
 
 [[SRQ-052]]
 *SRQ-052.* Every issue that is not closed MUST have, at all times, one owner.
-The owner is a named unit, or a named queue of a named unit, as CAS-037 sets for a case.
+The owner is a named unit, or a named queue of a named unit, following CAS-037.
 Each change of owner MUST be an entry of `ownerHistory`, with the instant, the actor and a reason code.
 The first entry MUST date from the opening of the issue, so that no time passes without an owner.
 
@@ -102,7 +102,8 @@ A late update makes a done job look open, and an open job look done.
 == Handed-off issues
 
 [[SRQ-057]]
-*SRQ-057.* An issue handed off to a case, an application or a booking MUST stay open while the record runs.
+*SRQ-057.* An issue handed off to a record MUST stay open while that record runs.
+The record is a case, an application, a booking or an inspection.
 These hold for such an issue.
 
 * It MUST stay `in-progress`, or in a sub-state under it, and its owner MUST stay its owner.
@@ -135,5 +136,6 @@ A body would then close it with a reason that does not fit.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |SRQ-052 follows CAS-037, and SRQ-057 covers a handoff to an inspection.
 |0.1.0 |2026-12-10 |First version.
 |===

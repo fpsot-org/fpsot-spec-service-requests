@@ -61,10 +61,12 @@ A suspension on record shows who stopped the clock, for which operation, and whe
 [[SRQ-063]]
 *SRQ-063.* An issue with a target SHOULD carry an `expectedAt`, the instant by which the body expects to meet it.
 It MUST be the planned date that staff set, or else the due date of the main target.
+An issue whose category has no main target MUST NOT give a target as its expected date.
 The issue MUST record in `expectedKind` whether it is a `planned` date or a `target`.
 The expected date MUST cover the whole issue, never the share of one unit.
 The facade MUST serve it as `expected_datetime`, under SRQ-106.
 
+The main target is the one whose stop event is `closed-completed`, or the only target of its category.
 San Diego did not tell reporters any target or estimated date.
 Chicago mixed goals and past medians under one label.
 
@@ -117,5 +119,6 @@ The Inspector General of Chicago warned that a service led by complaints can dee
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |SRQ-063 defines the main target.
 |0.1.0 |2026-12-10 |First version.
 |===

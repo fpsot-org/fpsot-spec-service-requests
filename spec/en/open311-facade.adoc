@@ -73,6 +73,7 @@ Every other rule of that specification MUST still apply to it, among them API-00
 |API-041, API-044 |A list pages by a window of dates and an optional page number, under SRQ-109.
 |API-070 |A `POST` takes a body in the form encoding of HTML, `application/x-www-form-urlencoded`.
 |API-072 |A response holds one language, under SRQ-110.
+|API-073 |The `locale` parameter of a request comes before `Accept-Language`, under SRQ-110.
 |API-090 |A client application names itself by the `api_key` of Open311, in the body of a `POST`.
 |===
 
@@ -236,6 +237,7 @@ A lower limit of a profile departs from Open311, as the page on alignment says.
 
 [[SRQ-110]]
 *SRQ-110.* The facade MUST accept a `locale` parameter with a language tag under LOC-001, and MUST also read `Accept-Language`.
+When a request carries both, the facade MUST answer in the language of `locale`.
 Without either, it MUST answer in the first language of the profile of the body.
 Each response MUST carry `Content-Language`, under API-074.
 
@@ -280,5 +282,6 @@ A facade that disappears without notice breaks every app that relies on it.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |SRQ-102 lists API-073 among the exemptions, and SRQ-110 lets `locale` win over `Accept-Language`.
 |0.1.0 |2026-12-10 |First version.
 |===

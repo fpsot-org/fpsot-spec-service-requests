@@ -12,13 +12,15 @@ description: >-
   verification, its clock and its handoffs; the merge, the transfer, the referral, the visit
   attempt and the contest of a closure; the follower; the restricted reporter record and the
   decision on a disclosure of a confidential source; the media item with its renditions and its
-  moderation; the notice; the intake redirect of an emergency category; the open-data record and
-  the published statistics; and the jurisdiction profile of service requests. Instants, dates,
+  moderation; the notice; the intake redirect of an emergency category; the open-data record, the
+  declaration of the open-data export and the published statistics; and the jurisdiction profile of service requests. Instants, dates,
   durations, intervals, points and multilingual text come from the data types specification
-  (DAT-004 to DAT-006, DAT-010, DAT-014, DAT-020 to DAT-024, DAT-080 to DAT-082); parties from the
-  Party model of the data models specification (DMO-040); the profile source, the profile rule,
-  the channel, the digest, the media type and the clock state from the applications specification
-  (APP-010, APP-011, APP-054, APP-062, APP-091); and the service standard, the calendar reference
+  (DAT-004 to DAT-006, DAT-010, DAT-014, DAT-020 to DAT-024, DAT-080 to DAT-082), as do the
+  opaque id, the semantic version, the language tag, the jurisdiction code, the profile source and
+  Any among the shared definitions (DAT-090 to DAT-098); parties from the Party model of the data
+  models specification (DMO-040); the profile rule, the channel, the digest, the media type, the
+  delivery status and the clock state from the applications specification (APP-010, APP-011,
+  APP-054, APP-062, APP-087, APP-091); and the service standard, the calendar reference
   and the external identifier from the case specification (CAS-012, CAS-024, CAS-102). This model
   redefines none of them. Each element cites its requirement IDs. The model says nothing about
   storage (DMO-003). The request, the issue, the merge, the transfer, the referral, the attempt,
@@ -26,7 +28,7 @@ description: >-
   media item, the notice and the intake redirect are entities under DMO-021, each with its id. A
   category declaration, a routing rule and a profile are published versioned artifacts,
   identified by code and version, so they have no id.
-version: 0.1.0
+version: 0.2.0
 license: Community-Spec-1.0
 prefixes:
   linkml: https://w3id.org/linkml/
@@ -43,19 +45,20 @@ default_prefix: srq
 default_range: string
 imports:
   - linkml:types
-  # A copy of model/data-types.yaml, release v0.1.2 of the FPSOT data types specification, with no
-  # change (DMO-012).
+  # A copy of model/data-types.yaml, release v0.2.0 of the FPSOT data types specification, with no
+  # change (DMO-012). It holds OpaqueId, SemanticVersion, LanguageTag, JurisdictionCode,
+  # ProfileSource, Any and the other shared definitions (DAT-090).
   - imports/data-types
-  # A copy of model/party.yaml, release v0.1.1 of the FPSOT data models specification, with no
+  # A copy of model/party.yaml, release v0.1.2 of the FPSOT data models specification, with no
   # change (DMO-012).
   - imports/party
-  # A copy of model/applications.yaml, release v0.1.1 of the FPSOT applications specification,
+  # A copy of model/applications.yaml, release v0.3.0 of the FPSOT applications specification,
   # with no change. It is the copy that the case model imports, so both resolve to the same file
   # content. Its own imports resolve from model/imports/imports/.
   - imports/applications
-  # A copy of model/case.yaml, release v0.1.0 of the FPSOT case specification, with no change. Its
+  # A copy of model/case.yaml, release v0.2.0 of the FPSOT case specification, with no change. Its
   # imports resolve from model/imports/imports/, which holds unchanged copies of the files that
-  # model/imports/ of the case specification holds at that release.
+  # model/imports/ of the case specification holds at that release, and so on down the tree.
   - imports/case
 
 classes:
@@ -85,6 +88,7 @@ classes:
       withheldCounts: {range: WithheldCount, multivalued: true, inlined_as_list: true, description: "The count of requests that the open-data export withholds, per category that is not public. SRQ-084."}
       statusProjections: {range: RequestStatusProjection, multivalued: true, inlined_as_list: true, description: "What a reporter or a follower sees. SRQ-049."}
       openData: {range: OpenDataRecord, multivalued: true, inlined_as_list: true, description: "Rows of the open-data export. SRQ-084."}
+      openDataExport: {range: OpenDataExport, inlined: true, description: "The declaration of the open-data export, required with rows. SRQ-084."}
       statistics: {range: StatisticsRecord, multivalued: true, inlined_as_list: true, description: "Published statistics. SRQ-065."}
 
   SrqActor:
@@ -410,8 +414,8 @@ classes:
   RequestHandoff:
     description: "A record that an issue started in another specification or system, by kind and id. SRQ-038."
     attributes:
-      kind: {range: RequestHandoffKind, required: true, description: "case, application, booking or work-order. SRQ-038."}
-      id: {range: Uuid, description: "The id of that record, for the FPSOT kinds. DAT-066."}
+      kind: {range: RequestHandoffKind, required: true, description: "case, application, booking, inspection or work-order. SRQ-038."}
+      id: {range: Uuid, description: "The id of that record, for the FPSOT kinds, such as the Inspection of the permits specification for an inspection. DAT-066, SRQ-038."}
       externalId: {range: ExternalIdentifier, inlined: true, description: "Required for work-order. SRQ-038, DAT-066."}
       at: {range: Instant, required: true, description: "SRQ-038."}
       actor: {range: SrqActor, inlined: true, required: true, description: "SRQ-038."}
@@ -605,6 +609,18 @@ classes:
       closureReason: {range: RequestClosureReason, description: "SRQ-080."}
       channel: {range: Channel, required: true, description: "SRQ-080."}
 
+  OpenDataExport:
+    description: "The declaration of the open-data export: its license, how often it refreshes and the generalization method of its locations. SRQ-084."
+    attributes:
+      licenseUri: {range: uri, required: true, description: "SRQ-084."}
+      refresh:
+        required: true
+        description: "A duration of ISO 8601, such as P1D, or as-needed, irregular or not-planned when the export has no period. SRQ-084."
+        any_of:
+          - range: Duration
+          - range: RequestExportRefresh
+      generalizationMethod: {range: CodeValue, required: true, description: "The method of a profile or of core, or none when every row is exact or has no point. SRQ-081, SRQ-084."}
+
   WithheldCount:
     description: "How many requests of a category that is not public the open-data export withholds. SRQ-084."
     attributes:
@@ -763,7 +779,8 @@ classes:
       part: {range: RecordPart, required: true, description: "SRQ-076."}
       period: {range: Duration, required: true, description: "SRQ-076."}
       trigger: {range: CodeValue, required: true, description: "Such as closure or recording. SRQ-076."}
-      disposition: {range: FinalDisposition, required: true, description: "SRQ-076."}
+      periodKind: {range: RetentionPeriodKind, description: "Whether the period is the time the part stays, or only the least time that a law sets; absent means fixed. SRQ-076."}
+      disposition: {range: FinalDisposition, required: true, description: "What follows the period; after a minimum period, it follows when the schedule of the body says, never at the end of the minimum. SRQ-076."}
       scheduleRef: {required: true, pattern: "\\S", description: "The rule of the retention schedule. SRQ-076, OBS-102."}
       sourceIds: {range: CodeValue, multivalued: true, required: true, description: "SRQ-011."}
 
@@ -843,7 +860,23 @@ enums:
     permissible_values: {target: {}, planned: {}}
   RequestHandoffKind:
     description: SRQ-038.
-    permissible_values: {case: {}, application: {}, booking: {}, work-order: {}}
+    permissible_values:
+      case: {}
+      application: {}
+      booking: {}
+      inspection: {description: "An inspection record of the permits specification on a permit that exists, such as for works that break a condition of an issued permit. SRQ-038."}
+      work-order: {}
+  RequestExportRefresh:
+    description: "How often an open-data export refreshes when it has no period: the codes of the scheme refresh-frequencies of the integrations specification that carry no duration. SRQ-084."
+    permissible_values:
+      as-needed: {description: "Refreshed when the data change."}
+      irregular: {description: "Refreshed at uneven intervals."}
+      not-planned: {description: "No refresh is planned."}
+  RetentionPeriodKind:
+    description: "Whether a retention period is the time a part stays, or the least time that a law sets. SRQ-076."
+    permissible_values:
+      fixed: {description: "The part stays for the period, then the disposition follows."}
+      minimum: {description: "The part stays at least for the period; the schedule of the body sets when the disposition follows."}
   RecordPart:
     description: SRQ-076.
     permissible_values: {request-facts: {}, reporter-data: {}, media: {}, call-audio: {}}

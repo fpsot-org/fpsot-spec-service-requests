@@ -58,6 +58,7 @@ Each language MUST be a separate value, under DAT-004.
 A map MUST have a text alternative under ACC-018.
 It MUST NOT be the only way to give a location, under SRQ-034.
 A body that runs a digital intake MUST keep a channel that is not digital, under APP-093.
+This holds unless its profile cites a law that allows a digital route only.
 
 San Diego recommended a phone option for 3-1-1, so that people without an app reach the same service.
 
@@ -77,5 +78,6 @@ San Diego recommended a phone option for 3-1-1, so that people without an app re
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |SRQ-095 allows a digital route only where the profile cites a law, as APP-093 does.
 |0.1.0 |2026-12-10 |First version.
 |===

@@ -88,7 +88,7 @@ No body can then start the clock at triage.
 No target stops at any closure, since a duplicate or a closure with no action is not work done.
 
 The stop events are the completed closure and the first inspection, as a separate target.
-This specification adds a third one, the handoff to a case, an application or a booking, under SRQ-057.
+This specification adds a third one, the handoff to a case, an application, a booking or an inspection, under SRQ-057.
 The record that takes over then runs its own standards.
 
 == Vocabularies
@@ -153,5 +153,6 @@ The FIWARE data model for issue reporting holds a category, a department and a r
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Counts the handoff to an inspection among the stop events.
 |0.1.0 |2026-12-10 |First version.
 |===
