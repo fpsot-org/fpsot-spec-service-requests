@@ -75,6 +75,8 @@ Il a recommandé des garde-fous contre les plaintes ciblées.
 Les parties sont les faits de la requête, les données de l’auteur, les médias et l’enregistrement des appels.
 Un service DOIT pouvoir détruire les données de l’auteur d’une requête et en garder les faits.
 Une réclamation ou une poursuite DOIT placer une préservation de la preuve, qui DOIT bloquer l’élimination, selon OBS-103.
+Une règle dont la loi ne fixe que la durée minimale de conservation d’une partie DOIT porter `periodKind: minimum`.
+Le calendrier de conservation de l’organisme fixe alors la date de son sort final, jamais la fin du minimum.
 
 Le Québec garde les requêtes trois ans après leur fermeture, et les enregistrements d’appels trois mois.
 Les faits d’une requête sans son auteur peuvent alors servir plus longtemps aux statistiques, quand la loi le permet.
@@ -100,8 +102,8 @@ La page xref:questions-for-counsel.adoc[Questions pour les conseillers juridique
 
 * link:https://comptroller.nyc.gov/newsroom/press-releases/nyc-comptroller-landers-audit-exposes-racial-gaps-in-building-code-enforcement-based-on-311-complaints[Audit exposes racial gaps in building code enforcement based on 311 complaints], contrôleur de la Ville de New York, 2025-04-21. link:https://web.archive.org/web/20260601012157/https://comptroller.nyc.gov/newsroom/press-releases/nyc-comptroller-landers-audit-exposes-racial-gaps-in-building-code-enforcement-based-on-311-complaints/[Copie archivée]
 * link:https://nyc.streetsblog.org/2023/03/30/dept-of-investigation-says-cops-did-harass-311-callers-confirming-streetsblog-account[Department of Investigation says cops did harass 311 callers], Streetsblog NYC, 2023-03-30. link:https://web.archive.org/web/20260807194329/https://nyc.streetsblog.org/2023/03/30/dept-of-investigation-says-cops-did-harass-311-callers-confirming-streetsblog-account[Copie archivée]
-* link:https://decisions.ipc.on.ca/ipc-cipvp/orders/en/132566/1/document.do[Ordonnance MO-2043, comté de Norfolk], commissaire à l’information et à la protection de la vie privée de l’Ontario, 2006-04-24. link:https://web.archive.org/web/20261209210109/https://decisions.ipc.on.ca/ipc-cipvp/orders/en/132566/1/document.do[Copie archivée]
-* link:https://decisions.ipc.on.ca/ipc-cipvp/orders/en/144754/1/document.do[Ordonnance MO-3309-F], commissaire à l’information et à la protection de la vie privée de l’Ontario, 2016-04-29. link:https://web.archive.org/web/20261209210120/https://decisions.ipc.on.ca/ipc-cipvp/orders/en/144754/1/document.do[Copie archivée]
+* link:https://web.archive.org/web/20261209210109/https://decisions.ipc.on.ca/ipc-cipvp/orders/en/132566/1/document.do[Ordonnance MO-2043, comté de Norfolk], commissaire à l’information et à la protection de la vie privée de l’Ontario, 2006-04-24 (copie archivée du 2026-12-09).
+* link:https://web.archive.org/web/20261209210120/https://decisions.ipc.on.ca/ipc-cipvp/orders/en/144754/1/document.do[Ordonnance MO-3309-F], commissaire à l’information et à la protection de la vie privée de l’Ontario, 2016-04-29 (copie archivée du 2026-12-09).
 * link:https://www.paris.fr/pages/dansmarue-pourquoi-la-connexion-a-monparis-est-devenue-obligatoire-24148[DansMaRue : pourquoi la connexion à MonParis est devenue obligatoire], Ville de Paris. link:https://web.archive.org/web/20260624003442/https://www.paris.fr/pages/dansmarue-pourquoi-la-connexion-a-monparis-est-devenue-obligatoire-24148[Copie archivée]
 * link:https://raw.githubusercontent.com/mysociety/fixmystreet/51f43c2af5ab035d39aa04e670543a25b443d630/perllib/FixMyStreet/ImageMagick.pm[FixMyStreet, ImageMagick.pm], mySociety, commit 51f43c2.
 * link:https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx[Recueil des règles de conservation des documents des organismes municipaux, règles 03-340 et 03-350], Bibliothèque et Archives nationales du Québec, version 2025. link:https://web.archive.org/web/20260123110205/https://www.banq.qc.ca/sites/default/files/2025-10/Recueil_Municipal_2025_vf2.docx[Copie archivée]
@@ -111,5 +113,6 @@ La page xref:questions-for-counsel.adoc[Questions pour les conseillers juridique
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |SRQ-076 marque une durée que la loi fixe seulement comme minimum.
 |0.1.0 |2026-12-10 |Première version.
 |===

@@ -109,14 +109,19 @@ The counts of requests and issues stay separate, under SRQ-064.
 
 [[SRQ-038]]
 *SRQ-038.* An issue MUST record in `handoffs` each record that it starts elsewhere, by kind and id.
-The kinds are `case`, `application`, `booking` and `work-order`.
+The kinds are `case`, `application`, `booking`, `inspection` and `work-order`.
 A `work-order` MUST name the record of the outside system by its identifier and scheme, under DAT-066.
+An `inspection` MUST name, by its id, an inspection record of a permit that exists, under PRM-060 and PRM-063.
 The issue MUST show the progress of a handoff as its owner gives it, and MUST NOT set it.
 Each handoff MUST record whether it passed the reporter record, under SRQ-077.
-SRQ-057 sets the life of the issue while a case, an application or a booking runs.
 
+SRQ-057 sets the life of the issue while a case, an application, a booking or an inspection runs.
 A noise complaint that may lead to a fine becomes a case, under SRQ-002.
 The reporter still follows the issue, whose state then reflects the case.
+
+Mud that a work site leaves on the street each evening may break a condition of its permit.
+The permit service then inspects the site, and the issue follows that inspection.
+Works with no permit at all still become a case, under PRM-094.
 
 == Assisted channels
 
@@ -147,5 +152,6 @@ A service built only for apps would miss most of the people who report.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Adds the handoff kind `inspection` to SRQ-038.
 |0.1.0 |2026-12-10 |First version.
 |===

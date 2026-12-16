@@ -26,7 +26,7 @@
 - [Profiles](profiles/)
 - [OpenAPI description of the Open311 facade](openapi/open311-facade.yaml)
 - [Event schemas](registry/events/)
-- Examples: [pothole merged](examples/pothole-merged/service-requests.json), [streetlight through Open311](examples/streetlight-open311/service-requests.json), [noise of a confidential source](examples/noise-confidential-source/service-requests.json), [transfer and referral](examples/transfer-and-referral/service-requests.json), [snowstorm suspension](examples/snowstorm-suspension/service-requests.json), [open-data export](examples/open-data-export/service-requests.json), [emergency redirect](examples/emergency-redirect/service-requests.json), [unable to locate](examples/unable-to-locate/service-requests.json)
+- Examples: [pothole merged](examples/pothole-merged/service-requests.json), [streetlight through Open311](examples/streetlight-open311/service-requests.json), [noise of a confidential source](examples/noise-confidential-source/service-requests.json), [transfer and referral](examples/transfer-and-referral/service-requests.json), [snowstorm suspension](examples/snowstorm-suspension/service-requests.json), [open-data export](examples/open-data-export/service-requests.json), [emergency redirect](examples/emergency-redirect/service-requests.json), [unable to locate](examples/unable-to-locate/service-requests.json), [site inspection handoff](examples/site-inspection-handoff/service-requests.json)
 - [Scenario](examples/features/en/service-requests.feature)
 - [Issue lifecycle diagram](diagrams/issue-lifecycle-en.puml)
 - [How-to guide: handle service requests under the specification](docs/modules/en/pages/index.adoc)

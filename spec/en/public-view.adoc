@@ -88,15 +88,22 @@ A public rendition carries no trace of the device or of the place of the reporte
 
 [[SRQ-084]]
 *SRQ-084.* A body that publishes its requests as open data MUST use the fields of `OpenDataRecord` of `model/service-requests.yaml`.
-The export MUST declare its license, how often it refreshes and the generalization method of its locations.
-It MUST state how it shows a duplicate: one row per request, with the public id of its issue.
-It MUST hold every request of a public category of the period, open ones included.
-For each category that is not public, it MUST publish only the count of the requests that it withholds.
-A profile MAY map the export to an outside standard, field by field.
+These hold for its export.
+
+* It MUST declare its license, its refresh frequency and the generalization method of its locations, in an `OpenDataExport`.
+* Its refresh MUST be a duration under DAT-020, or `as-needed`, `irregular` or `not-planned` when it has no period.
+* It MUST state how it shows a duplicate: one row per request, with the public id of its issue.
+* It MUST hold every request of a public category of the period, open ones included.
+* For each category that is not public, it MUST publish only the count of the requests that it withholds.
+* A profile MAY map it to an outside standard, field by field.
 
 The profile `ca-qc` maps the export to the standard "Requêtes citoyennes 311" of Données Québec.
 That standard asks for an id, the municipality, the nature, the subject, the date and a point.
 The example `examples/open-data-export/` holds such a mapping.
+
+The {abbr-fpsot-first} integrations specification shows how to publish this export as an open dataset.
+INT-092 sets that mapping on its link:https://fpsot.org/integrations/open-data/[open data page], with the refresh values of its scheme `refresh-frequencies`.
+That page is informative here, and adds no duty to this rule.
 
 == References
 
@@ -115,5 +122,6 @@ The example `examples/open-data-export/` holds such a mapping.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |SRQ-084 declares the export in `OpenDataExport`, accepts a refresh with no period, and points at the open data page of the integrations specification.
 |0.1.0 |2026-12-10 |First version.
 |===

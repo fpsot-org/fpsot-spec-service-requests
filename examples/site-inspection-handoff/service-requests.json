@@ -1,0 +1,280 @@
+{
+  "exportedAt": "2026-11-26T12:00:00Z",
+  "categories": [
+    {
+      "code": "construction-debris",
+      "version": "1.0.0",
+      "status": "active",
+      "scheme": "https://services.saint-exemple.example.org/vocabularies/categories",
+      "schemeVersion": "1.0.0",
+      "label": {
+        "en": "Mud or debris from a work site",
+        "fr": "Boue ou débris d’un chantier"
+      },
+      "definition": {
+        "en": "Mud, gravel or debris that a work site leaves on a public street or sidewalk.",
+        "fr": "Boue, gravier ou débris qu’un chantier laisse sur une rue ou un trottoir public."
+      },
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "visibility": "public",
+      "emergencyRedirect": false,
+      "damageClaimRelevant": false,
+      "enforcementCapable": false,
+      "redirectOnly": false,
+      "publicationLevel": "exact",
+      "tiedToDwelling": false,
+      "anonymity": "allowed",
+      "allowsPublicText": false,
+      "allowsPublicMedia": false,
+      "staleAfter": "P30D",
+      "contestWindow": "P14D",
+      "retentionClass": "service-requests",
+      "seedMatch": "street-cleaning",
+      "targets": [
+        {
+          "code": "first-response",
+          "startEvent": "first-request-received",
+          "stopEvent": "handed-off",
+          "target": "P2D",
+          "targetPercent": 90
+        }
+      ]
+    }
+  ],
+  "routingRules": [
+    {
+      "code": "rr-construction",
+      "version": "1.0.0",
+      "categoryCode": "construction-debris",
+      "responsibleBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+      "order": 1,
+      "ownerActorId": "gestion-routage-0003",
+      "reviewBy": "2027-06-30",
+      "validity": {
+        "start": "2026-01-01"
+      },
+      "queueCode": "permis-inspection"
+    }
+  ],
+  "requests": [
+    {
+      "id": "019e0a01-0001-7000-8000-000000000001",
+      "publicId": "0a000001-5a1e-4001-900a-000000001f51",
+      "reference": "E769-BKNC-T",
+      "categoryCode": "construction-debris",
+      "categoryVersion": "1.0.0",
+      "issueId": "019e0a02-0001-7000-8000-000000000001",
+      "source": "public",
+      "channel": "digital",
+      "receivedAt": "2026-11-23T14:00:00Z",
+      "receiptId": "019e0a09-0001-7000-8000-000000000001",
+      "language": "fr",
+      "classification": {
+        "by": "reporter"
+      },
+      "createdAt": "2026-11-23T14:00:00Z",
+      "updatedAt": "2026-11-23T14:00:00Z",
+      "reporterId": "019e0a03-0001-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue des Érables",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "210"
+        },
+        "precision": "geocoded-address"
+      },
+      "description": "Le chantier du 210 laisse de la boue sur la chaussée chaque soir.",
+      "descriptionModeration": "pending"
+    }
+  ],
+  "issues": [
+    {
+      "id": "019e0a02-0001-7000-8000-000000000001",
+      "publicId": "0a0001f5-5a1e-41f5-900a-000000002145",
+      "categoryCode": "construction-debris",
+      "categoryVersion": "1.0.0",
+      "deployingBodyPartyId": "019e0000-0000-7000-8000-000000000001",
+      "location": {
+        "address": {
+          "street": "Rue des Érables",
+          "municipality": "Saint-Exemple",
+          "region": "QC",
+          "country": "CA",
+          "streetNumber": "210"
+        },
+        "precision": "geocoded-address"
+      },
+      "firstReceivedAt": "2026-11-23T14:00:00Z",
+      "state": "in-progress",
+      "stateHistory": [
+        {
+          "state": "submitted",
+          "at": "2026-11-23T14:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "received"
+        },
+        {
+          "state": "assigned",
+          "at": "2026-11-23T15:00:00Z",
+          "actor": {
+            "actorId": "agent-permis-0021",
+            "role": "staff"
+          },
+          "reason": "inspector-assigned"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-11-24T13:00:00Z",
+          "actor": {
+            "actorId": "inspecteur-0131",
+            "role": "staff"
+          },
+          "reason": "handed-off-to-inspection"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+            "queueCode": "permis-inspection"
+          },
+          "at": "2026-11-23T14:00:00Z",
+          "actor": {
+            "actorId": "service-intake",
+            "role": "service"
+          },
+          "reason": "routed",
+          "routingRule": "rr-construction"
+        },
+        {
+          "owner": {
+            "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+            "assigneeActorId": "inspecteur-0131"
+          },
+          "at": "2026-11-23T15:00:00Z",
+          "actor": {
+            "actorId": "agent-permis-0021",
+            "role": "staff"
+          },
+          "reason": "assigned"
+        }
+      ],
+      "lastActAt": "2026-11-25T16:00:00Z",
+      "retention": {
+        "parts": [
+          {
+            "part": "request-facts",
+            "ruleCode": "banq-03-340-facts"
+          },
+          {
+            "part": "reporter-data",
+            "ruleCode": "banq-03-340-reporter"
+          },
+          {
+            "part": "media",
+            "ruleCode": "banq-03-340-media"
+          }
+        ]
+      },
+      "createdAt": "2026-11-23T14:00:00Z",
+      "updatedAt": "2026-11-25T16:00:00Z",
+      "firstActionAt": "2026-11-23T15:00:00Z",
+      "clocks": [
+        {
+          "targetCode": "first-response",
+          "startedAt": "2026-11-23T14:00:00Z",
+          "history": {
+            "code": "first-response",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-23T14:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-24T13:00:00Z"
+              }
+            ]
+          },
+          "dueAt": "2026-11-25T14:00:00Z",
+          "metAt": "2026-11-24T13:00:00Z"
+        }
+      ],
+      "owner": {
+        "unitPartyId": "019e0000-0000-7000-8000-000000000015",
+        "assigneeActorId": "inspecteur-0131"
+      },
+      "handoffs": [
+        {
+          "kind": "inspection",
+          "id": "019e0a0c-0001-7000-8000-000000000001",
+          "at": "2026-11-24T13:00:00Z",
+          "actor": {
+            "actorId": "inspecteur-0131",
+            "role": "staff"
+          },
+          "progressLabel": "booked",
+          "reporterPassed": false,
+          "progressHistory": [
+            {
+              "label": "requested",
+              "at": "2026-11-24T13:00:00Z"
+            },
+            {
+              "label": "booked",
+              "at": "2026-11-25T16:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reporters": [
+    {
+      "id": "019e0a03-0001-7000-8000-000000000001",
+      "language": "fr",
+      "confidentialSource": false,
+      "createdAt": "2026-11-23T14:00:00Z",
+      "updatedAt": "2026-11-23T14:00:00Z",
+      "email": "voisin.exemple@courriel.example.org"
+    }
+  ],
+  "notices": [
+    {
+      "id": "019e0a04-0001-7000-8000-000000000001",
+      "kind": "acknowledgment",
+      "issueId": "019e0a02-0001-7000-8000-000000000001",
+      "recipientId": "019e0a03-0001-7000-8000-000000000001",
+      "channel": "email",
+      "language": "fr",
+      "template": "srq-acknowledgment",
+      "sentAt": "2026-11-23T14:00:04Z",
+      "deliveryStatus": "delivered",
+      "requestId": "019e0a01-0001-7000-8000-000000000001"
+    }
+  ],
+  "statusProjections": [
+    {
+      "requestId": "019e0a01-0001-7000-8000-000000000001",
+      "label": "in-progress",
+      "since": "2026-11-24T13:00:00Z",
+      "handlingBodyPartyId": "019e0000-0000-7000-8000-000000000001"
+    }
+  ]
+}

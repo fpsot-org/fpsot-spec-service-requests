@@ -91,7 +91,7 @@ Aucun organisme ne peut alors lancer le décompte au tri.
 Aucune cible ne prend fin à une fermeture quelconque, puisqu’un doublon n’est pas un travail fait.
 
 Les événements de fin sont la fermeture pour travaux faits et la première inspection, comme cible distincte.
-Cette spécification en ajoute un troisième, la transmission à une affaire, une demande ou une réservation, selon SRQ-057.
+Cette spécification en ajoute un troisième, la transmission à une affaire, une demande, une réservation ou une inspection, selon SRQ-057.
 Le dossier qui prend le relais suit alors ses propres normes.
 
 == Vocabulaires
@@ -158,5 +158,6 @@ Il n’a aucun motif de fermeture.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Compte la transmission à une inspection parmi les événements d’arrêt.
 |0.1.0 |2026-12-10 |Première version.
 |===

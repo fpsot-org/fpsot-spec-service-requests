@@ -111,14 +111,19 @@ Les comptes de requêtes et de problèmes signalés restent distincts, selon SRQ
 
 [[SRQ-038]]
 *SRQ-038.* Un problème signalé DOIT consigner dans `handoffs` chaque donnée qu’il lance ailleurs, par genre et par identifiant.
-Les genres sont `case`, `application`, `booking` et `work-order`.
+Les genres sont `case`, `application`, `booking`, `inspection` et `work-order`.
 Un `work-order` DOIT nommer la donnée du système externe par son identifiant et son schéma, selon DAT-066.
+Une `inspection` DOIT nommer, par son identifiant, une donnée d’inspection d’un permis qui existe, selon PRM-060 et PRM-063.
 Le problème signalé DOIT afficher l’avancement d’une transmission tel que son responsable le donne, et NE DOIT PAS le fixer.
 Chaque transmission DOIT consigner si elle a transmis la fiche de l’auteur, selon SRQ-077.
-SRQ-057 fixe la vie du problème signalé tant qu’une affaire, une demande ou une réservation suit son cours.
 
+SRQ-057 fixe la vie du problème signalé tant qu’une affaire, une demande, une réservation ou une inspection suit son cours.
 Une plainte pour bruit qui peut mener à une amende devient une affaire, selon SRQ-002.
 L’auteur suit encore le problème signalé, dont l’état reflète alors l’affaire.
+
+La boue qu’un chantier laisse chaque soir dans la rue peut enfreindre une condition de son permis.
+Le service des permis inspecte alors le chantier, et le problème signalé suit cette inspection.
+Des travaux sans aucun permis deviennent encore une affaire, selon PRM-094.
 
 == Canaux assistés
 
@@ -149,5 +154,6 @@ Un service conçu seulement pour les applications manquerait la plupart des pers
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Ajoute le genre de transmission `inspection` à SRQ-038.
 |0.1.0 |2026-12-10 |Première version.
 |===

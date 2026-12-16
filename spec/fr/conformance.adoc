@@ -57,11 +57,11 @@ Un consommateur lit le problème signalé par son identifiant, avec sa propre au
 == Transmissions
 
 [[SRQ-122]]
-*SRQ-122.* Un service de requêtes DOIT remettre chaque donnée à la spécification ou au système responsable.
-Il le fait selon SRQ-002 et SRQ-038.
+*SRQ-122.* Un service de requêtes DOIT remettre chaque donnée à la spécification ou au système responsable, selon SRQ-002 et SRQ-038.
 Une décision sur une partie va à une demande, et une enquête à une affaire.
 Une visite va à un rendez-vous, et le travail sur le terrain à un bon de travail.
-Le service de requêtes NE DOIT PAS fixer l’état d’une affaire, d’une demande, d’un rendez-vous ou d’un bon de travail.
+Des travaux visés par un permis vont à une inspection.
+Le service de requêtes NE DOIT PAS fixer l’état d’une donnée qu’il remet.
 Il lit chacun auprès de son responsable.
 
 == Données d’essai
@@ -108,5 +108,6 @@ Un tel adaptateur DOIT relier chaque exigence qu’il revendique à une règle d
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |SRQ-122 envoie les travaux visés par un permis à une inspection.
 |0.1.0 |2026-12-10 |Première version.
 |===

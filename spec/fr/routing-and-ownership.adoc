@@ -35,7 +35,7 @@ Un service NE DOIT PAS abandonner, refuser ni fermer une requête parce qu’auc
 
 [[SRQ-052]]
 *SRQ-052.* Chaque problème signalé qui n’est pas fermé DOIT avoir, en tout temps, un seul titulaire.
-Le titulaire est une unité nommée, ou une file nommée d’une unité nommée, comme CAS-037 le fixe pour une affaire.
+Le titulaire est une unité nommée, ou une file nommée d’une unité nommée, à l’image de CAS-037.
 Chaque changement de titulaire DOIT être une entrée de `ownerHistory`, avec l’instant, l’acteur et un code de motif.
 La première entrée DOIT dater de l’ouverture du problème signalé, de sorte qu’aucun moment ne passe sans titulaire.
 
@@ -82,7 +82,7 @@ Le service DOIT retirer un indicateur quand sa condition ne tient plus.
 Les actes et `lastActAt` suivent ces règles.
 
 * Un acte est une transition d’état, une tentative de visite ou une transmission.
-  Un changement d’état que signale le titulaire d’un dossier transmis est aussi un acte, selon SRQ-057.
+  Un changement d’état que signale le responsable d’une donnée transmise est aussi un acte, selon SRQ-057.
 * Un changement de titulaire ou une note seule NE DOIT PAS compter comme un acte.
 * Le service DOIT tirer `lastActAt` de ces données, et NE DOIT PAS la fixer à la main.
 
@@ -103,15 +103,16 @@ Une mise à jour tardive fait paraître ouvert un travail fait, et fait paraîtr
 == Problèmes signalés transmis
 
 [[SRQ-057]]
-*SRQ-057.* Un problème transmis à une affaire, une demande ou une réservation DOIT rester ouvert tant que le dossier court.
+*SRQ-057.* Un problème transmis à une donnée DOIT rester ouvert tant que cette donnée est en cours.
+La donnée est une affaire, une demande, un rendez-vous ou une inspection.
 Ces règles s’appliquent à un tel problème signalé.
 
 * Il DOIT rester à l’état `in-progress`, ou à un sous-état de celui-ci, et son titulaire DOIT rester le même.
-* Chaque changement d’état que signale le titulaire du dossier DOIT être une entrée de la transmission.
+* Chaque changement d’état que signale le responsable de la donnée DOIT être une entrée de la transmission.
   Chacun de ces changements compte comme un acte selon SRQ-055.
-* Quand le dossier prend fin, le service DOIT consigner sa fin et son résultat.
+* Quand la donnée prend fin, le service DOIT consigner sa fin et son résultat.
   Il DOIT alors fermer aussitôt le problème signalé.
-* Celui-ci est fermé comme `completed`, avec la méthode de vérification `handoff-outcome` qui nomme le dossier.
+* Celui-ci est fermé comme `completed`, avec la méthode de vérification `handoff-outcome` qui nomme la donnée.
   Sinon, il est fermé comme `no-further-action`, avec un sous-motif et une note publique.
 * Une cible PEUT prendre fin à la transmission par l’événement de fin `handed-off`, et la catégorie l’indique alors.
 
@@ -138,5 +139,6 @@ Un organisme le fermerait alors pour un motif qui ne convient pas.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |SRQ-052 s’inspire de CAS-037, et SRQ-057 couvre une transmission à une inspection.
 |0.1.0 |2026-12-10 |Première version.
 |===

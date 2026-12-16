@@ -4,6 +4,10 @@
 # for the reason that its case names. Each case copies the files that the check reads,
 # breaks one rule, and expects the check to report that rule. When linkml-validate is on
 # the PATH, the examples and the profiles are also validated against the LinkML model.
+#
+# FPSOT_EXAMPLE_TOOLS=required, which the action setup-example-tools of fpsot-org/GitHub-Actions
+# sets in CI, makes a missing LinkML, rdflib or pyshacl fail the run. Without it, as on a
+# workstation, the steps that need a missing tool are skipped with a note.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 check="$here/examples/check-examples.py"
@@ -11,22 +15,32 @@ fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+missing=""
+command -v linkml-validate >/dev/null 2>&1 || missing="$missing linkml-validate"
+python3 -c 'import rdflib' >/dev/null 2>&1 || missing="$missing rdflib"
+python3 -c 'import pyshacl' >/dev/null 2>&1 || missing="$missing pyshacl"
+if [ -n "$missing" ] && [ "${FPSOT_EXAMPLE_TOOLS:-}" = required ]; then
+  echo "FAIL: FPSOT_EXAMPLE_TOOLS=required, but these tools are missing:$missing"
+  echo "Install them with the action setup-example-tools of fpsot-org/GitHub-Actions, or unset the variable."
+  exit 1
+fi
+
 if ! python3 -I "$check" "$here"; then
   echo "FAIL: the repository itself does not pass"; fail=1
 fi
 
+# LinkML validation against the model.
 if command -v linkml-validate >/dev/null 2>&1; then
-  for f in "$here"/examples/*/service-requests.json; do
-    if ! out=$(linkml-validate -s "$here/model/service-requests.yaml" -C ServiceRequestContainer "$f" 2>&1); then
-      echo "FAIL: linkml-validate ${f#"$here"/}:"; echo "$out" | head -5; fail=1
+  lfail=0
+  lv() {
+    local out
+    if ! out=$(linkml-validate -s "$here/model/service-requests.yaml" -C "$1" "$2" 2>&1); then
+      echo "FAIL: linkml-validate $1 ${2#"$here"/}:"; echo "$out" | head -5; lfail=1
     fi
-  done
-  for f in "$here"/profiles/*.yaml; do
-    if ! out=$(linkml-validate -s "$here/model/service-requests.yaml" -C ServiceRequestProfile "$f" 2>&1); then
-      echo "FAIL: linkml-validate ${f#"$here"/}:"; echo "$out" | head -5; fail=1
-    fi
-  done
-  [ $fail -eq 0 ] && echo "ok: linkml-validate accepts the examples and the profiles"
+  }
+  for f in "$here"/examples/*/service-requests.json; do lv ServiceRequestContainer "$f"; done
+  for f in "$here"/profiles/*.yaml; do lv ServiceRequestProfile "$f"; done
+  if [ $lfail -eq 0 ]; then echo "ok: linkml-validate accepts the examples and the profiles"; else fail=1; fi
 else
   echo "note: linkml-validate is not installed, so only the structural check runs"
 fi
@@ -92,7 +106,7 @@ def reclose(folder, idx, reason, note=True, sub=None):
         wj(p, f)
 PM, ST, NC = 'examples/pothole-merged/', 'examples/streetlight-open311/', 'examples/noise-confidential-source/'
 TR, SS, OD = 'examples/transfer-and-referral/', 'examples/snowstorm-suspension/', 'examples/open-data-export/'
-ER, UL = 'examples/emergency-redirect/', 'examples/unable-to-locate/'
+ER, UL, SI = 'examples/emergency-redirect/', 'examples/unable-to-locate/', 'examples/site-inspection-handoff/'
 D = 'service-requests.json'
 QC, CF, CORE = 'profiles/ca-qc.yaml', 'profiles/ca-federal.yaml', 'profiles/core.yaml'
 $script") || { echo "FAIL: case $name: the setup script failed"; fail=1; return 1; }
@@ -414,7 +428,37 @@ case_fails withheld-count-missing 'withholds 1 requests of the category noise an
 case_fails open-data-standard-unknown 'no profile maps the standard donnees-quebec-requetes-311 \(SRQ-084\)' \
   'p = ry(QC); del p["openDataMappings"]; wy(QC, p)'
 
+# Consolidation round: the inspection handoff, the export declaration, the language basis and
+# the main target.
+case_fails inspection-handoff-without-id 'hands off a inspection with no id \(SRQ-038\)' \
+  'd = rj(SI + D); del d["issues"][0]["handoffs"][0]["id"]; wj(SI + D, d)'
+case_fails inspection-handoff-issue-not-in-progress 'has an open handoff inspection and is not in-progress \(SRQ-057\)' \
+  'd = rj(SI + D); i = d["issues"][0]; i["stateHistory"].pop(); i["state"] = "assigned"; wj(SI + D, d)'
+case_fails inspection-handoff-ended-issue-open 'its handoff inspection ended at 2026-11-25T16:00:00Z, and the issue is still open \(SRQ-057\)' \
+  'd = rj(SI + D); h = d["issues"][0]["handoffs"][0]; h["endedAt"] = "2026-11-25T16:00:00Z"; h["outcome"] = "deficiency-found"; wj(SI + D, d)'
+case_fails open-data-without-declaration 'publishes rows with no declaration of its license, its refresh and its generalization method \(SRQ-084\)' \
+  'd = rj(OD + D); del d["openDataExport"]; wj(OD + D, d)'
+case_fails open-data-refresh-unknown "declares the refresh 'weekly', neither a duration nor as-needed, irregular or not-planned \(SRQ-084\)" \
+  'd = rj(OD + D); d["openDataExport"]["refresh"] = "weekly"; wj(OD + D, d)'
+case_fails language-without-basis 'its reporter is served in en, not the first language fr of its profiles, and names no language rule of those profiles as its basis \(SRQ-093\)' \
+  'd = rj(PM + D); r = next(x for x in d["reporters"] if x["language"] == "en"); del r["languageBasis"]; wj(PM + D, d)'
+case_fails language-basis-unknown 'its reporter is served in en, not the first language fr of its profiles, and names no language rule of those profiles as its basis \(SRQ-093\)' \
+  'd = rj(PM + D); r = next(x for x in d["reporters"] if x["language"] == "en"); r["languageBasis"] = "official-languages-service"; wj(PM + D, d)'
+case_fails expected-date-not-main-target 'says that its expected date is a target, and it is not the due date of its main target \(SRQ-063\)' \
+  'd = rj(PM + D); i = next(x for x in d["issues"] if x.get("expectedAt")); i["expectedKind"] = "target"; i["expectedAt"] = next(k["dueAt"] for k in i["clocks"] if k["targetCode"] == "first-inspection"); wj(PM + D, d)'
+
+case_fails expected-date-later-of-two-main-targets 'says that its expected date is a target, and it is not the due date of its main target \(SRQ-063\)' \
+  'd = rj(PM + D); next(t for t in d["categories"][0]["targets"] if t["code"] == "first-inspection")["stopEvent"] = "closed-completed"
+i = next(x for x in d["issues"] if x.get("expectedAt")); i["expectedKind"] = "target"; i["expectedAt"] = next(k["dueAt"] for k in i["clocks"] if k["targetCode"] == "repair"); wj(PM + D, d)'
+
 # Changes that the rules allow.
+case_passes open-data-refresh-irregular \
+  'd = rj(OD + D); d["openDataExport"]["refresh"] = "irregular"; wj(OD + D, d)'
+case_passes expected-date-main-target \
+  'd = rj(PM + D); i = next(x for x in d["issues"] if x.get("expectedAt")); i["expectedKind"] = "target"; i["expectedAt"] = next(k["dueAt"] for k in i["clocks"] if k["targetCode"] == "repair"); wj(PM + D, d)
+o = rj(PM + "open311/requests.json")
+for x in o: x["expected_datetime"] = i["expectedAt"]
+wj(PM + "open311/requests.json", o)'
 case_passes no-further-action-with-sub-reason \
   'reclose(UL, 0, "no-further-action", sub="within-standard")'
 case_passes handoff-with-confidentiality-order \

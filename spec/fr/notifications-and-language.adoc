@@ -61,6 +61,7 @@ Chaque langue DOIT être une valeur distincte, selon DAT-004.
 Une carte DOIT avoir une alternative textuelle selon ACC-018.
 Elle NE DOIT PAS être le seul moyen de donner un lieu, selon SRQ-034.
 Un organisme qui offre une réception numérique DOIT garder un canal qui n’est pas numérique, selon APP-093.
+Cela vaut sauf si son profil cite une loi qui permet une voie numérique seulement.
 
 San Diego a recommandé une option téléphonique pour le 3-1-1, afin que les personnes sans application atteignent le même service.
 
@@ -80,5 +81,6 @@ San Diego a recommandé une option téléphonique pour le 3-1-1, afin que les pe
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |SRQ-095 permet une voie numérique seulement là où le profil cite une loi, comme APP-093.
 |0.1.0 |2026-12-10 |Première version.
 |===

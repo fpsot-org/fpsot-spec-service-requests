@@ -23,6 +23,7 @@
         "case",
         "application",
         "booking",
+        "inspection",
         "work-order"
       ],
       "description": "The kind (SRQ-038)."
